@@ -29,6 +29,6 @@ import { AUTH_JWT_SERVICE } from "./jwt-service.token";
     RolesGuard,
     AuthThrottlerGuard,
   ],
-  exports: [AuthService, JwtAuthGuard, RolesGuard],
+  exports: [AUTH_JWT_SERVICE, AuthService, JwtAuthGuard, RolesGuard],
 })
 export class AuthModule {}

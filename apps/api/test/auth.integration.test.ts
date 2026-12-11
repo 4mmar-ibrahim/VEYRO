@@ -16,7 +16,8 @@ import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 import { ValidationPipe, type INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
-import { JwtService } from "@nestjs/jwt";
+import type { JwtService } from "@nestjs/jwt";
+import { AUTH_JWT_SERVICE } from "../src/modules/auth/jwt-service.token";
 import cookieParser from "cookie-parser";
 import { AppModule } from "../src/app.module";
 import { GlobalHttpExceptionFilter } from "../src/common/filters/http-exception.filter";
@@ -71,7 +72,7 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
     assert.ok(address && typeof address === "object");
     baseUrl = `http://127.0.0.1:${address.port}/api/v1`;
     prisma = app.get(PrismaService);
-    jwtService = app.get(JwtService);
+    jwtService = app.get(AUTH_JWT_SERVICE);
   });
 
   after(async () => {
