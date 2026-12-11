@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "typeRoots": ["../node_modules/@types"],
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "outDir": "../.test-dist"
+  },
+  "include": [
+    "../src/types/**/*.ts",
+    "../src/i18n/**/*.ts",
+    "../src/lib/**/*.ts",
+    "./**/*.ts"
+  ],
+  "exclude": ["./e2e/**"]
+}

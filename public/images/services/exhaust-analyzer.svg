@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Exhaust and Emissions Analyzer">
+  <defs>
+    <linearGradient id="bg-exh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#134e4a" />
+      <stop offset="100%" stop-color="#144d94" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg-exh)" />
+  <g stroke="#334155" stroke-opacity="0.3" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90" />
+    <line x1="0" y1="180" x2="640" y2="180" />
+    <line x1="0" y1="270" x2="640" y2="270" />
+    <line x1="160" y1="0" x2="160" y2="360" />
+    <line x1="320" y1="0" x2="320" y2="360" />
+    <line x1="480" y1="0" x2="480" y2="360" />
+  </g>
+  <!-- Catalytic Converter & Exhaust Pipe Schematic -->
+  <path d="M62 222 H140 L182 178 H302 L344 222 H396" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="176" y="150" width="132" height="56" rx="20" fill="#1e293b" stroke="#cbd5e1" stroke-width="3" />
+  <!-- Honeycomb Core Lines -->
+  <g stroke="#14b8a6" stroke-width="2.5" stroke-opacity="0.75">
+    <line x1="200" y1="164" x2="200" y2="192" />
+    <line x1="218" y1="164" x2="218" y2="192" />
+    <line x1="236" y1="164" x2="236" y2="192" />
+    <line x1="254" y1="164" x2="254" y2="192" />
+    <line x1="272" y1="164" x2="272" y2="192" />
+    <line x1="290" y1="164" x2="290" y2="192" />
+  </g>
+  <!-- Upstream & Downstream O2 Sensors -->
+  <rect x="128" y="160" width="16" height="44" rx="4" fill="#d97706" />
+  <rect x="342" y="160" width="16" height="44" rx="4" fill="#14b8a6" />
+  <path d="M136 160 C136 120 390 120 426 140" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 5" />
+  <path d="M350 160 C350 134 398 138 426 156" fill="none" stroke="#14b8a6" stroke-width="3" />
+  <!-- Emissions Analyzer Cart -->
+  <rect x="424" y="76" width="164" height="214" rx="16" fill="#0f172a" stroke="#64748b" stroke-width="3" />
+  <rect x="440" y="94" width="132" height="96" rx="10" fill="#091d2b" stroke="#14b8a6" stroke-opacity="0.7" stroke-width="2" />
+  <!-- Dual O2 Waveform -->
+  <path d="M448 156 Q464 114 480 156 T512 156 T544 156 T564 134" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+  <path d="M448 164 Q478 150 508 162 T564 158" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round" />
+  <!-- Analyzer Metric Bars -->
+  <rect x="444" y="210" width="124" height="12" rx="6" fill="#1e293b" />
+  <rect x="444" y="210" width="96" height="12" rx="6" fill="#14b8a6" />
+  <rect x="444" y="232" width="124" height="12" rx="6" fill="#1e293b" />
+  <rect x="444" y="232" width="68" height="12" rx="6" fill="#d97706" />
+  <rect x="444" y="256" width="84" height="10" rx="5" fill="#475569" />
+  <!-- Cart Wheels -->
+  <circle cx="456" cy="298" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+  <circle cx="556" cy="298" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
+  <!-- Top Badge -->
+  <rect x="44" y="34" width="206" height="32" rx="16" fill="#0f172a" fill-opacity="0.78" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="1.5" />
+  <circle cx="64" cy="50" r="5" fill="#14b8a6" />
+  <text x="78" y="55" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">EXHAUST &amp; O2 ANALYZER</text>
+</svg>

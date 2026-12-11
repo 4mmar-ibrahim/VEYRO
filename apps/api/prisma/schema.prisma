@@ -1,0 +1,678 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  driver
+  provider
+  admin
+  owner
+}
+
+enum StatusTone {
+  healthy
+  warning
+  critical
+  info
+  neutral
+}
+
+enum ScanSourceType {
+  simulator
+  manual
+  upload_json
+  upload_csv
+  ble_live
+  ble_simulated
+}
+
+enum DiagnosticSeverity {
+  info
+  warning
+  critical
+}
+
+enum ScanVerificationStatus {
+  simulated
+  user_reported
+  device_unverified
+}
+
+enum DiagnosticKnowledgeReviewStatus {
+  draft
+  reviewed
+  needs_update
+}
+
+enum DistanceUnit {
+  km
+  mi
+}
+
+enum ObdProtocolPreference {
+  auto_ble
+  elm327_wifi
+  manual
+}
+
+enum OnboardingStatus {
+  draft
+  submitted
+  under_review
+  approved
+  rejected
+}
+
+enum WorkshopMapRegion {
+  cairo_east
+  cairo_south
+  giza
+  alexandria
+}
+
+enum ServiceLifecycleStatus {
+  draft
+  pending_review
+  changes_requested
+  published
+  suspended
+  unpublished
+}
+
+enum ServiceModerationStatus {
+  draft
+  pending_review
+  changes_requested
+  approved
+  suspended
+  unpublished
+}
+
+enum ReminderTriggerType {
+  mileage
+  date
+}
+
+enum ReminderStatus {
+  active
+  completed
+}
+
+enum ConsumerBookingStatus {
+  confirmed
+  on_the_way
+  in_progress
+  completed
+  cancelled
+}
+
+enum BookingLocationType {
+  my_location
+  workshop
+}
+
+enum BookingPaymentMethod {
+  cash
+  card
+}
+
+model User {
+  expenses             VehicleExpense[]
+  savedAddresses       SavedAddress[]
+  bookingNotifications BookingNotification[]
+  bookingMessages      BookingMessage[]
+  passwordReset        PasswordReset?
+  id                   String                @id @default(cuid())
+  role                 UserRole              @default(driver)
+  displayNameEn        String
+  displayNameAr        String
+  handle               String                @unique
+  email                String?               @unique
+  phone                String?
+  passwordHash         String?
+  passwordUpdatedAt    DateTime?
+  lastLoginAt          DateTime?
+  avatarInitials       String
+  governorateEn        String
+  governorateAr        String
+  summaryHintEn        String?
+  summaryHintAr        String?
+  active               Boolean               @default(true)
+  suspendedAt          DateTime?
+  suspendedReasonEn    String?
+  suspendedReasonAr    String?
+  activeVehicleId      String?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+
+  sessions             UserSession[]
+  driverPreference     DriverPreference?
+  vehicles             Vehicle[]
+  scans                DiagnosticScan[]
+  maintenanceRecords   MaintenanceRecord[]
+  maintenanceReminders MaintenanceReminder[]
+  providerProfiles     ProviderProfile[]
+  providerApplications ProviderApplication[]
+  providerServices     ProviderService[]
+  consumerBookings     ConsumerBooking[]
+  auditEvents          AuditEvent[]
+}
+
+model UserSession {
+  id                String    @id @default(cuid())
+  userId            String
+  tokenHash         String    @unique
+  previousTokenHash String?
+  expiresAt         DateTime
+  revokedAt         DateTime?
+  revokeReason      String?
+  userAgent         String?
+  ipAddress         String?
+  lastUsedAt        DateTime?
+  createdAt         DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, revokedAt, expiresAt])
+}
+
+model DriverPreference {
+  userId                   String                @id
+  preferredLocale          String                @default("en")
+  distanceUnit             DistanceUnit          @default(km)
+  scanRemindersEnabled     Boolean               @default(true)
+  maintenanceAlertsEnabled Boolean               @default(true)
+  preferredObdProtocol     ObdProtocolPreference @default(auto_ble)
+  updatedAt                DateTime              @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Vehicle {
+  id            String   @id @default(cuid())
+  ownerUserId   String
+  nickname      String?
+  make          String
+  model         String
+  makeModel     String
+  year          Int
+  trim          String?
+  plateNumber   String?
+  vinMasked     String?
+  vinEncrypted  String?
+  vinKeyVersion Int      @default(1)
+  mileageKm     Int
+  fuelTypeEn    String
+  fuelTypeAr    String
+  obdPaired     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  owner                User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  scans                DiagnosticScan[]
+  maintenanceRecords   MaintenanceRecord[]
+  maintenanceReminders MaintenanceReminder[]
+  bookings             ConsumerBooking[]
+  expenses             VehicleExpense[]
+
+  @@index([ownerUserId])
+}
+
+model DiagnosticScan {
+  id                 String                 @id @default(cuid())
+  vehicleId          String
+  ownerUserId        String
+  scannedAtIso       DateTime               @default(now())
+  scannedAtEn        String
+  scannedAtAr        String
+  status             StatusTone
+  statusLabelEn      String
+  statusLabelAr      String
+  dtcCount           Int                    @default(0)
+  sourceType         ScanSourceType
+  verificationStatus ScanVerificationStatus @default(simulated)
+  isSimulated        Boolean                @default(true)
+  adapterName        String
+  clientRequestId    String?
+  scenarioId         String?
+  rpm                Int?
+  batteryVoltage     String
+  coolantTempC       Int
+  readingsJson       Json?
+  recommendationEn   String
+  recommendationAr   String
+  createdAt          DateTime               @default(now())
+
+  vehicle Vehicle              @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  owner   User                 @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  codes   DiagnosticScanCode[]
+
+  @@unique([ownerUserId, clientRequestId])
+  @@index([vehicleId, createdAt])
+  @@index([ownerUserId, createdAt])
+}
+
+model DiagnosticScanCode {
+  id                  String             @id @default(cuid())
+  scanId              String
+  code                String
+  systemEn            String
+  systemAr            String
+  descriptionEn       String
+  descriptionAr       String
+  severity            DiagnosticSeverity
+  sampleExplanationEn String?
+  sampleExplanationAr String?
+
+  scan DiagnosticScan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@index([scanId])
+  @@index([code])
+}
+
+model MaintenanceRecord {
+  id             String   @id @default(cuid())
+  vehicleId      String
+  ownerUserId    String
+  title          String
+  serviceDateIso String
+  mileageKm      Int
+  costEgp        Int?
+  workshopName   String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  owner   User    @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+  @@index([vehicleId, serviceDateIso])
+  @@index([ownerUserId])
+}
+
+model MaintenanceReminder {
+  id              String              @id @default(cuid())
+  vehicleId       String
+  ownerUserId     String
+  title           String
+  triggerType     ReminderTriggerType
+  targetMileageKm Int?
+  dueDateIso      String?
+  status          ReminderStatus      @default(active)
+  completedAt     DateTime?
+  notes           String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  owner   User    @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId])
+  @@index([ownerUserId, status])
+}
+
+model ServiceCategory {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nameEn        String
+  nameAr        String
+  descriptionEn String
+  descriptionAr String
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  providers ProviderProfile[]
+  services  ProviderService[]
+}
+
+model ProviderProfile {
+  id                String             @id @default(cuid())
+  ownerUserId       String
+  workshopNameEn    String
+  workshopNameAr    String
+  governorateEn     String
+  governorateAr     String
+  addressSummaryEn  String
+  addressSummaryAr  String
+  baysCount         Int                @default(1)
+  contactExt        String
+  contactPhone      String?
+  whatsappNumber    String?
+  mapRegion         WorkshopMapRegion?
+  latitude          Float?
+  longitude         Float?
+  primaryCategoryId String?
+  bioEn             String?
+  bioAr             String?
+  onboardingStatus  OnboardingStatus   @default(draft)
+  suspended         Boolean            @default(false)
+  suspendedAt       DateTime?
+  suspendedByUserId String?
+  suspendedReasonEn String?
+  suspendedReasonAr String?
+  version           Int                @default(1)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  owner           User                  @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  primaryCategory ServiceCategory?      @relation(fields: [primaryCategoryId], references: [id], onDelete: SetNull)
+  applications    ProviderApplication[]
+  services        ProviderService[]
+  revisions       ServiceRevision[]
+  moderations     ServiceModeration[]
+  bookings        ConsumerBooking[]
+
+  @@index([ownerUserId])
+  @@index([onboardingStatus, suspended])
+}
+
+model ProviderApplication {
+  id                       String           @id @default(cuid())
+  providerProfileId        String
+  ownerUserId              String
+  commercialRegRef         String           @unique
+  diagnosticCapabilitiesEn String
+  diagnosticCapabilitiesAr String
+  primaryCategoryId        String?
+  applicantName            String?
+  status                   OnboardingStatus @default(draft)
+  reviewerNoteEn           String?
+  reviewerNoteAr           String?
+  version                  Int              @default(1)
+  submittedAt              DateTime         @default(now())
+  updatedAt                DateTime         @updatedAt
+
+  providerProfile ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  owner           User            @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([providerProfileId])
+  @@index([status])
+}
+
+model ProviderService {
+  id                 String                 @id @default(cuid())
+  providerProfileId  String
+  ownerUserId        String
+  categoryId         String
+  titleEn            String
+  titleAr            String
+  descriptionEn      String
+  descriptionAr      String
+  priceEgp           Int
+  estimatedMinutes   Int
+  status             ServiceLifecycleStatus @default(draft)
+  currentRevisionId  String
+  approvedRevisionId String?
+  governorateEn      String?
+  governorateAr      String?
+  addressSummaryEn   String?
+  addressSummaryAr   String?
+  contactPhone       String?
+  whatsappNumber     String?
+  imageUrl           String?
+  pricingNoteEn      String?
+  pricingNoteAr      String?
+  moderationNoteEn   String?
+  moderationNoteAr   String?
+  lastSubmittedAt    DateTime?
+  lastReviewedAt     DateTime?
+  version            Int                    @default(1)
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+
+  providerProfile ProviderProfile     @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  owner           User                @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  category        ServiceCategory     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  revisions       ServiceRevision[]
+  moderations     ServiceModeration[]
+  bookings        ConsumerBooking[]
+
+  @@index([providerProfileId, status])
+  @@index([status, approvedRevisionId])
+  @@index([ownerUserId])
+  @@index([categoryId])
+}
+
+model ServiceRevision {
+  id                       String                   @id @default(cuid())
+  serviceId                String
+  providerProfileId        String
+  version                  Int
+  titleSnapshotEn          String
+  titleSnapshotAr          String
+  priceEgpSnapshot         Int
+  descriptionSnapshotEn    String?
+  descriptionSnapshotAr    String?
+  categoryIdSnapshot       String?
+  estimatedMinutesSnapshot Int?
+  governorateSnapshotEn    String?
+  governorateSnapshotAr    String?
+  addressSnapshotEn        String?
+  addressSnapshotAr        String?
+  contactPhoneSnapshot     String?
+  whatsappNumberSnapshot   String?
+  imageUrlSnapshot         String?
+  pricingNoteSnapshotEn    String?
+  pricingNoteSnapshotAr    String?
+  moderationStatus         ServiceModerationStatus?
+  reviewerNoteEn           String?
+  reviewerNoteAr           String?
+  submittedAt              DateTime?
+  reviewedAt               DateTime?
+  reviewedByUserId         String?
+  clientRequestId          String?
+  changeNoteEn             String
+  changeNoteAr             String
+  createdAt                DateTime                 @default(now())
+  createdByUserId          String
+
+  service         ProviderService     @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  providerProfile ProviderProfile     @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+  moderations     ServiceModeration[]
+
+  @@unique([serviceId, version])
+  @@index([providerProfileId])
+}
+
+model ServiceModeration {
+  id                String                  @id @default(cuid())
+  serviceId         String
+  revisionId        String
+  providerProfileId String
+  ownerUserId       String
+  status            ServiceModerationStatus
+  snapshotVersion   Int
+  submittedAt       DateTime                @default(now())
+  submittedByUserId String
+  reviewedAt        DateTime?
+  reviewedByUserId  String?
+  reviewerNoteEn    String?
+  reviewerNoteAr    String?
+  clientRequestId   String?
+
+  service         ProviderService @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  revision        ServiceRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  providerProfile ProviderProfile @relation(fields: [providerProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerUserId, clientRequestId])
+  @@index([status])
+  @@index([serviceId])
+}
+
+model ConsumerBooking {
+  id                String                @id @default(cuid())
+  bookingNumber     String                @unique
+  driverUserId      String
+  vehicleId         String
+  serviceId         String?
+  providerProfileId String?
+  serviceTitleEn    String
+  serviceTitleAr    String
+  mechanicNameEn    String
+  mechanicNameAr    String
+  scheduledDateIso  String
+  scheduledTimeSlot String
+  locationType      BookingLocationType   @default(my_location)
+  addressText       String
+  locationNotes     String?
+  paymentMethod     BookingPaymentMethod  @default(cash)
+  cardLast4         String?
+  basePriceEgp      Int
+  serviceFeeEgp     Int                   @default(50)
+  totalEgp          Int
+  status            ConsumerBookingStatus @default(confirmed)
+  etaMinutes        Int?
+  cancelReason      String?
+  requestId         String?
+  ratingTags        String[]              @default([])
+  ratingStars       Int?
+  ratingComment     String?
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+
+  driver          User             @relation(fields: [driverUserId], references: [id], onDelete: Cascade)
+  vehicle         Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  service         ProviderService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  providerProfile ProviderProfile? @relation(fields: [providerProfileId], references: [id], onDelete: SetNull)
+
+  messages      BookingMessage[]
+  notifications BookingNotification[]
+
+  @@unique([driverUserId, requestId])
+  @@index([driverUserId])
+  @@index([providerProfileId, status])
+}
+
+model DiagnosticKnowledgeEntry {
+  id                  String                          @id @default(cuid())
+  code                String                          @unique
+  systemEn            String
+  systemAr            String
+  descriptionEn       String
+  descriptionAr       String
+  defaultSeverity     DiagnosticSeverity
+  sampleExplanationEn String
+  sampleExplanationAr String
+  reviewStatus        DiagnosticKnowledgeReviewStatus @default(reviewed)
+  active              Boolean                         @default(true)
+  reviewerNote        String?
+  updatedAt           DateTime                        @updatedAt
+  updatedByUserId     String?
+}
+
+model PlatformSetting {
+  id                             String   @id
+  maintenanceMode                Boolean  @default(false)
+  requireCommercialRegForPublish Boolean  @default(true)
+  allowAiDiagnosticHandoff       Boolean  @default(true)
+  maxVehiclesPerDriver           Int      @default(5)
+  directoryPageSize              Int      @default(8)
+  directoryShowContactButtons    Boolean  @default(true)
+  updatedByUserId                String
+  updatedAt                      DateTime @updatedAt
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  actorUserId String
+  actorRole   UserRole
+  action      String
+  targetType  String
+  targetId    String
+  summaryEn   String
+  summaryAr   String
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([targetType, targetId])
+  @@index([actorUserId, createdAt])
+  @@index([createdAt])
+}
+
+model SavedAddress {
+  id          String   @id @default(cuid())
+  ownerUserId String
+  label       String
+  addressLine String
+  city        String
+  notes       String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  owner       User     @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, createdAt])
+}
+
+model BookingNotification {
+  id        String          @id @default(cuid())
+  userId    String
+  bookingId String
+  titleEn   String
+  titleAr   String
+  bodyEn    String
+  bodyAr    String
+  unread    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking   ConsumerBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model BookingMessage {
+  id           String          @id @default(cuid())
+  bookingId    String
+  senderUserId String
+  text         String
+  createdAt    DateTime        @default(now())
+  sender       User            @relation(fields: [senderUserId], references: [id], onDelete: Cascade)
+  booking      ConsumerBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, createdAt])
+}
+
+model PasswordReset {
+  userId    String   @id
+  tokenHash String   @unique
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ExpenseCategory {
+  fuel
+  oil
+  maintenance
+  parts
+  parking
+  insurance
+  other
+}
+
+model VehicleExpense {
+  id             String          @id @default(cuid())
+  ownerUserId    String
+  vehicleId      String?
+  vehicleLabel   String
+  category       ExpenseCategory
+  title          String
+  amountPiastres Int
+  spentOn        DateTime        @db.Date
+  notes          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  owner          User            @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  vehicle        Vehicle?        @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  @@index([ownerUserId, spentOn])
+  @@index([vehicleId])
+}

@@ -1,0 +1,4700 @@
+{
+ "records": [
+  {
+   "code": "P0100",
+   "priority": 3,
+   "related": [
+    "P0101",
+    "P0102",
+    "P0103"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAF sensor (air flow)",
+    "description": "Mass or Volume Air Flow (MAF) Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "Rough idle, poor acceleration, higher fuel use",
+    "causes": "Dirty/faulty MAF, loose connector, air leak after filter",
+    "action": "Avoid sudden hard acceleration or driving in heavily dusty areas. Inspect the MAF sensor connector and air filter; you can drive gently to a service center to clean or replace the sensor.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس تدفق الهواء (MAF)",
+    "description": "عطل في دائرة حساس تدفق الهواء (MAF)",
+    "severity": "متوسطة",
+    "symptoms": "اهتزاز في الدرجة الخفيفة، ضعف تسارع، استهلاك وقود أعلى",
+    "causes": "حساس MAF متسخ أو تالف، فيشة مفكوكة، تسريب هواء بعد الفلتر",
+    "action": "نظّف الحساس بسبراي مخصوص، افحص الفيشة وفلتر الهواء، وبدّل الحساس لو العطل استمر",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0101",
+   "priority": 3,
+   "related": [
+    "P0100",
+    "P0102",
+    "P0103"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAF sensor (air flow)",
+    "description": "Mass or Volume Air Flow (MAF) Circuit Range/Performance Problem",
+    "severity": "Medium",
+    "symptoms": "Hesitation on acceleration, power loss",
+    "causes": "Clogged air filter, intake leak after sensor, dirty sensor",
+    "action": "Do not press the accelerator aggressively to prevent engine bogging. Check the intake boot after the air filter for tears or leaks, and clean the sensor with dedicated MAF cleaner.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس تدفق الهواء (MAF)",
+    "description": "أداء حساس MAF غير منطقي (خارج النطاق)",
+    "severity": "متوسطة",
+    "symptoms": "تعثر عند التسارع، فقدان قدرة",
+    "causes": "فلتر هواء مسدود، تسريب في خرطوم الهواء بعد الحساس، حساس متسخ",
+    "action": "افحص خرطوم الهواء بعد الفلتر، نظّف الحساس وبدّل الفلتر. تجنب التسارع العنيف",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0102",
+   "priority": 3,
+   "related": [
+    "P0100",
+    "P0101",
+    "P0103"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAF sensor (air flow)",
+    "description": "Mass or Volume Air Flow (MAF) Circuit Low Input",
+    "severity": "Medium",
+    "symptoms": "Hesitation, weak idle, hard start",
+    "causes": "Faulty sensor, connector, broken wire",
+    "action": "Check connector, clean or replace MAF",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس تدفق الهواء (MAF)",
+    "description": "إشارة منخفضة من حساس MAF",
+    "severity": "متوسطة",
+    "symptoms": "تقطيع، رولانتي ضعيف، صعوبة تشغيل",
+    "causes": "حساس تالف، فيشة، سلك مقطوع",
+    "action": "افحص الفيشة والحساس ونظّفه أو بدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0103",
+   "priority": 3,
+   "related": [
+    "P0100",
+    "P0101",
+    "P0102"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAF sensor (air flow)",
+    "description": "Mass or Volume Air Flow (MAF) Circuit High Input",
+    "severity": "Medium",
+    "symptoms": "Black smoke, rich mixture, poor acceleration",
+    "causes": "Faulty sensor, short in wiring, contamination",
+    "action": "Clean sensor, check wiring, replace if needed",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس تدفق الهواء (MAF)",
+    "description": "إشارة عالية من حساس MAF",
+    "severity": "متوسطة",
+    "symptoms": "دخان أسود، خلطة غنية، تسارع سيء",
+    "causes": "حساس تالف، ماس في السلك، تلوث",
+    "action": "نظّف الحساس وافحص السلك وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0106",
+   "priority": 3,
+   "related": [
+    "P0107",
+    "P0108"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAP sensor (manifold pressure)",
+    "description": "Manifold Absolute Pressure (MAP) / Barometric Pressure Circuit Range/Performance",
+    "severity": "Medium",
+    "symptoms": "Misfire, wrong mixture, poor performance",
+    "causes": "Faulty MAP sensor, cracked vacuum hose, air leak",
+    "action": "Reduce speed and avoid heavy engine loads. Inspect vacuum hoses connected to the intake manifold and verify the MAP sensor wiring before replacing the unit.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس ضغط المانيفولد (MAP)",
+    "description": "أداء حساس ضغط المانيفولد (MAP) غير منطقي",
+    "severity": "متوسطة",
+    "symptoms": "تقطيع، خلطة غير مظبوطة، ضعف أداء",
+    "causes": "حساس MAP تالف، خرطوم تفريغ مشقوق، تسريب هواء",
+    "action": "افحص خرطوم الحساس وتسريبات التفريغ، وبدّل الحساس عند الحاجة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0107",
+   "priority": 3,
+   "related": [
+    "P0106",
+    "P0108"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAP sensor (manifold pressure)",
+    "description": "Manifold Absolute Pressure (MAP) Circuit Low Input",
+    "severity": "Medium",
+    "symptoms": "Poor performance, wrong mixture",
+    "causes": "Faulty sensor, broken wire, hose",
+    "action": "Check sensor, hose and wiring",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس ضغط المانيفولد (MAP)",
+    "description": "إشارة منخفضة من حساس MAP",
+    "severity": "متوسطة",
+    "symptoms": "ضعف أداء، خلطة غير مظبوطة",
+    "causes": "حساس تالف، سلك مقطوع، خرطوم",
+    "action": "افحص الحساس والخرطوم والأسلاك",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0108",
+   "priority": 3,
+   "related": [
+    "P0106",
+    "P0107"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "MAP sensor (manifold pressure)",
+    "description": "Manifold Absolute Pressure (MAP) Circuit High Input",
+    "severity": "Medium",
+    "symptoms": "Black smoke, high fuel use, poor performance",
+    "causes": "Faulty sensor, short, vacuum leak",
+    "action": "Check sensor and vacuum hose",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس ضغط المانيفولد (MAP)",
+    "description": "إشارة عالية من حساس MAP",
+    "severity": "متوسطة",
+    "symptoms": "دخان أسود، استهلاك عالي، ضعف أداء",
+    "causes": "حساس تالف، ماس، تسريب تفريغ",
+    "action": "افحص الحساس وخرطوم التفريغ",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0112",
+   "priority": 4,
+   "related": [
+    "P0113"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "IAT sensor (intake air temp)",
+    "description": "Intake Air Temperature (IAT) Sensor Circuit Low Input",
+    "severity": "Low",
+    "symptoms": "Usually none; slightly rich mixture",
+    "causes": "Short in wiring, faulty sensor",
+    "action": "Check sensor and wiring, replace sensor",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس حرارة هواء الشفط (IAT)",
+    "description": "إشارة منخفضة من حساس حرارة هواء الشفط",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض، خلطة غنية خفيفة",
+    "causes": "ماس في السلك، حساس تالف",
+    "action": "افحص الحساس والسلك وبدّله",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0113",
+   "priority": 4,
+   "related": [
+    "P0112"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "IAT sensor (intake air temp)",
+    "description": "Intake Air Temperature (IAT) Sensor Circuit High Input",
+    "severity": "Low",
+    "symptoms": "Usually none; hard cold start sometimes",
+    "causes": "Broken wire, loose connector, faulty sensor",
+    "action": "Safe to continue driving while monitoring fuel consumption. Ensure the IAT sensor connector is firmly seated and check for broken or chafed wires.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "حساس حرارة هواء الشفط (IAT)",
+    "description": "إشارة عالية من حساس حرارة هواء الشفط (IAT)",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض، أحيانًا صعوبة تشغيل على البارد",
+    "causes": "سلك مقطوع، فيشة مفكوكة، حساس تالف",
+    "action": "افحص الفيشة والأسلاك وبدّل الحساس. غير خطير على القيادة",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0068",
+   "priority": 3,
+   "related": [
+    "P0121",
+    "P0122",
+    "P0123",
+    "P2101",
+    "P2135",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "MAP/MAF – Throttle Position Correlation",
+    "severity": "Medium",
+    "symptoms": "Hesitation, poor performance, unstable idle",
+    "causes": "Air leak, MAF/MAP/TPS sensor, dirty throttle body",
+    "action": "Check for air leaks, clean throttle body and sensors",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "عدم تطابق قراءات MAP/MAF مع وضع الخانق",
+    "severity": "متوسطة",
+    "symptoms": "تقطيع، ضعف أداء، رولانتي غير ثابت",
+    "causes": "تسريب هواء، حساس MAF/MAP/TPS، جسم خانق متسخ",
+    "action": "افحص تسريب الهواء ونظّف جسم الخانق والحساسات",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0121",
+   "priority": 3,
+   "related": [
+    "P0068",
+    "P0122",
+    "P0123",
+    "P2101",
+    "P2135",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle Position Sensor (TPS) / Switch A Circuit Range/Performance",
+    "severity": "Medium",
+    "symptoms": "Erratic acceleration, shaking, rough shifting",
+    "causes": "Worn TPS, carbon build-up in throttle body, wiring",
+    "action": "You may experience erratic throttle response. Drive smoothly at moderate speeds, and inspect the throttle body for carbon buildup as well as TPS wiring.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "أداء حساس وضع دواسة الخانق (TPS) غير منطقي",
+    "severity": "متوسطة",
+    "symptoms": "تسارع متقطع، اهتزاز، تعشيق غير سلس",
+    "causes": "حساس TPS بالي، كربنة في جسم الخانق، سلك تالف",
+    "action": "نظّف جسم الخانق وافحص الحساس وبدّله لو لزم",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0122",
+   "priority": 3,
+   "related": [
+    "P0068",
+    "P0121",
+    "P0123",
+    "P2101",
+    "P2135",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle Position Sensor (TPS) / Switch A Circuit Low Input",
+    "severity": "Medium",
+    "symptoms": "Weak acceleration, limp mode",
+    "causes": "Broken wire, faulty sensor, throttle body",
+    "action": "Check sensor, connector; clean throttle body",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "إشارة منخفضة من حساس الخانق TPS",
+    "severity": "متوسطة",
+    "symptoms": "تسارع ضعيف، وضع طوارئ (limp mode)",
+    "causes": "سلك مقطوع، حساس تالف، جسم خانق",
+    "action": "افحص الحساس والفيشة ونظّف جسم الخانق",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0123",
+   "priority": 3,
+   "related": [
+    "P0068",
+    "P0121",
+    "P0122",
+    "P2101",
+    "P2135",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle Position Sensor (TPS) / Switch A Circuit High Input",
+    "severity": "Medium",
+    "symptoms": "High idle, erratic acceleration",
+    "causes": "Short in wiring, faulty sensor",
+    "action": "Check sensor and wiring, replace if needed",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "إشارة عالية من حساس الخانق TPS",
+    "severity": "متوسطة",
+    "symptoms": "رولانتي عالي، تسارع غير منتظم",
+    "causes": "ماس في السلك، حساس تالف",
+    "action": "افحص الحساس والأسلاك وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P2101",
+   "priority": 2,
+   "related": [
+    "P0068",
+    "P0121",
+    "P0122",
+    "P0123",
+    "P2135",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle Actuator Control Motor Circuit Range/Performance",
+    "severity": "High",
+    "symptoms": "Limp mode, unstable idle",
+    "causes": "Throttle motor, carbon, wiring",
+    "action": "Clean throttle body, replace if needed",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "أداء موتور خانق التحكم الإلكتروني غير صحيح",
+    "severity": "عالية",
+    "symptoms": "وضع طوارئ، رولانتي غير ثابت",
+    "causes": "موتور الخانق، كربنة، سلك",
+    "action": "نظّف جسم الخانق وبدّله لو لزم",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P2135",
+   "priority": 2,
+   "related": [
+    "P0068",
+    "P0121",
+    "P0122",
+    "P0123",
+    "P2101",
+    "P2138"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle/Pedal Position Sensor/Switch A/B Voltage Correlation",
+    "severity": "High",
+    "symptoms": "Limp mode, severe power loss",
+    "causes": "Faulty sensor, wiring",
+    "action": "Replace throttle sensor, check wiring",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "عدم تطابق جهد حساسات الخانق A/B",
+    "severity": "عالية",
+    "symptoms": "وضع طوارئ، ضعف شديد",
+    "causes": "حساس تالف، سلك",
+    "action": "بدّل حساس الخانق وافحص الأسلاك",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P2138",
+   "priority": 2,
+   "related": [
+    "P0068",
+    "P0121",
+    "P0122",
+    "P0123",
+    "P2101",
+    "P2135"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Throttle & pedal (electronic throttle)",
+    "description": "Throttle/Pedal Position Sensor/Switch D/E Voltage Correlation",
+    "severity": "High",
+    "symptoms": "Limp mode, high idle",
+    "causes": "Pedal sensor, wiring",
+    "action": "Replace accelerator pedal, check wiring",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "الخانق والدواسة (الخانق الإلكتروني)",
+    "description": "عدم تطابق جهد حساسات دواسة الوقود D/E",
+    "severity": "عالية",
+    "symptoms": "وضع طوارئ، رولانتي عالي",
+    "causes": "حساس الدواسة، سلك",
+    "action": "بدّل دواسة الوقود وافحص الأسلاك",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0170",
+   "priority": 3,
+   "related": [
+    "P0171",
+    "P0172",
+    "P0174",
+    "P0175"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel mixture / fuel trim",
+    "description": "Fuel Trim Malfunction (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "High fuel use, misfire",
+    "causes": "Air leak, injector, MAF",
+    "action": "Check leaks and fuel trim values with a scan tool",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "خلطة الوقود (Fuel Trim)",
+    "description": "عطل في ضبط خلطة الوقود (Fuel Trim) – بنك 1",
+    "severity": "متوسطة",
+    "symptoms": "استهلاك عالي، تقطيع",
+    "causes": "تسريب هواء، بخاخ، MAF",
+    "action": "افحص التسريبات وقراءات Fuel Trim بجهاز فحص",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0171",
+   "priority": 3,
+   "related": [
+    "P0170",
+    "P0172",
+    "P0174",
+    "P0175"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel mixture / fuel trim",
+    "description": "System Too Lean (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Shaking, hesitation, high fuel use",
+    "causes": "Vacuum/intake leak, dirty MAF, weak fuel pump/filter, clogged injectors",
+    "action": "Avoid high speeds and steep climbs under heavy load to protect the engine from overheating. Inspect intake and vacuum hoses for air leaks or clean a dirty MAF sensor.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "خلطة الوقود (Fuel Trim)",
+    "description": "خليط الوقود فقير (هواء زائد) – بنك 1",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، ضعف تسارع، تعثر، استهلاك عالي",
+    "causes": "تسريب هواء (خراطيم/مانيفولد)، MAF متسخ، فلتر بنزين أو طرمبة ضعيفة، بخاخات مسدودة",
+    "action": "افحص تسريب الهواء، نظّف MAF، افحص ضغط البنزين. الخلطة الفقيرة تسخّن المحرك فلا تهمل العطل",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0172",
+   "priority": 3,
+   "related": [
+    "P0170",
+    "P0171",
+    "P0174",
+    "P0175"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel mixture / fuel trim",
+    "description": "System Too Rich (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Black smoke, fuel smell, high fuel use",
+    "causes": "Leaking injector, high fuel pressure, faulty MAF, clogged air filter",
+    "action": "Avoid prolonged idling to prevent overheating and damaging the catalytic converter. Inspect the air filter, fuel pressure regulator, and spark plugs.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "خلطة الوقود (Fuel Trim)",
+    "description": "خليط الوقود غني (بنزين زائد) – بنك 1",
+    "severity": "متوسطة",
+    "symptoms": "دخان أسود، رائحة بنزين، استهلاك عالي",
+    "causes": "بخاخ بيسرّب، ضغط وقود عالي، MAF تالف، فلتر هواء مسدود",
+    "action": "بدّل فلتر الهواء وافحص المنظّم والبخاخات. الخلطة الغنية بتتلف الكتاليزر",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0174",
+   "priority": 3,
+   "related": [
+    "P0170",
+    "P0171",
+    "P0172",
+    "P0175"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel mixture / fuel trim",
+    "description": "System Too Lean (Bank 2)",
+    "severity": "Medium",
+    "symptoms": "Shaking, poor performance, high fuel use",
+    "causes": "Air leak on bank 2, clogged injectors, low fuel pressure",
+    "action": "Reduce engine load and inspect intake and vacuum lines on Bank 2 for leaks, as well as the fuel filter and fuel pump pressure.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "خلطة الوقود (Fuel Trim)",
+    "description": "خليط الوقود فقير – بنك 2",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، ضعف أداء، استهلاك عالي",
+    "causes": "تسريب هواء في جانب البنك 2، بخاخات مسدودة، ضغط وقود ضعيف",
+    "action": "افحص تسريب الهواء وضغط الوقود",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0175",
+   "priority": 3,
+   "related": [
+    "P0170",
+    "P0171",
+    "P0172",
+    "P0174"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel mixture / fuel trim",
+    "description": "System Too Rich (Bank 2)",
+    "severity": "Medium",
+    "symptoms": "Black smoke, fuel smell",
+    "causes": "Leaking injector, high pressure, MAF",
+    "action": "Check injectors, fuel pressure and air filter",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "خلطة الوقود (Fuel Trim)",
+    "description": "خليط الوقود غني – بنك 2",
+    "severity": "متوسطة",
+    "symptoms": "دخان أسود، رائحة بنزين",
+    "causes": "بخاخ بيسرّب، ضغط عالي، MAF",
+    "action": "افحص البخاخات وضغط الوقود وفلتر الهواء",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0087",
+   "priority": 2,
+   "related": [
+    "P0190",
+    "P0191",
+    "P0230"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel pressure & pump",
+    "description": "Fuel Rail/System Pressure Too Low",
+    "severity": "High",
+    "symptoms": "Power loss, stalling under acceleration, hard start",
+    "causes": "Clogged fuel filter, weak pump, pressure regulator",
+    "action": "Replace filter, test pump and fuel pressure. Engine may cut out while driving",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "ضغط الوقود والطرمبة",
+    "description": "ضغط قضيب الوقود منخفض جدًا",
+    "severity": "عالية",
+    "symptoms": "ضعف قدرة، فصل عند التسارع، صعوبة تشغيل",
+    "causes": "فلتر بنزين مسدود، طرمبة ضعيفة، منظم ضغط",
+    "action": "بدّل الفلتر وافحص الطرمبة وضغط الوقود. قد يفصل المحرك أثناء السير",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0190",
+   "priority": 2,
+   "related": [
+    "P0087",
+    "P0191",
+    "P0230"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel pressure & pump",
+    "description": "Fuel Rail Pressure (FRP) Sensor Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Hard start, misfire, power loss, limp mode",
+    "causes": "Faulty sensor, broken wire, high-pressure pump problem",
+    "action": "If you experience severe hesitation or hard starting, pull over immediately. Check the fuel rail pressure sensor connector and fuel level, then consult a fuel-injection specialist.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "ضغط الوقود والطرمبة",
+    "description": "عطل في دائرة حساس ضغط قضيب الوقود (FRP)",
+    "severity": "عالية",
+    "symptoms": "صعوبة تشغيل، تقطيع، ضعف قدرة، الدخول في وضع الطوارئ",
+    "causes": "حساس تالف، سلك مقطوع، مشكلة في طرمبة الضغط العالي",
+    "action": "افحص الحساس والأسلاك. تجنب القيادة الطويلة لأن الضغط غير المنضبط يضر المحرك",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0191",
+   "priority": 2,
+   "related": [
+    "P0087",
+    "P0190",
+    "P0230"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel & Air Metering",
+    "group": "Fuel pressure & pump",
+    "description": "Fuel Rail Pressure Sensor Circuit Range/Performance",
+    "severity": "High",
+    "symptoms": "Stalling, power loss, hard start",
+    "causes": "Faulty sensor, fuel filter, pump",
+    "action": "Check actual fuel pressure, filter and sensor",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "قياس الوقود والهواء",
+    "group": "ضغط الوقود والطرمبة",
+    "description": "أداء حساس ضغط قضيب الوقود غير منطقي",
+    "severity": "عالية",
+    "symptoms": "فصل، ضعف قدرة، صعوبة تشغيل",
+    "causes": "حساس تالف، فلتر وقود، طرمبة",
+    "action": "افحص ضغط الوقود الفعلي والفلتر والحساس",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0230",
+   "priority": 2,
+   "related": [
+    "P0087",
+    "P0190",
+    "P0191"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel pressure & pump",
+    "description": "Fuel Pump Primary Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Engine won't start or stalls while driving, power loss",
+    "causes": "Failed fuel pump, relay or fuse, wiring",
+    "action": "If the car stalls, avoid repeated prolonged cranking to protect the battery and starter motor. Check the fuel pump fuse and relay first.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "ضغط الوقود والطرمبة",
+    "description": "عطل في الدائرة الأساسية لطرمبة البنزين",
+    "severity": "عالية",
+    "symptoms": "المحرك لا يدور أو يفصل أثناء السير، ضعف قدرة",
+    "causes": "طرمبة تالفة، ريلاي أو فيوز، سلك",
+    "action": "افحص الفيوز والريلاي وصوت الطرمبة عند فتح السويتش، وبدّل التالف. خطر الفصل أثناء القيادة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0201",
+   "priority": 2,
+   "related": [
+    "P0202",
+    "P0203",
+    "P0204"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel injectors",
+    "description": "Injector Circuit Malfunction - Cylinder 1",
+    "severity": "High",
+    "symptoms": "Faulty injector, loose wiring/connector, ECM driver fault",
+    "causes": "Check cyl 1 injector connector/wiring and resistance; replace if faulty. Avoid long drives to protect the catalytic converter",
+    "action": "Do not drive long distances while the engine is shaking heavily to avoid catalytic converter damage. Inspect the Cylinder 1 injector connector and electrical signal.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "بخاخات الوقود",
+    "description": "عطل في دائرة بخاخ الوقود – سلندر 1",
+    "severity": "عالية",
+    "symptoms": "اهتزاز، تقطيع، ضعف قدرة، استهلاك وقود عالي",
+    "causes": "بخاخ تالف، سلك أو فيشة مفكوكة، عطل في الكمبيوتر (ECM)",
+    "action": "افحص فيشة وأسلاك بخاخ 1 وقِس مقاومته، وبدّله لو تالف. تجنب القيادة الطويلة لأن عدم الاحتراق يتلف الكتاليزر",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0202",
+   "priority": 2,
+   "related": [
+    "P0201",
+    "P0203",
+    "P0204"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel injectors",
+    "description": "Injector Circuit Malfunction - Cylinder 2",
+    "severity": "High",
+    "symptoms": "Faulty injector, loose wiring/connector, ECM driver fault",
+    "causes": "Check cyl 2 injector connector/wiring and resistance; replace if faulty. Avoid long drives to protect the catalytic converter",
+    "action": "Avoid hard acceleration and head to a nearby workshop to inspect the Cylinder 2 injector connector, clean the injector, or test its coil resistance.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "بخاخات الوقود",
+    "description": "عطل في دائرة بخاخ الوقود – سلندر 2",
+    "severity": "عالية",
+    "symptoms": "اهتزاز، تقطيع، ضعف قدرة، استهلاك وقود عالي",
+    "causes": "بخاخ تالف، سلك أو فيشة مفكوكة، عطل في الكمبيوتر (ECM)",
+    "action": "افحص فيشة وأسلاك بخاخ 2 وقِس مقاومته، وبدّله لو تالف. تجنب القيادة الطويلة لأن عدم الاحتراق يتلف الكتاليزر",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0203",
+   "priority": 2,
+   "related": [
+    "P0201",
+    "P0202",
+    "P0204"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel injectors",
+    "description": "Injector Circuit Malfunction - Cylinder 3",
+    "severity": "High",
+    "symptoms": "Faulty injector, loose wiring/connector, ECM driver fault",
+    "causes": "Check cyl 3 injector connector/wiring and resistance; replace if faulty. Avoid long drives to protect the catalytic converter",
+    "action": "Reduce speed and avoid straining the engine. Check the Cylinder 3 injector wiring harness for breaks or short circuits.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "بخاخات الوقود",
+    "description": "عطل في دائرة بخاخ الوقود – سلندر 3",
+    "severity": "عالية",
+    "symptoms": "اهتزاز، تقطيع، ضعف قدرة، استهلاك وقود عالي",
+    "causes": "بخاخ تالف، سلك أو فيشة مفكوكة، عطل في الكمبيوتر (ECM)",
+    "action": "افحص فيشة وأسلاك بخاخ 3 وقِس مقاومته، وبدّله لو تالف. تجنب القيادة الطويلة لأن عدم الاحتراق يتلف الكتاليزر",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0204",
+   "priority": 2,
+   "related": [
+    "P0201",
+    "P0202",
+    "P0203"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Fuel Injection System",
+    "group": "Fuel injectors",
+    "description": "Injector Circuit Malfunction - Cylinder 4",
+    "severity": "High",
+    "symptoms": "Faulty injector, loose wiring/connector, ECM driver fault",
+    "causes": "Check cyl 4 injector connector/wiring and resistance; replace if faulty. Avoid long drives to protect the catalytic converter",
+    "action": "Drive cautiously to the nearest repair shop and do not ignore engine vibration. Inspect the Cylinder 4 injector plug and test injector operation.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "نظام حقن الوقود",
+    "group": "بخاخات الوقود",
+    "description": "عطل في دائرة بخاخ الوقود – سلندر 4",
+    "severity": "عالية",
+    "symptoms": "اهتزاز، تقطيع، ضعف قدرة، استهلاك وقود عالي",
+    "causes": "بخاخ تالف، سلك أو فيشة مفكوكة، عطل في الكمبيوتر (ECM)",
+    "action": "افحص فيشة وأسلاك بخاخ 4 وقِس مقاومته، وبدّله لو تالف. تجنب القيادة الطويلة لأن عدم الاحتراق يتلف الكتاليزر",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0115",
+   "priority": 2,
+   "related": [
+    "P0116",
+    "P0117",
+    "P0118",
+    "P0125",
+    "P0128"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Engine Coolant Temperature (ECT) Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Fan always on, wrong temp reading, hard start",
+    "causes": "Faulty ECT sensor, broken wire, connector",
+    "action": "Watch the temperature gauge closely and avoid heavy stop-and-go traffic. Check coolant levels in the reservoir and radiator and confirm the cooling fan operates before driving.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "عطل في دائرة حساس حرارة مياه المحرك (ECT)",
+    "severity": "عالية",
+    "symptoms": "المروحة شغالة باستمرار، قراءة حرارة غلط، صعوبة تشغيل",
+    "causes": "حساس ECT تالف، سلك مقطوع، فيشة",
+    "action": "افحص الحساس والتوصيلات بسرعة لأن القراءة الغلط ممكن تخفي سخونة حقيقية، وراقب عداد الحرارة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0116",
+   "priority": 3,
+   "related": [
+    "P0115",
+    "P0117",
+    "P0118",
+    "P0125",
+    "P0128"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Engine Coolant Temperature Circuit Range/Performance",
+    "severity": "Medium",
+    "symptoms": "Fan behaves oddly, hard start, strange temp reading",
+    "causes": "ECT sensor, thermostat, air in cooling system",
+    "action": "Check coolant level, thermostat and sensor",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "أداء حساس حرارة المياه غير منطقي",
+    "severity": "متوسطة",
+    "symptoms": "مروحة تعمل خطأ، تشغيل صعب، قراءة حرارة غريبة",
+    "causes": "حساس ECT، ترموستات، هواء في دورة التبريد",
+    "action": "افحص مستوى المياه والترموستات والحساس",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0117",
+   "priority": 3,
+   "related": [
+    "P0115",
+    "P0116",
+    "P0118",
+    "P0125",
+    "P0128"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Engine Coolant Temperature Circuit Low Input",
+    "severity": "Medium",
+    "symptoms": "Fan always on, higher fuel use, wrong heating",
+    "causes": "Faulty sensor, short in wiring",
+    "action": "Check sensor and wiring; compare with real temperature",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "إشارة منخفضة من حساس ECT (يقرأ حرارة عالية جدًا)",
+    "severity": "متوسطة",
+    "symptoms": "المروحة شغالة دائمًا، استهلاك أعلى، تسخين غير صحيح",
+    "causes": "حساس تالف، ماس في السلك",
+    "action": "افحص الحساس والسلك وقارن بقراءة حرارة حقيقية",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0118",
+   "priority": 2,
+   "related": [
+    "P0115",
+    "P0116",
+    "P0117",
+    "P0125",
+    "P0128"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Engine Coolant Temperature (ECT) Circuit High Input",
+    "severity": "High",
+    "symptoms": "Hard start, black smoke, fan misbehaves",
+    "causes": "Open circuit, faulty sensor",
+    "action": "Pull over safely if actual engine temperature rises or coolant boils. Never open the radiator cap while the engine is hot, and inspect the ECT sensor connector.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "إشارة عالية من حساس ECT (يقرأ حرارة منخفضة جدًا)",
+    "severity": "عالية",
+    "symptoms": "تشغيل صعب، دخان أسود، المروحة لا تعمل صح",
+    "causes": "دائرة مفتوحة، حساس تالف",
+    "action": "افحص الحساس والفيشة وبدّل التالف. راقب الحرارة يدويًا لحد الإصلاح",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0125",
+   "priority": 4,
+   "related": [
+    "P0115",
+    "P0116",
+    "P0117",
+    "P0118",
+    "P0128"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Insufficient Coolant Temperature for Closed Loop Fuel Control",
+    "severity": "Low",
+    "symptoms": "Higher fuel use, weak heater",
+    "causes": "Thermostat stuck open, ECT sensor",
+    "action": "Check thermostat and sensor",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "حرارة المحرك لا تصل للمطلوب للتحكم المغلق",
+    "severity": "منخفضة",
+    "symptoms": "استهلاك وقود أعلى، سخان ضعيف",
+    "causes": "ترموستات عالق مفتوح، حساس ECT",
+    "action": "افحص الترموستات والحساس",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0128",
+   "priority": 4,
+   "related": [
+    "P0115",
+    "P0116",
+    "P0117",
+    "P0118",
+    "P0125"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Coolant temperature & thermostat",
+    "description": "Coolant Thermostat (Coolant Temperature Below Thermostat Regulating Temperature)",
+    "severity": "Low",
+    "symptoms": "Weak heater, higher fuel use, slow warm-up",
+    "causes": "Thermostat stuck open, temperature sensor",
+    "action": "Safe to drive short distances, but avoid aggressive acceleration while the engine is cold. Have the thermostat inspected soon to restore optimal fuel economy.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "حرارة المياه والترموستات",
+    "description": "الترموستات لا يوصّل المحرك لحرارة التشغيل (مفتوح دائمًا)",
+    "severity": "منخفضة",
+    "symptoms": "السخان ضعيف، استهلاك وقود أعلى، الحرارة بطيئة الارتفاع",
+    "causes": "ترموستات عالق مفتوح، حساس حرارة",
+    "action": "بدّل الترموستات. ممكن القيادة لكن بدون إهمال طويل",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0217",
+   "priority": 1,
+   "related": [
+    "P0480"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Overheating & cooling fan",
+    "description": "Engine Overtemperature Condition",
+    "severity": "Critical",
+    "symptoms": "Temp gauge in red, steam, warning light",
+    "causes": "Low coolant, stuck thermostat, failed fan, clogged radiator, weak water pump",
+    "action": "Pull over immediately in a safe location and shut off the engine! Continuing to drive can blow the head gasket or warp the engine. Let it cool completely before checking coolant and fans.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "السخونة ومروحة التبريد",
+    "description": "ارتفاع شديد في درجة حرارة المحرك",
+    "severity": "حرجة",
+    "symptoms": "عداد الحرارة في الأحمر، بخار، لمبة الحرارة",
+    "causes": "نقص مياه، ترموستات عالق، مروحة معطلة، رادياتير مسدود، طرمبة مياه ضعيفة",
+    "action": "اركن فورًا واطفئ المحرك واترك المحرك يبرد ولا تفتح غطاء الرادياتير وهو ساخن. لا تكمل القيادة لتفادي كسر وش السلندر",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "P0480",
+   "priority": 2,
+   "related": [
+    "P0217"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Cooling & Engine",
+    "group": "Overheating & cooling fan",
+    "description": "Cooling Fan 1 Control Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Overheating in traffic, fan not working",
+    "causes": "Relay, fan motor, fuse",
+    "action": "Check relay, fuse and fan; avoid traffic and watch temperature",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التبريد والمحرك",
+    "group": "السخونة ومروحة التبريد",
+    "description": "عطل في دائرة تحكم مروحة التبريد 1",
+    "severity": "عالية",
+    "symptoms": "ارتفاع الحرارة في الزحمة، المروحة لا تعمل",
+    "causes": "ريلاي، موتور المروحة، فيوز",
+    "action": "افحص الريلاي والفيوز والمروحة. تجنب الزحمة وراقب الحرارة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0130",
+   "priority": 3,
+   "related": [
+    "P0131",
+    "P0133",
+    "P0134",
+    "P0135"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor before catalyst (B1S1)",
+    "description": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 1)",
+    "severity": "Medium",
+    "symptoms": "High fuel use, high emissions, unstable running",
+    "causes": "Aged sensor, wire burned by exhaust heat, exhaust leak",
+    "action": "Safe for short trips at moderate speeds. Inspect the upstream O2 sensor connector and avoid delaying repair to prevent excessive fuel consumption or catalytic converter wear.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين قبل الكتاليزر (B1S1)",
+    "description": "عطل في دائرة حساس الأكسجين (بنك 1 – حساس 1)",
+    "severity": "متوسطة",
+    "symptoms": "استهلاك وقود زائد، عادم مرتفع، أداء غير ثابت",
+    "causes": "حساس بالي، سلك محروق من حرارة العادم، تسريب عادم",
+    "action": "افحص الأسلاك وتسريب العادم وبدّل الحساس",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0131",
+   "priority": 3,
+   "related": [
+    "P0130",
+    "P0133",
+    "P0134",
+    "P0135"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor before catalyst (B1S1)",
+    "description": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1)",
+    "severity": "Medium",
+    "symptoms": "Higher fuel use, lean mixture",
+    "causes": "Aged sensor, exhaust leak, wiring",
+    "action": "Check for exhaust leaks, replace sensor",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين قبل الكتاليزر (B1S1)",
+    "description": "جهد منخفض في حساس الأكسجين (بنك 1 – حساس 1)",
+    "severity": "متوسطة",
+    "symptoms": "استهلاك أعلى، خلطة فقيرة",
+    "causes": "حساس بالي، تسريب عادم، سلك",
+    "action": "افحص تسريب العادم والحساس وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0133",
+   "priority": 3,
+   "related": [
+    "P0130",
+    "P0131",
+    "P0134",
+    "P0135"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor before catalyst (B1S1)",
+    "description": "O2 Sensor Circuit Slow Response (Bank 1 Sensor 1)",
+    "severity": "Medium",
+    "symptoms": "High fuel use, mild performance loss",
+    "causes": "Aged or dirty sensor, exhaust leak",
+    "action": "Avoid aggressive driving and use clean, quality fuel. Check for exhaust leaks ahead of the sensor, and replace the O2 sensor if the code returns.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين قبل الكتاليزر (B1S1)",
+    "description": "بطء استجابة حساس الأكسجين (بنك 1 – حساس 1)",
+    "severity": "متوسطة",
+    "symptoms": "استهلاك وقود زائد، ضعف أداء خفيف",
+    "causes": "حساس مسن أو متسخ، تسريب عادم",
+    "action": "بدّل حساس الأكسجين (عادةً عمره 100 ألف كم تقريبًا)",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0134",
+   "priority": 3,
+   "related": [
+    "P0130",
+    "P0131",
+    "P0133",
+    "P0135"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor before catalyst (B1S1)",
+    "description": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 1)",
+    "severity": "Medium",
+    "symptoms": "Higher fuel use, unstable running",
+    "causes": "Dead sensor, broken wire, heater fuse",
+    "action": "Check wiring/fuse, replace sensor",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين قبل الكتاليزر (B1S1)",
+    "description": "لا نشاط في حساس الأكسجين (بنك 1 – حساس 1)",
+    "severity": "متوسطة",
+    "symptoms": "استهلاك أعلى، أداء غير ثابت",
+    "causes": "حساس ميت، سلك مقطوع، فيوز السخان",
+    "action": "افحص السلك والفيوز وبدّل الحساس",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0135",
+   "priority": 4,
+   "related": [
+    "P0130",
+    "P0131",
+    "P0133",
+    "P0134"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor before catalyst (B1S1)",
+    "description": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 1)",
+    "severity": "Low",
+    "symptoms": "Higher fuel use when cold",
+    "causes": "Burned heater element, blown fuse, wiring",
+    "action": "Safe to drive initially, though warm-up emissions and fuel trim will be affected. Have an auto electrician check the O2 heater fuse and wiring harness.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين قبل الكتاليزر (B1S1)",
+    "description": "عطل في سخان حساس الأكسجين (بنك 1 – حساس 1)",
+    "severity": "منخفضة",
+    "symptoms": "استهلاك وقود أعلى على البارد",
+    "causes": "سخان الحساس محروق، فيوز، سلك",
+    "action": "افحص الفيوز والأسلاك وبدّل الحساس",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0136",
+   "priority": 4,
+   "related": [
+    "P0137",
+    "P0140",
+    "P0141",
+    "P2096"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor after catalyst (B1S2)",
+    "description": "O2 Sensor Circuit Malfunction (Bank 1 Sensor 2)",
+    "severity": "Low",
+    "symptoms": "Usually none",
+    "causes": "Sensor or wiring fault",
+    "action": "Check wiring, replace sensor",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين بعد الكتاليزر (B1S2)",
+    "description": "عطل في دائرة حساس الأكسجين (بنك 1 – حساس 2)",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض",
+    "causes": "حساس أو سلك",
+    "action": "افحص السلك وبدّل الحساس",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0137",
+   "priority": 4,
+   "related": [
+    "P0136",
+    "P0140",
+    "P0141",
+    "P2096"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor after catalyst (B1S2)",
+    "description": "O2 Sensor Circuit Low Voltage (Bank 1 Sensor 2)",
+    "severity": "Low",
+    "symptoms": "Usually none",
+    "causes": "Aged sensor, exhaust leak",
+    "action": "Check exhaust leaks, replace sensor",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين بعد الكتاليزر (B1S2)",
+    "description": "جهد منخفض في حساس الأكسجين (بنك 1 – حساس 2)",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض",
+    "causes": "حساس بالي، تسريب عادم",
+    "action": "افحص تسريب العادم وبدّل الحساس",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0140",
+   "priority": 4,
+   "related": [
+    "P0136",
+    "P0137",
+    "P0141",
+    "P2096"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor after catalyst (B1S2)",
+    "description": "O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 2)",
+    "severity": "Low",
+    "symptoms": "Usually none",
+    "causes": "Dead sensor, wiring",
+    "action": "Check wiring, replace sensor",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين بعد الكتاليزر (B1S2)",
+    "description": "لا نشاط في حساس الأكسجين (بنك 1 – حساس 2)",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض",
+    "causes": "حساس ميت، سلك",
+    "action": "افحص السلك وبدّل الحساس",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0141",
+   "priority": 4,
+   "related": [
+    "P0136",
+    "P0137",
+    "P0140",
+    "P2096"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor after catalyst (B1S2)",
+    "description": "O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 2)",
+    "severity": "Low",
+    "symptoms": "Usually no noticeable symptoms",
+    "causes": "Burned heater element, fuse, wiring",
+    "action": "You can continue driving normally until your next scheduled service. Inspect the sensor fuse and underbody wiring for road debris or speed-bump damage.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين بعد الكتاليزر (B1S2)",
+    "description": "عطل في سخان حساس الأكسجين (بنك 1 – حساس 2، بعد الكتاليزر)",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض ملحوظة",
+    "causes": "سخان محروق، فيوز، سلك",
+    "action": "بدّل الحساس. غير مؤثر على أمان القيادة",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P2096",
+   "priority": 4,
+   "related": [
+    "P0136",
+    "P0137",
+    "P0140",
+    "P0141"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "O2 sensor after catalyst (B1S2)",
+    "description": "Post Catalyst Fuel Trim System Too Lean (Bank 1)",
+    "severity": "Low",
+    "symptoms": "Usually none",
+    "causes": "O2 sensor, exhaust leak",
+    "action": "Check O2 sensor and exhaust leaks",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "حساس الأكسجين بعد الكتاليزر (B1S2)",
+    "description": "ضبط الوقود بعد الكتاليزر فقير – بنك 1",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض",
+    "causes": "حساس أكسجين، تسريب عادم",
+    "action": "افحص حساس الأكسجين وتسريب العادم",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0420",
+   "priority": 3,
+   "related": [
+    "P0430"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "Catalytic converter",
+    "description": "Catalyst System Efficiency Below Threshold (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Usually none; rotten-egg smell, higher fuel use",
+    "causes": "Worn catalytic converter, O2 sensor, exhaust leak, past misfire",
+    "action": "The vehicle remains drivable, but do not delay inspection too long to avoid catalyst clogging and power loss. Rule out exhaust leaks and faulty O2 sensors first.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "المحول الحفاز (الكتاليزر)",
+    "description": "كفاءة الكتاليزر (المحول الحفاز) أقل من المطلوب – بنك 1",
+    "severity": "متوسطة",
+    "symptoms": "غالبًا لا أعراض، رائحة بيض فاسد أحيانًا، استهلاك أعلى",
+    "causes": "كتاليزر متهالك، حساس أكسجين، تسريب عادم، misfire سابق",
+    "action": "افحص حساسات الأكسجين وتسريب العادم أولًا قبل تبديل الكتاليزر. ممكن القيادة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0430",
+   "priority": 3,
+   "related": [
+    "P0420"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "O2 Sensors & Exhaust",
+    "group": "Catalytic converter",
+    "description": "Catalyst System Efficiency Below Threshold (Bank 2)",
+    "severity": "Medium",
+    "symptoms": "Usually none; sulfur smell",
+    "causes": "Worn catalytic converter, O2 sensor, leak",
+    "action": "Check O2 sensors and exhaust before replacing the converter",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "حساسات الأكسجين والعادم",
+    "group": "المحول الحفاز (الكتاليزر)",
+    "description": "كفاءة الكتاليزر أقل من المطلوب – بنك 2",
+    "severity": "متوسطة",
+    "symptoms": "غالبًا لا أعراض، رائحة كبريت",
+    "causes": "كتاليزر متهالك، حساس أكسجين، تسريب",
+    "action": "افحص حساسات الأكسجين والعادم قبل تبديل الكتاليزر",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0300",
+   "priority": 2,
+   "related": [
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Random/Multiple Cylinder Misfire Detected",
+    "severity": "High",
+    "symptoms": "Heavy shaking, severe power loss, flashing check-engine light",
+    "causes": "Old plugs/coils, air leak, bad fuel, low compression",
+    "action": "If the Check Engine light is flashing continuously, pull over immediately to protect the catalytic converter. If steady, drive gently and inspect spark plugs, coils, and fuel pressure.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "misfire عشوائي أو في أكثر من سلندر",
+    "severity": "عالية",
+    "symptoms": "رعشة قوية، ضعف شديد، لمبة الإنذار بتفلّش",
+    "causes": "بوجيهات/كويلات قديمة، تسريب هواء، وقود رديء، ضغط ضعيف",
+    "action": "بدّل البوجيهات والكويلات وافحص تسريب الهواء. لو اللمبة بتفلّش قلّل السرعة وروح الورشة لأن الكتاليزر ممكن يتلف",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0301",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 1 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, RPM needle jitter, flashing check-engine light, power loss",
+    "causes": "Worn spark plug or coil on cyl 1, weak injector, low compression",
+    "action": "Avoid heavy throttle and schedule a checkup. Usually caused by a worn spark plug or ignition coil on Cylinder 1—swapping the coil with another cylinder helps confirm.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 1",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 1 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 1 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0302",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0301",
+    "P0303",
+    "P0304",
+    "P0305",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 2 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, RPM needle jitter, flashing check-engine light, power loss",
+    "causes": "Worn spark plug or coil on cyl 2, weak injector, low compression",
+    "action": "Reduce speed and do not ignore engine roughness to prevent catalyst damage. Inspect the Cylinder 2 spark plug and ignition coil.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 2",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 2 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 2 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0303",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0304",
+    "P0305",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 3 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, RPM needle jitter, flashing check-engine light, power loss",
+    "causes": "Worn spark plug or coil on cyl 3, weak injector, low compression",
+    "action": "Drive smoothly to a service center. Check the Cylinder 3 spark plug and coil, and inspect the spark plug well for oil leaks.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 3",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 3 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 3 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0304",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0305",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 4 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, RPM needle jitter, flashing check-engine light, power loss",
+    "causes": "Worn spark plug or coil on cyl 4, weak injector, low compression",
+    "action": "Avoid sudden acceleration and inspect the Cylinder 4 spark plug and coil, as well as the fuel injector connector if misfiring persists.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 4",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 4 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 4 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0305",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0306"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 5 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, flashing light",
+    "causes": "Plug/coil on cyl 5, weak injector, low compression",
+    "action": "Replace plugs; swap cyl 5 coil to confirm and replace",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 5",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 5 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 5 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0306",
+   "priority": 3,
+   "related": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Misfire",
+    "description": "Cylinder 6 Misfire Detected",
+    "severity": "Medium",
+    "symptoms": "Rough idle, shaking, flashing light",
+    "causes": "Plug/coil on cyl 6, weak injector, low compression",
+    "action": "Replace plugs; swap cyl 6 coil to confirm and replace",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "عدم الاحتراق (Misfire)",
+    "description": "حدوث misfire (عدم احتراق) في السلندر 6",
+    "severity": "متوسطة",
+    "symptoms": "رعشة، عداد RPM بيتهز، لمبة الإنذار بتفلّش، ضعف قدرة",
+    "causes": "بوجيه أو كويل السلندر 6 تالف، بخاخ ضعيف، ضغط ضعيف",
+    "action": "بدّل البوجيهات، وبدّل كويل السلندر 6 مع كويل سليم للتأكد؛ لو اللمبة بتفلّش قلّل السرعة واذهب للورشة",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0351",
+   "priority": 2,
+   "related": [
+    "P0352",
+    "P0353",
+    "P0354"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Ignition coils",
+    "description": "Ignition Coil A Primary/Secondary Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Misfire, shaking, power loss",
+    "causes": "Faulty coil, connector, weak spark plug",
+    "action": "Reduce speed and avoid engine strain to prevent unburned fuel from entering the exhaust. Inspect the Cylinder 1 coil connector or replace the coil.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "كويلات الإشعال",
+    "description": "عطل في الكويل A (الدائرة الابتدائية/الثانوية)",
+    "severity": "عالية",
+    "symptoms": "تقطيع، رعشة، ضعف قدرة",
+    "causes": "كويل تالف، فيشة، بوجيه ضعيف",
+    "action": "بدّل الكويل وافحص البوجيه",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0352",
+   "priority": 2,
+   "related": [
+    "P0351",
+    "P0353",
+    "P0354"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Ignition coils",
+    "description": "Ignition Coil B Primary/Secondary Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Misfire, shaking, power loss",
+    "causes": "Faulty coil, connector, weak spark plug",
+    "action": "Avoid long trips with noticeable engine vibration. Check the Cylinder 2 ignition coil wiring and test for proper spark.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "كويلات الإشعال",
+    "description": "عطل في الكويل B (الدائرة الابتدائية/الثانوية)",
+    "severity": "عالية",
+    "symptoms": "تقطيع، رعشة، ضعف قدرة",
+    "causes": "كويل تالف، فيشة، بوجيه ضعيف",
+    "action": "بدّل الكويل وافحص البوجيه",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0353",
+   "priority": 2,
+   "related": [
+    "P0351",
+    "P0352",
+    "P0354"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Ignition coils",
+    "description": "Ignition Coil C Primary/Secondary Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Misfire, shaking",
+    "causes": "Faulty coil, connector",
+    "action": "Replace coil, check spark plug",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "كويلات الإشعال",
+    "description": "عطل في الكويل C",
+    "severity": "عالية",
+    "symptoms": "تقطيع، رعشة",
+    "causes": "كويل تالف، فيشة",
+    "action": "بدّل الكويل وافحص البوجيه",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0354",
+   "priority": 2,
+   "related": [
+    "P0351",
+    "P0352",
+    "P0353"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Ignition coils",
+    "description": "Ignition Coil D Primary/Secondary Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Misfire, shaking",
+    "causes": "Faulty coil, connector",
+    "action": "Replace coil, check spark plug",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "كويلات الإشعال",
+    "description": "عطل في الكويل D",
+    "severity": "عالية",
+    "symptoms": "تقطيع، رعشة",
+    "causes": "كويل تالف، فيشة",
+    "action": "بدّل الكويل وافحص البوجيه",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0016",
+   "priority": 2,
+   "related": [
+    "P0335",
+    "P0336",
+    "P0340",
+    "P0341"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Crank/cam position & timing",
+    "description": "Crankshaft/Camshaft Position Correlation (Bank 1 Sensor A)",
+    "severity": "High",
+    "symptoms": "Hard start, stalling, severe power loss",
+    "causes": "Stretched/jumped timing chain or belt, faulty sensor",
+    "action": "Check timing marks immediately; don't keep driving - jumped timing can damage valves",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساسات المرفق والكامات والتيمنج",
+    "description": "عدم تطابق بين حساس المرفق وحساس الكامات (مشكلة توقيت)",
+    "severity": "عالية",
+    "symptoms": "صعوبة تشغيل، فصل، ضعف شديد",
+    "causes": "سلسلة/سير تيمنج ممطوط أو قافز، حساس تالف",
+    "action": "افحص علامات التيمنج فورًا. لا تكمل القيادة لأن قفزة التيمنج قد تتلف الصمامات",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0335",
+   "priority": 1,
+   "related": [
+    "P0016",
+    "P0336",
+    "P0340",
+    "P0341"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Crank/cam position & timing",
+    "description": "Crankshaft Position Sensor A Circuit Malfunction",
+    "severity": "Critical",
+    "symptoms": "Engine won't start or stalls suddenly, tachometer dead",
+    "causes": "Faulty sensor, wiring, damaged reluctor wheel",
+    "action": "The engine may stall unexpectedly or fail to restart. Park in a safe place immediately and do not take highway trips until the crankshaft sensor is inspected or replaced.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساسات المرفق والكامات والتيمنج",
+    "description": "عطل في دائرة حساس عمود المرفق (Crankshaft Position Sensor)",
+    "severity": "حرجة",
+    "symptoms": "المحرك لا يدور أو يفصل فجأة، عداد RPM لا يعمل",
+    "causes": "حساس تالف، سلك، ترس الحساس تالف",
+    "action": "لا تعتمد على السيارة؛ بدّل الحساس فورًا لأن المحرك ممكن يفصل أثناء السير",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "P0336",
+   "priority": 2,
+   "related": [
+    "P0016",
+    "P0335",
+    "P0340",
+    "P0341"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Crank/cam position & timing",
+    "description": "Crankshaft Position Sensor A Circuit Range/Performance",
+    "severity": "High",
+    "symptoms": "Misfire, hard start, stalling",
+    "causes": "Dirty or faulty sensor, wrong gap, reluctor wheel",
+    "action": "Check sensor and reluctor wheel, replace sensor",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساسات المرفق والكامات والتيمنج",
+    "description": "أداء حساس عمود المرفق غير منطقي",
+    "severity": "عالية",
+    "symptoms": "تقطيع، صعوبة تشغيل، فصل",
+    "causes": "حساس متسخ أو تالف، مسافة غلط، ترس",
+    "action": "افحص الحساس والترس وبدّله",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0340",
+   "priority": 2,
+   "related": [
+    "P0016",
+    "P0335",
+    "P0336",
+    "P0341"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Crank/cam position & timing",
+    "description": "Camshaft Position Sensor A Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Hard start, misfire, power loss",
+    "causes": "Faulty sensor, wiring, timing problem",
+    "action": "Avoid high speeds as the engine may enter limp mode or stall. Check the camshaft sensor connector and engine oil level before visiting a technician.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساسات المرفق والكامات والتيمنج",
+    "description": "عطل في دائرة حساس عمود الكامات (Camshaft Position Sensor)",
+    "severity": "عالية",
+    "symptoms": "صعوبة تشغيل، تقطيع، ضعف قدرة",
+    "causes": "حساس تالف، سلك، مشكلة في التوقيت",
+    "action": "افحص الحساس والفيشة وبدّله. اذهب للورشة بحرص",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0341",
+   "priority": 2,
+   "related": [
+    "P0016",
+    "P0335",
+    "P0336",
+    "P0340"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Crank/cam position & timing",
+    "description": "Camshaft Position Sensor A Circuit Range/Performance",
+    "severity": "High",
+    "symptoms": "Hard start, misfire",
+    "causes": "Sensor, timing out of position",
+    "action": "Check sensor and timing",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساسات المرفق والكامات والتيمنج",
+    "description": "أداء حساس عمود الكامات غير منطقي",
+    "severity": "عالية",
+    "symptoms": "صعوبة تشغيل، تقطيع",
+    "causes": "حساس، توقيت غير مضبوط",
+    "action": "افحص الحساس والتيمنج",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0010",
+   "priority": 3,
+   "related": [
+    "P0011"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Variable Valve Timing",
+    "group": "Variable valve timing (VVT)",
+    "description": "“A” Camshaft Position Actuator Circuit (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Power loss, unstable idle, higher fuel use",
+    "causes": "VVT solenoid fault, low/dirty oil, wiring",
+    "action": "Change oil, check VVT solenoid and connector",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "توقيت الصمامات المتغير (VVT)",
+    "group": "توقيت الصمامات المتغير (VVT)",
+    "description": "عطل في دائرة محرك توقيت الكامات (VVT) – بنك 1",
+    "severity": "متوسطة",
+    "symptoms": "ضعف قدرة، رولانتي غير ثابت، استهلاك أعلى",
+    "causes": "سولينويد VVT تالف، زيت قليل أو متسخ، سلك",
+    "action": "غيّر الزيت وافحص سولينويد VVT وفيشته",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0011",
+   "priority": 3,
+   "related": [
+    "P0010"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Variable Valve Timing",
+    "group": "Variable valve timing (VVT)",
+    "description": "“A” Camshaft Position - Timing Over-Advanced or System Performance (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Rough idle, power loss",
+    "causes": "Dirty/sludged oil, VVT solenoid, stretched timing chain",
+    "action": "Change oil and filter; check VVT solenoid and timing",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "توقيت الصمامات المتغير (VVT)",
+    "group": "توقيت الصمامات المتغير (VVT)",
+    "description": "توقيت كامة الشفط متقدم أكثر من اللازم",
+    "severity": "متوسطة",
+    "symptoms": "رعشة في الرولانتي، ضعف قدرة",
+    "causes": "زيت متسخ أو بلزجة، سولينويد VVT، سلسلة تيمنج ممطوطة",
+    "action": "غيّر الزيت والفلتر وافحص سولينويد VVT والتيمنج",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0325",
+   "priority": 3,
+   "related": [
+    "—"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Ignition & Engine",
+    "group": "Knock sensor",
+    "description": "Knock Sensor 1 Circuit Malfunction (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Power loss, pinging noise, higher fuel use",
+    "causes": "Faulty sensor, broken wire, wrong tightening torque",
+    "action": "Avoid hard acceleration and steep hills, and use the manufacturer-recommended fuel octane rating. Inspect the knock sensor connector mounted on the engine block.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الإشعال والمحرك",
+    "group": "حساس الدقّ",
+    "description": "عطل في دائرة حساس الدقّ (Knock Sensor 1)",
+    "severity": "متوسطة",
+    "symptoms": "ضعف قدرة، صوت طرق، استهلاك وقود أعلى",
+    "causes": "حساس تالف، سلك مقطوع، عزم تركيب غير مناسب",
+    "action": "افحص السلك والحساس وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0401",
+   "priority": 4,
+   "related": [
+    "P0402",
+    "P0403"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EGR system",
+    "description": "Exhaust Gas Recirculation (EGR) Flow Insufficient Detected",
+    "severity": "Low",
+    "symptoms": "Knocking on acceleration, high emissions, rough running",
+    "causes": "EGR valve or passage clogged with carbon",
+    "action": "Safe to drive normally for short distances. Have the EGR valve and passages cleaned soon to prevent elevated combustion temperatures or rough idle.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام EGR",
+    "description": "تدفق غاز EGR غير كافٍ",
+    "severity": "منخفضة",
+    "symptoms": "طرق (knock) عند التسارع، ارتفاع الانبعاثات، رعشة",
+    "causes": "صمام EGR مسدود بالكربون، مجرى مسدود",
+    "action": "نظّف صمام EGR ومجاريه أو بدّله",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0402",
+   "priority": 3,
+   "related": [
+    "P0401",
+    "P0403"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EGR system",
+    "description": "Exhaust Gas Recirculation (EGR) Flow Excessive Detected",
+    "severity": "Medium",
+    "symptoms": "Unstable idle, stalling, shaking",
+    "causes": "EGR valve stuck open",
+    "action": "Clean or replace EGR valve",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام EGR",
+    "description": "تدفق EGR زائد عن الحد",
+    "severity": "متوسطة",
+    "symptoms": "رولانتي غير ثابت، فصل، رعشة",
+    "causes": "صمام EGR عالق مفتوح",
+    "action": "نظّف الصمام أو بدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0403",
+   "priority": 4,
+   "related": [
+    "P0401",
+    "P0402"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EGR system",
+    "description": "Exhaust Gas Recirculation (EGR) Control Circuit Malfunction",
+    "severity": "Low",
+    "symptoms": "Usually none; higher emissions",
+    "causes": "Faulty EGR solenoid, wiring",
+    "action": "Check valve and wiring, replace",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام EGR",
+    "description": "عطل في دائرة التحكم في EGR",
+    "severity": "منخفضة",
+    "symptoms": "غالبًا لا أعراض، انبعاثات أعلى",
+    "causes": "سولينويد EGR تالف، سلك",
+    "action": "افحص الصمام والأسلاك وبدّله",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0440",
+   "priority": 4,
+   "related": [
+    "P0441",
+    "P0442",
+    "P0443",
+    "P0446",
+    "P0455",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System (EVAP) Malfunction",
+    "severity": "Low",
+    "symptoms": "Usually none; check-engine light",
+    "causes": "Loose fuel cap, faulty valve, hose",
+    "action": "Pull over safely and tighten the gas cap firmly until it clicks. If the code persists after several drive cycles, inspect EVAP hoses for cracks.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "عطل في نظام التحكم في أبخرة الوقود (EVAP)",
+    "severity": "منخفضة",
+    "symptoms": "لا أعراض غالبًا، لمبة الفحص",
+    "causes": "غطاء خزان غير محكم، صمام، خرطوم",
+    "action": "اربط غطاء البنزين جيدًا ثم افحص خراطيم وصمامات EVAP",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0441",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0442",
+    "P0443",
+    "P0446",
+    "P0455",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Incorrect Purge Flow",
+    "severity": "Low",
+    "symptoms": "Usually none; hard start after refuelling",
+    "causes": "Faulty purge valve, hoses",
+    "action": "Check purge valve and hoses",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "تدفق غير صحيح في تنظيف أبخرة EVAP",
+    "severity": "منخفضة",
+    "symptoms": "لا أعراض غالبًا، صعوبة تشغيل بعد التموين",
+    "causes": "صمام purge تالف، خراطيم",
+    "action": "افحص صمام Purge والخراطيم",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0442",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0441",
+    "P0443",
+    "P0446",
+    "P0455",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Leak Detected (Small Leak)",
+    "severity": "Low",
+    "symptoms": "Check-engine light, faint fuel smell",
+    "causes": "Old fuel cap, cracked hose",
+    "action": "Completely safe to drive. Check the gas cap rubber seal and tighten properly, and have the EVAP purge valve checked at your next maintenance visit.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "تسريب صغير في نظام EVAP",
+    "severity": "منخفضة",
+    "symptoms": "لمبة الفحص فقط، رائحة بنزين خفيفة أحيانًا",
+    "causes": "غطاء خزان قديم، خرطوم مشقوق",
+    "action": "بدّل غطاء البنزين وافحص الخراطيم. ممكن القيادة",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0443",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0441",
+    "P0442",
+    "P0446",
+    "P0455",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Purge Control Valve Circuit",
+    "severity": "Low",
+    "symptoms": "Usually none",
+    "causes": "Faulty valve, wiring",
+    "action": "Check valve and wiring, replace",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "عطل في دائرة صمام Purge",
+    "severity": "منخفضة",
+    "symptoms": "لا أعراض غالبًا",
+    "causes": "صمام تالف، سلك",
+    "action": "افحص الصمام والأسلاك وبدّله",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0446",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0441",
+    "P0442",
+    "P0443",
+    "P0455",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Vent Control Circuit",
+    "severity": "Low",
+    "symptoms": "Difficulty refuelling, check-engine light",
+    "causes": "Faulty vent valve, blocked line",
+    "action": "Check vent valve and wiring",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "عطل في دائرة صمام تهوية EVAP",
+    "severity": "منخفضة",
+    "symptoms": "صعوبة في تعبئة البنزين، لمبة فحص",
+    "causes": "صمام تهوية تالف، مجرى مسدود",
+    "action": "افحص صمام التهوية والأسلاك",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0455",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0441",
+    "P0442",
+    "P0443",
+    "P0446",
+    "P0456"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Leak Detected (Gross/Large Leak)",
+    "severity": "Low",
+    "symptoms": "Fuel smell, check-engine light",
+    "causes": "Missing/loose fuel cap, disconnected hose",
+    "action": "Inspect the gas cap to ensure it is not missing, cracked, or loose. Keep open flames or cigarettes away from the vehicle if you smell strong fuel vapors.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "تسريب كبير في نظام EVAP",
+    "severity": "منخفضة",
+    "symptoms": "رائحة بنزين، لمبة الفحص",
+    "causes": "غطاء خزان مفقود أو مفكوك، خرطوم مفصول",
+    "action": "تأكد من إحكام الغطاء وافحص الخراطيم",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0456",
+   "priority": 4,
+   "related": [
+    "P0440",
+    "P0441",
+    "P0442",
+    "P0443",
+    "P0446",
+    "P0455"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Emissions & Exhaust",
+    "group": "EVAP system (fuel vapour)",
+    "description": "Evaporative Emission Control System Leak Detected (Very Small Leak)",
+    "severity": "Low",
+    "symptoms": "",
+    "causes": "Fuel cap, hose",
+    "action": "Replace cap and check hoses",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "الانبعاثات والعادم",
+    "group": "نظام أبخرة الوقود (EVAP)",
+    "description": "تسريب صغير جدًا في EVAP",
+    "severity": "منخفضة",
+    "symptoms": "لا أعراض",
+    "causes": "غطاء بنزين، خرطوم",
+    "action": "بدّل الغطاء وافحص الخراطيم",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0505",
+   "priority": 4,
+   "related": [
+    "P0506",
+    "P0507"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Speed & Idle Control",
+    "group": "Idle control",
+    "description": "Idle Air Control (IAC) System Malfunction",
+    "severity": "Low",
+    "symptoms": "Unstable/high/low idle, engine may stall",
+    "causes": "Dirty throttle body, faulty IAC valve, air leak",
+    "action": "You may notice fluctuating or low RPM at stops. Avoid heavy traffic if the engine stalls at idle, and clean the throttle body and idle air control valve.",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "السرعة والرولانتي",
+    "group": "التحكم في الرولانتي",
+    "description": "عطل في نظام التحكم في سرعة الدوران الخفيف (IAC)",
+    "severity": "منخفضة",
+    "symptoms": "رولانتي غير مستقر أو عالي/منخفض، المحرك قد يفصل",
+    "causes": "جسم خانق متسخ، صمام IAC تالف، تسريب هواء",
+    "action": "نظّف جسم الخانق والـ IAC وافحص تسريب الهواء",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0506",
+   "priority": 4,
+   "related": [
+    "P0505",
+    "P0507"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Speed & Idle Control",
+    "group": "Idle control",
+    "description": "Idle Control System RPM Lower Than Expected",
+    "severity": "Low",
+    "symptoms": "Low or shaky idle, may stall",
+    "causes": "Dirty throttle body, air leak",
+    "action": "Clean throttle body and check for leaks",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "السرعة والرولانتي",
+    "group": "التحكم في الرولانتي",
+    "description": "دوران الرولانتي أقل من المتوقع",
+    "severity": "منخفضة",
+    "symptoms": "رولانتي منخفض أو اهتزاز، قد يفصل",
+    "causes": "جسم خانق متسخ، تسريب هواء",
+    "action": "نظّف جسم الخانق وافحص التسريب",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0507",
+   "priority": 4,
+   "related": [
+    "P0505",
+    "P0506"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Speed & Idle Control",
+    "group": "Idle control",
+    "description": "Idle Control System RPM Higher Than Expected",
+    "severity": "Low",
+    "symptoms": "High idle",
+    "causes": "Air leak, throttle body",
+    "action": "Check air leaks, clean throttle body",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "السرعة والرولانتي",
+    "group": "التحكم في الرولانتي",
+    "description": "دوران الرولانتي أعلى من المتوقع",
+    "severity": "منخفضة",
+    "symptoms": "رولانتي عالي",
+    "causes": "تسريب هواء، جسم خانق",
+    "action": "افحص تسريب الهواء ونظّف الخانق",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0500",
+   "priority": 3,
+   "related": [
+    "P0571"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Speed & Idle Control",
+    "group": "Vehicle speed & brake switch",
+    "description": "Vehicle Speed Sensor (VSS) Malfunction",
+    "severity": "Medium",
+    "symptoms": "Speedometer not working, rough shifting, ABS may be affected",
+    "causes": "Faulty sensor, wiring, gear",
+    "action": "Monitor your actual road speed carefully since the speedometer and transmission shift points may be affected. Avoid high speeds and inspect the VSS or ABS wheel sensors.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "السرعة والرولانتي",
+    "group": "سرعة السيارة وسويتش الفرامل",
+    "description": "عطل في حساس سرعة السيارة (VSS)",
+    "severity": "متوسطة",
+    "symptoms": "عداد السرعة لا يعمل، تعشيق غير سلس، ABS قد يتأثر",
+    "causes": "حساس تالف، سلك، ترس",
+    "action": "افحص الحساس والأسلاك وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0571",
+   "priority": 4,
+   "related": [
+    "P0500"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Speed & Idle Control",
+    "group": "Vehicle speed & brake switch",
+    "description": "Cruise Control/Brake Switch A Circuit Malfunction",
+    "severity": "Low",
+    "symptoms": "Cruise control not working, brake lights may be affected",
+    "causes": "Faulty or misadjusted brake switch",
+    "action": "Check brake lights, replace switch",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "السرعة والرولانتي",
+    "group": "سرعة السيارة وسويتش الفرامل",
+    "description": "عطل في دائرة سويتش الفرامل (مثبّت السرعة)",
+    "severity": "منخفضة",
+    "symptoms": "مثبت السرعة لا يعمل، أنوار الفرامل قد تتأثر",
+    "causes": "سويتش الفرامل تالف أو غير مضبوط",
+    "action": "افحص أنوار الفرامل وبدّل السويتش",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "P0560",
+   "priority": 3,
+   "related": [
+    "P0562",
+    "P0563",
+    "B1318"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Electrical System",
+    "group": "Charging system & voltage",
+    "description": "System Voltage Malfunction",
+    "severity": "Medium",
+    "symptoms": "Intermittent electrical faults",
+    "causes": "Battery, alternator, terminals",
+    "action": "Check battery, alternator and terminals",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "النظام الكهربائي",
+    "group": "الشحن وجهد النظام",
+    "description": "عطل في جهد النظام الكهربائي",
+    "severity": "متوسطة",
+    "symptoms": "أعطال كهربائية متقطعة",
+    "causes": "بطارية، دينامو، أقطاب",
+    "action": "افحص البطارية والدينامو والأقطاب",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0562",
+   "priority": 2,
+   "related": [
+    "P0560",
+    "P0563",
+    "B1318"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Electrical System",
+    "group": "Charging system & voltage",
+    "description": "System Voltage Low",
+    "severity": "High",
+    "symptoms": "Dim lights, hard start, random electrical faults",
+    "causes": "Weak battery or alternator, loose terminals",
+    "action": "Turn off non-essential electrical loads (A/C, audio, defroster) and drive immediately to have the battery and alternator tested before the vehicle stalls.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "النظام الكهربائي",
+    "group": "الشحن وجهد النظام",
+    "description": "جهد النظام الكهربائي منخفض",
+    "severity": "عالية",
+    "symptoms": "إضاءة ضعيفة، صعوبة تشغيل، أعطال كهربائية متفرقة",
+    "causes": "بطارية ضعيفة، دينامو ضعيف، قطبين مفكوكين",
+    "action": "افحص البطارية والدينامو والأقطاب. لو بتشتغل على البطارية بس هتفصل قريب",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0563",
+   "priority": 1,
+   "related": [
+    "P0560",
+    "P0562",
+    "B1318"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Electrical System",
+    "group": "Charging system & voltage",
+    "description": "System Voltage High",
+    "severity": "Critical",
+    "symptoms": "Very bright lights, burning smell, electronics damage",
+    "causes": "Faulty voltage regulator",
+    "action": "Pull over safely as soon as possible because overvoltage can damage the ECU and onboard electronics. Have the alternator voltage regulator inspected immediately.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "النظام الكهربائي",
+    "group": "الشحن وجهد النظام",
+    "description": "جهد النظام الكهربائي مرتفع",
+    "severity": "حرجة",
+    "symptoms": "إضاءة قوية جدًا، رائحة حرق، تلف إلكترونيات",
+    "causes": "منظم دينامو تالف",
+    "action": "اطفئ الأحمال الكهربائية واذهب لإصلاح الدينامو فورًا لأن الجهد العالي ممكن يتلف الكمبيوتر",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "B1318",
+   "priority": 3,
+   "related": [
+    "P0560",
+    "P0562",
+    "P0563"
+   ],
+   "en": {
+    "type": "Manufacturer-specific",
+    "system": "Body (B)",
+    "subsystem": "Body Control Modules",
+    "group": "Charging system & voltage",
+    "description": "Battery Voltage Low",
+    "severity": "Medium",
+    "symptoms": "Hard start, electrical faults",
+    "causes": "Weak battery or alternator",
+    "action": "Check battery and alternator",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "خاص بالشركة",
+    "system": "الهيكل (B)",
+    "subsystem": "وحدات تحكم الهيكل",
+    "group": "الشحن وجهد النظام",
+    "description": "جهد البطارية منخفض",
+    "severity": "متوسطة",
+    "symptoms": "صعوبة تشغيل، أعطال كهربائية",
+    "causes": "بطارية أو دينامو ضعيف",
+    "action": "افحص البطارية والدينامو",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0600",
+   "priority": 2,
+   "related": [
+    "P0601",
+    "P0603",
+    "P0606"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Control Modules",
+    "group": "Engine computer (ECM/PCM)",
+    "description": "Serial Communication Link Malfunction",
+    "severity": "High",
+    "symptoms": "Communication faults between modules",
+    "causes": "Wiring, module",
+    "action": "Check wiring and connected modules",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "وحدات التحكم",
+    "group": "كمبيوتر المحرك (ECM/PCM)",
+    "description": "عطل في خط الاتصال التسلسلي بين الوحدات",
+    "severity": "عالية",
+    "symptoms": "أعطال في الاتصال بين الوحدات",
+    "causes": "سلك، وحدة",
+    "action": "افحص الأسلاك والوحدات المتصلة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0601",
+   "priority": 1,
+   "related": [
+    "P0600",
+    "P0603",
+    "P0606"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Control Modules",
+    "group": "Engine computer (ECM/PCM)",
+    "description": "Internal Control Module Memory Check Sum Error",
+    "severity": "Critical",
+    "symptoms": "Stalling, no-start, multiple faults",
+    "causes": "Internal ECM failure",
+    "action": "See a specialist; ECM needs reprogramming or replacement",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "وحدات التحكم",
+    "group": "كمبيوتر المحرك (ECM/PCM)",
+    "description": "خطأ في ذاكرة كمبيوتر المحرك (Checksum)",
+    "severity": "حرجة",
+    "symptoms": "فصل المحرك، لا يدور، أعطال متعددة",
+    "causes": "عطل داخلي في الكمبيوتر",
+    "action": "اذهب لورشة متخصصة؛ الكمبيوتر يحتاج برمجة أو بديل",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "P0603",
+   "priority": 3,
+   "related": [
+    "P0600",
+    "P0601",
+    "P0606"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Control Modules",
+    "group": "Engine computer (ECM/PCM)",
+    "description": "Internal Control Module Keep Alive Memory (KAM) Error",
+    "severity": "Medium",
+    "symptoms": "Lost learned settings, unstable idle",
+    "causes": "Battery disconnect, weak battery",
+    "action": "Check battery, clear codes and let engine relearn",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "وحدات التحكم",
+    "group": "كمبيوتر المحرك (ECM/PCM)",
+    "description": "خطأ في ذاكرة الاحتفاظ (KAM) للكمبيوتر",
+    "severity": "متوسطة",
+    "symptoms": "فقد إعدادات التعلّم، رولانتي غير ثابت",
+    "causes": "فصل البطارية، بطارية ضعيفة",
+    "action": "افحص البطارية وامسح الأكواد وأعد التعلّم",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0606",
+   "priority": 1,
+   "related": [
+    "P0600",
+    "P0601",
+    "P0603"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Control Modules",
+    "group": "Engine computer (ECM/PCM)",
+    "description": "ECM/PCM Processor Fault",
+    "severity": "Critical",
+    "symptoms": "Stalling, no-start, multiple faults",
+    "causes": "Internal ECM failure, unstable voltage",
+    "action": "If you notice erratic engine or transmission behavior, pull over safely. Check battery terminals and main ground connections before consulting an automotive electronics specialist.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "وحدات التحكم",
+    "group": "كمبيوتر المحرك (ECM/PCM)",
+    "description": "عطل في معالج كمبيوتر المحرك (ECM/PCM)",
+    "severity": "حرجة",
+    "symptoms": "فصل المحرك، لا يدور، أعطال متعددة",
+    "causes": "عطل داخلي في الكمبيوتر، جهد غير مستقر",
+    "action": "اذهب للورشة المتخصصة فورًا؛ الكمبيوتر يحتاج برمجة أو بديل",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "P0700",
+   "priority": 2,
+   "related": [
+    "P0705",
+    "P0711",
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Transmission Control System (MIL Request)",
+    "severity": "High",
+    "symptoms": "Rough shifting, check-engine light, limp mode",
+    "causes": "Another fault stored in the transmission module (TCM)",
+    "action": "Drive gently and avoid hard acceleration or towing. This code indicates a stored fault inside the Transmission Control Module (TCM) that requires immediate scanning to protect clutch packs.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في نظام التحكم في ناقل الحركة (طلب تشغيل لمبة الفحص)",
+    "severity": "عالية",
+    "symptoms": "تعشيق خشن، لمبة الفحص، وضع الطوارئ",
+    "causes": "عطل آخر مسجّل في كمبيوتر الجير (TCM)",
+    "action": "اقرأ أكواد P07xx من الـ TCM لمعرفة العطل الحقيقي وصلحه",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0705",
+   "priority": 2,
+   "related": [
+    "P0700",
+    "P0711",
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Transmission Range Sensor Circuit Malfunction (PRNDL Input)",
+    "severity": "High",
+    "symptoms": "Won't start in some positions, gear indicator wrong",
+    "causes": "Misadjusted or faulty sensor",
+    "action": "Adjust or replace the range sensor",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في دائرة حساس وضع ناقل الحركة (PRNDL)",
+    "severity": "عالية",
+    "symptoms": "السيارة لا تدور في بعض الأوضاع، العداد لا يعرض وضع الجير",
+    "causes": "حساس غير مضبوط أو تالف",
+    "action": "اضبط الحساس أو بدّله",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0711",
+   "priority": 3,
+   "related": [
+    "P0700",
+    "P0705",
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Transmission Fluid Temperature Sensor A Circuit Range/Performance",
+    "severity": "Medium",
+    "symptoms": "Rough shifting",
+    "causes": "Faulty sensor, dirty fluid",
+    "action": "Change transmission fluid, check sensor",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "أداء حساس حرارة زيت الجير غير منطقي",
+    "severity": "متوسطة",
+    "symptoms": "تعشيق غير سلس",
+    "causes": "حساس تالف، زيت متسخ",
+    "action": "غيّر زيت الجير وافحص الحساس",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0715",
+   "priority": 2,
+   "related": [
+    "P0700",
+    "P0705",
+    "P0711",
+    "P0720",
+    "P0730",
+    "P0741 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Input/Turbine Shaft Speed Sensor Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Rough shifting, gearbox not changing gears, limp mode",
+    "causes": "Faulty sensor, wiring, dirty fluid",
+    "action": "You may notice delayed or harsh shifting, or the transmission locking into a single limp gear. Reduce speed and inspect the sensor connector and transmission fluid level.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في حساس سرعة عمود الدخل للجير (Input/Turbine)",
+    "severity": "عالية",
+    "symptoms": "تعشيق خشن، الجير لا يغيّر السرعات، وضع الطوارئ",
+    "causes": "حساس تالف، سلك، زيت جير متسخ",
+    "action": "افحص زيت الجير والحساس. قلّل القيادة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0720",
+   "priority": 2,
+   "related": [
+    "P0705",
+    "P0711",
+    "P0715",
+    "P0730",
+    "P0741",
+    "P0746 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Output Shaft Speed Sensor Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "Wrong speedometer, rough shifting",
+    "causes": "Faulty sensor, wiring",
+    "action": "Avoid highway driving and proceed cautiously to a transmission shop. Inspect the output speed sensor wiring underneath the vehicle for damage.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في حساس سرعة عمود الخرج للجير",
+    "severity": "عالية",
+    "symptoms": "عداد السرعة غلط، تعشيق خشن",
+    "causes": "حساس تالف، سلك",
+    "action": "افحص الحساس والأسلاك وبدّله",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0730",
+   "priority": 1,
+   "related": [
+    "P0711",
+    "P0715",
+    "P0720",
+    "P0741",
+    "P0746",
+    "P0750 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Incorrect Gear Ratio",
+    "severity": "Critical",
+    "symptoms": "Slipping, RPM rises without speed, rough shifting",
+    "causes": "Low/burnt fluid, valve body, worn clutches",
+    "action": "Do not press the accelerator hard if you feel gears slipping, as this can burn transmission clutches. Pull over and check transmission fluid level and condition immediately.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "نسبة التروس غير صحيحة",
+    "severity": "حرجة",
+    "symptoms": "انزلاق الجير، RPM يرتفع بدون سرعة، تعشيق خشن",
+    "causes": "زيت جير منخفض أو محروق، صمامات، أقراص احتكاك بالية",
+    "action": "أوقف القيادة الطويلة واذهب لورشة جير لأن الانزلاق يدمّر الجير بسرعة",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "P0741",
+   "priority": 2,
+   "related": [
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0746",
+    "P0750",
+    "P0755 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Torque Converter Clutch (TCC) Circuit Performance or Stuck Off",
+    "severity": "High",
+    "symptoms": "Higher fuel use, hot gearbox, shudder at steady speed",
+    "causes": "TCC solenoid, dirty fluid",
+    "action": "Avoid long highway trips at steady high speeds to prevent transmission overheating. Have the transmission fluid and TCC solenoid inspected soon.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "أداء قفل محول العزم (TCC) غير صحيح أو عالق مفصول",
+    "severity": "عالية",
+    "symptoms": "استهلاك وقود أعلى، سخونة الجير، اهتزاز على سرعة ثابتة",
+    "causes": "سولينويد TCC، زيت جير متسخ",
+    "action": "غيّر زيت الجير وافحص سولينويد TCC",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0746",
+   "priority": 2,
+   "related": [
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741",
+    "P0750",
+    "P0755 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Pressure Control Solenoid A Performance or Stuck Off",
+    "severity": "High",
+    "symptoms": "Rough shifting, slipping",
+    "causes": "Faulty solenoid, dirty fluid",
+    "action": "Check fluid and solenoid at a transmission shop",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "أداء صمام التحكم في الضغط A غير صحيح",
+    "severity": "عالية",
+    "symptoms": "تعشيق خشن، انزلاق",
+    "causes": "سولينويد تالف، زيت متسخ",
+    "action": "افحص زيت الجير والسولينويد في ورشة جير",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0750",
+   "priority": 2,
+   "related": [
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741",
+    "P0746",
+    "P0755 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Shift Solenoid A Malfunction",
+    "severity": "High",
+    "symptoms": "Gears not changing, rough shifting",
+    "causes": "Solenoid, wiring, fluid",
+    "action": "Check and replace solenoid",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في سولينويد التعشيق A",
+    "severity": "عالية",
+    "symptoms": "لا يغيّر السرعات، تعشيق خشن",
+    "causes": "سولينويد، سلك، زيت",
+    "action": "افحص السولينويد وبدّله",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0755",
+   "priority": 2,
+   "related": [
+    "P0715",
+    "P0720",
+    "P0730",
+    "P0741",
+    "P0746",
+    "P0750 …"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Transmission",
+    "group": "Automatic transmission",
+    "description": "Shift Solenoid B Malfunction",
+    "severity": "High",
+    "symptoms": "Gears not changing, rough shifting",
+    "causes": "Solenoid, wiring, fluid",
+    "action": "Check and replace solenoid",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "ناقل الحركة",
+    "group": "ناقل الحركة الأوتوماتيك",
+    "description": "عطل في سولينويد التعشيق B",
+    "severity": "عالية",
+    "symptoms": "لا يغيّر السرعات، تعشيق خشن",
+    "causes": "سولينويد، سلك، زيت",
+    "action": "افحص السولينويد وبدّله",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0234",
+   "priority": 2,
+   "related": [
+    "P0299"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Turbo & Boost",
+    "group": "Turbocharger / boost",
+    "description": "Turbocharger/Supercharger Overboost Condition",
+    "severity": "High",
+    "symptoms": "Limp-mode power loss, whistle, smoke",
+    "causes": "Stuck wastegate, boost solenoid, control leak",
+    "action": "Reduce speed; check wastegate and vacuum hoses - over-boost can damage the engine",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التيربو والشحن",
+    "group": "التيربو والشحن",
+    "description": "ضغط التيربو أعلى من المسموح (Overboost)",
+    "severity": "عالية",
+    "symptoms": "ضعف قدرة بوضع طوارئ، صفير، دخان",
+    "causes": "Wastegate عالق، سولينويد ضغط، تسريب تحكم",
+    "action": "قلّل السرعة وافحص الـ wastegate وخراطيم التفريغ لأن الضغط العالي يتلف المحرك",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P0299",
+   "priority": 3,
+   "related": [
+    "P0234"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Turbo & Boost",
+    "group": "Turbocharger / boost",
+    "description": "Turbocharger/Supercharger Underboost Condition",
+    "severity": "Medium",
+    "symptoms": "Very weak acceleration, black smoke (diesel)",
+    "causes": "Leak in charge pipes/intercooler, weak turbo, wastegate",
+    "action": "Check for air leaks between turbo and engine; listen to the turbo",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "التيربو والشحن",
+    "group": "التيربو والشحن",
+    "description": "ضغط التيربو أقل من المطلوب (Underboost)",
+    "severity": "متوسطة",
+    "symptoms": "ضعف شديد في التسارع، دخان أسود (ديزل)",
+    "causes": "تسريب في خراطيم الشحن (intercooler)، تيربو ضعيف، wastegate",
+    "action": "افحص تسريب الهواء بين التيربو والمحرك وصوت التيربو",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P0380",
+   "priority": 3,
+   "related": [
+    "P2002",
+    "P2463",
+    "P20EE"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Diesel Aftertreatment",
+    "group": "Diesel: glow plugs & exhaust treatment",
+    "description": "Glow Plug/Heater Circuit A Malfunction",
+    "severity": "Medium",
+    "symptoms": "Hard cold start, white smoke",
+    "causes": "Failed glow plugs, relay, fuse",
+    "action": "Check glow plugs, relay and fuse",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "معالجة عادم الديزل",
+    "group": "الديزل: الشمعات ومعالجة العادم",
+    "description": "عطل في دائرة شمعات التسخين (ديزل)",
+    "severity": "متوسطة",
+    "symptoms": "صعوبة تشغيل على البارد، دخان أبيض",
+    "causes": "شمعات تالفة، ريلاي، فيوز",
+    "action": "افحص الشمعات والريلاي والفيوز",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P2002",
+   "priority": 3,
+   "related": [
+    "P0380",
+    "P2463",
+    "P20EE"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Diesel Aftertreatment",
+    "group": "Diesel: glow plugs & exhaust treatment",
+    "description": "Diesel Particulate Filter Efficiency Below Threshold (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "Power loss, smoke",
+    "causes": "Saturated or damaged DPF",
+    "action": "Run regeneration, clean or replace DPF",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "معالجة عادم الديزل",
+    "group": "الديزل: الشمعات ومعالجة العادم",
+    "description": "كفاءة فلتر الجسيمات (DPF) أقل من المطلوب",
+    "severity": "متوسطة",
+    "symptoms": "ضعف قدرة، دخان",
+    "causes": "DPF متشبع أو تالف",
+    "action": "اعمل regeneration أو نظّفه أو بدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "P2463",
+   "priority": 2,
+   "related": [
+    "P0380",
+    "P2002",
+    "P20EE"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Diesel Aftertreatment",
+    "group": "Diesel: glow plugs & exhaust treatment",
+    "description": "Diesel Particulate Filter Soot Accumulation",
+    "severity": "High",
+    "symptoms": "Limp mode, higher fuel use",
+    "causes": "Frequent short trips",
+    "action": "Regenerate by highway driving or with a tool; if persistent, clean the DPF before it blocks completely",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "معالجة عادم الديزل",
+    "group": "الديزل: الشمعات ومعالجة العادم",
+    "description": "تراكم السناج في فلتر DPF",
+    "severity": "عالية",
+    "symptoms": "وضع طوارئ، استهلاك وقود أعلى",
+    "causes": "قيادة قصيرة متكررة",
+    "action": "اعمل regeneration بالقيادة على طريق سريع أو بجهاز؛ لو استمر نظّفه لأنه قد يسد تمامًا",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "P20EE",
+   "priority": 3,
+   "related": [
+    "P0380",
+    "P2002",
+    "P2463"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Powertrain (P)",
+    "subsystem": "Diesel Aftertreatment",
+    "group": "Diesel: glow plugs & exhaust treatment",
+    "description": "SCR NOx Catalyst Efficiency Below Threshold (Bank 1)",
+    "severity": "Medium",
+    "symptoms": "AdBlue warning, higher emissions",
+    "causes": "Low/poor AdBlue, NOx sensor",
+    "action": "Check AdBlue level/quality and NOx sensors",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "المحرك وناقل الحركة (P)",
+    "subsystem": "معالجة عادم الديزل",
+    "group": "الديزل: الشمعات ومعالجة العادم",
+    "description": "كفاءة محفز SCR أقل من المطلوب (ديزل)",
+    "severity": "متوسطة",
+    "symptoms": "لمبة AdBlue، ضعف انبعاثات",
+    "causes": "AdBlue فقيرة أو نفد، حساس NOx",
+    "action": "افحص AdBlue وحساسات NOx",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0035",
+   "priority": 3,
+   "related": [
+    "C0040",
+    "C0045",
+    "C0050"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS wheel speed sensors",
+    "description": "Left Front Wheel Speed Sensor Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "ABS warning light on, ABS/ESP not working, sometimes the traction-control light",
+    "causes": "Dirty or faulty sensor, broken wire, damaged tone ring",
+    "action": "Clean sensor, check wiring, replace if needed. Standard hydraulic brakes still work, but ABS and traction control may be disabled. Leave extra following distance and avoid sudden hard braking on wet or slick roads.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "حساسات سرعة العجلات (ABS)",
+    "description": "عطل في دائرة حساس سرعة العجلة الأمامية اليسار",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS مضيئة، توقف ABS/ESP، أحيانًا لمبة الجر",
+    "causes": "حساس متسخ أو تالف، سلك مقطوع، ترس الحساس (tone ring) مكسور",
+    "action": "نظّف الحساس وافحص السلك، وبدّله لو لزم. الفرامل العادية تشتغل لكن بدون ABS فزوّد مسافة الأمان",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0040",
+   "priority": 3,
+   "related": [
+    "C0035",
+    "C0045",
+    "C0050"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS wheel speed sensors",
+    "description": "Right Front Wheel Speed Sensor Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "ABS warning light on, ABS/ESP not working, sometimes the traction-control light",
+    "causes": "Dirty or faulty sensor, broken wire, damaged tone ring",
+    "action": "Clean sensor, check wiring, replace if needed. Drive cautiously and maintain a generous stopping distance. Inspect the ABS sensor wire and connector behind the right front wheel for cuts or dirt buildup.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "حساسات سرعة العجلات (ABS)",
+    "description": "عطل في دائرة حساس سرعة العجلة الأمامية اليمين",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS مضيئة، توقف ABS/ESP، أحيانًا لمبة الجر",
+    "causes": "حساس متسخ أو تالف، سلك مقطوع، ترس الحساس (tone ring) مكسور",
+    "action": "نظّف الحساس وافحص السلك، وبدّله لو لزم. الفرامل العادية تشتغل لكن بدون ABS فزوّد مسافة الأمان",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0045",
+   "priority": 3,
+   "related": [
+    "C0035",
+    "C0040",
+    "C0050"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS wheel speed sensors",
+    "description": "Left Rear Wheel Speed Sensor Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "ABS warning light on, ABS/ESP not working, sometimes the traction-control light",
+    "causes": "Dirty or faulty sensor, broken wire, damaged tone ring",
+    "action": "Clean sensor, check wiring, replace if needed. Avoid sharp evasive maneuvers and abrupt braking. Check the left rear ABS sensor connector and clean debris from the wheel tone ring.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "حساسات سرعة العجلات (ABS)",
+    "description": "عطل في دائرة حساس سرعة العجلة الخلفية اليسار",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS مضيئة، توقف ABS/ESP، أحيانًا لمبة الجر",
+    "causes": "حساس متسخ أو تالف، سلك مقطوع، ترس الحساس (tone ring) مكسور",
+    "action": "نظّف الحساس وافحص السلك، وبدّله لو لزم. الفرامل العادية تشتغل لكن بدون ABS فزوّد مسافة الأمان",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0050",
+   "priority": 3,
+   "related": [
+    "C0035",
+    "C0040",
+    "C0045"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS wheel speed sensors",
+    "description": "Right Rear Wheel Speed Sensor Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "ABS warning light on, ABS/ESP not working, sometimes the traction-control light",
+    "causes": "Dirty or faulty sensor, broken wire, damaged tone ring",
+    "action": "Clean sensor, check wiring, replace if needed. Maintain moderate speeds and extra braking distance. Inspect the right rear ABS sensor wiring and have the system scanned to restore stability control.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "حساسات سرعة العجلات (ABS)",
+    "description": "عطل في دائرة حساس سرعة العجلة الخلفية اليمين",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS مضيئة، توقف ABS/ESP، أحيانًا لمبة الجر",
+    "causes": "حساس متسخ أو تالف، سلك مقطوع، ترس الحساس (tone ring) مكسور",
+    "action": "نظّف الحساس وافحص السلك، وبدّله لو لزم. الفرامل العادية تشتغل لكن بدون ABS فزوّد مسافة الأمان",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0110",
+   "priority": 2,
+   "related": [
+    "C0161",
+    "C0265"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS unit, pump & brake switch",
+    "description": "Pump Motor Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "ABS light, ABS lost",
+    "causes": "Faulty pump motor, fuse, relay",
+    "action": "Check fuse, relay and ABS unit. Normal brakes still work",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "وحدة ABS والمضخة وسويتش الفرامل",
+    "description": "عطل في دائرة موتور مضخة ABS",
+    "severity": "عالية",
+    "symptoms": "لمبة ABS، فقد ABS",
+    "causes": "موتور المضخة تالف، فيوز، ريلاي",
+    "action": "افحص الفيوز والريلاي ووحدة ABS. الفرامل العادية تشتغل",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "C0161",
+   "priority": 3,
+   "related": [
+    "C0110",
+    "C0265"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS unit, pump & brake switch",
+    "description": "ABS/TCS Brake Switch Circuit Malfunction",
+    "severity": "Medium",
+    "symptoms": "ABS/traction light on",
+    "causes": "Brake switch, wiring",
+    "action": "Check and replace the switch",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "وحدة ABS والمضخة وسويتش الفرامل",
+    "description": "عطل في دائرة سويتش الفرامل لـ ABS/TCS",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS/جر مضيئة",
+    "causes": "سويتش الفرامل، سلك",
+    "action": "افحص السويتش وبدّله",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "C0265",
+   "priority": 2,
+   "related": [
+    "C0110",
+    "C0161"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Chassis (C)",
+    "subsystem": "Brakes & Stability (ABS)",
+    "group": "ABS unit, pump & brake switch",
+    "description": "EBCM Motor/Valve Relay Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "ABS light, ABS/ESP lost, odd brake pedal feel",
+    "causes": "Failed relay, fuse, faulty ABS unit",
+    "action": "ABS and Electronic Stability Program (ESP) are currently inactive. Drive with extra caution, especially in rain or curves, and check ABS fuses and module power supply.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشاسيه (C)",
+    "subsystem": "الفرامل والثبات (ABS)",
+    "group": "وحدة ABS والمضخة وسويتش الفرامل",
+    "description": "عطل في ريلاي موتور/صمامات وحدة ABS (EBCM)",
+    "severity": "عالية",
+    "symptoms": "لمبة ABS، فقدان ABS/ESP، دواسة فرامل غريبة",
+    "causes": "ريلاي تالف، فيوز، وحدة ABS معطلة",
+    "action": "افحص فيوزات ABS وجهد البطارية. الفرامل العادية بتشتغل لكن بدون ABS",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "B0001",
+   "priority": 2,
+   "related": [
+    "B0020"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Body (B)",
+    "subsystem": "Safety & Airbags",
+    "group": "Airbags (SRS)",
+    "description": "Driver Frontal Stage 1 Deployment Control Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "SRS light on, airbag may not deploy in a crash",
+    "causes": "Clock spring faulty, connector, airbag module",
+    "action": "The driver airbag may not deploy in a collision. Drive carefully, ensure your seatbelt is fastened properly, and have a specialist inspect the steering clock spring.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الهيكل (B)",
+    "subsystem": "السلامة والوسائد الهوائية",
+    "group": "الوسائد الهوائية (SRS)",
+    "description": "عطل في دائرة تفجير وسادة هوائية السائق (المرحلة 1)",
+    "severity": "عالية",
+    "symptoms": "لمبة SRS مضيئة، الوسادة قد لا تعمل في الحادث",
+    "causes": "ساعة اللولب (clock spring) تالفة، فيشة، وحدة الوسادة",
+    "action": "لا تعبث بالنظام بنفسك؛ اذهب لورشة متخصصة فورًا لأن الوسادة قد لا تعمل",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "B0020",
+   "priority": 2,
+   "related": [
+    "B0001"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Body (B)",
+    "subsystem": "Safety & Airbags",
+    "group": "Airbags (SRS)",
+    "description": "Left Side Airbag Deployment Control Circuit Malfunction",
+    "severity": "High",
+    "symptoms": "SRS light on",
+    "causes": "Connector under seat, airbag, wiring",
+    "action": "Avoid disturbing wires or storing loose objects under the driver seat. Check the yellow airbag connector beneath the seat to ensure it is securely latched.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الهيكل (B)",
+    "subsystem": "السلامة والوسائد الهوائية",
+    "group": "الوسائد الهوائية (SRS)",
+    "description": "عطل في دائرة تفجير الوسادة الجانبية اليسرى",
+    "severity": "عالية",
+    "symptoms": "لمبة SRS مضيئة",
+    "causes": "فيشة تحت الكرسي، الوسادة، سلك",
+    "action": "افحصها عند ورشة متخصصة، تجنب العبث بالنظام",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "B1000",
+   "priority": 2,
+   "related": [
+    "—"
+   ],
+   "en": {
+    "type": "Manufacturer-specific",
+    "system": "Body (B)",
+    "subsystem": "Body Control Modules",
+    "group": "Body control module (BCM)",
+    "description": "ECU / Body Control Module (BCM) Internal Malfunction",
+    "severity": "High",
+    "symptoms": "Strange electrical faults, warning lights, systems not working",
+    "causes": "Internal module failure, unstable voltage",
+    "action": "Avoid disconnecting the battery repeatedly and visit a diagnostic specialist to read internal module sub-codes and verify safety systems.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "خاص بالشركة",
+    "system": "الهيكل (B)",
+    "subsystem": "وحدات تحكم الهيكل",
+    "group": "وحدة تحكم الهيكل (BCM)",
+    "description": "عطل داخلي في وحدة التحكم (ECU/BCM)",
+    "severity": "عالية",
+    "symptoms": "أعطال كهربائية غريبة، لمبات تضيء، أنظمة لا تعمل",
+    "causes": "عطل داخلي في الوحدة، جهد غير مستقر",
+    "action": "افحص الجهد والفيوزات، وعالج أو بدّل الوحدة في ورشة كهرباء",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0001",
+   "priority": 1,
+   "related": [
+    "U0073"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "CAN bus / network",
+    "description": "High Speed CAN Communication Bus",
+    "severity": "Critical",
+    "symptoms": "Many warning lights, multiple systems failing",
+    "causes": "Broken CAN wire, module disrupting network",
+    "action": "Check CAN wiring and connected modules immediately",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "شبكة CAN والاتصال",
+    "description": "عطل في ناقل اتصال CAN عالي السرعة",
+    "severity": "حرجة",
+    "symptoms": "لمبات متعددة، أعطال في أنظمة كثيرة",
+    "causes": "سلك CAN مقطوع، وحدة تعطل الشبكة",
+    "action": "افحص أسلاك CAN والوحدات المتصلة فورًا",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "U0073",
+   "priority": 2,
+   "related": [
+    "U0001"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "CAN bus / network",
+    "description": "Control Module Communication Bus Off",
+    "severity": "High",
+    "symptoms": "General communication faults",
+    "causes": "CAN short, failed module",
+    "action": "Check CAN and disconnect modules one by one to isolate",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "شبكة CAN والاتصال",
+    "description": "ناقل الاتصال متوقف (Bus Off)",
+    "severity": "عالية",
+    "symptoms": "أعطال عامة بين الوحدات",
+    "causes": "ماس في CAN، وحدة معطلة",
+    "action": "افحص CAN وافصل الوحدات واحدة واحدة للعزل",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0100",
+   "priority": 1,
+   "related": [
+    "U0101",
+    "U0401"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: engine & transmission",
+    "description": "Lost Communication With ECM/PCM 'A'",
+    "severity": "Critical",
+    "symptoms": "Engine won't start or stalls, instrument cluster dead",
+    "causes": "ECM fuse/relay, CAN wiring, ECM failure",
+    "action": "If the engine stalls or stops responding to the throttle, pull over immediately in a safe area. Inspect battery terminals, main fuses, and CAN bus wiring.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: المحرك والجير",
+    "description": "فقدان الاتصال مع كمبيوتر المحرك (ECM/PCM)",
+    "severity": "حرجة",
+    "symptoms": "المحرك لا يدور أو يفصل، لوحة العدادات معطلة",
+    "causes": "فيوز/ريلاي الكمبيوتر، سلك CAN، عطل الكمبيوتر",
+    "action": "افحص فيوزات الكمبيوتر وجهد البطارية وخطوط CAN. لا تعتمد على السيارة",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "U0101",
+   "priority": 1,
+   "related": [
+    "U0100",
+    "U0401"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: engine & transmission",
+    "description": "Lost Communication With Transmission Control Module (TCM)",
+    "severity": "Critical",
+    "symptoms": "Gearbox in limp mode, rough shifting",
+    "causes": "CAN wiring, TCM, fuse",
+    "action": "Do not attempt to force the vehicle to move if gears fail to engage properly. Check the battery voltage, transmission fuses, and main harness connectors.",
+    "drive": "No - stop now"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: المحرك والجير",
+    "description": "فقدان الاتصال مع كمبيوتر الجير (TCM)",
+    "severity": "حرجة",
+    "symptoms": "جير في وضع الطوارئ، تعشيق خشن",
+    "causes": "سلك CAN، TCM، فيوز",
+    "action": "افحص التوصيلات والفيوزات وحالة الـ TCM",
+    "drive": "لا – قف فورًا"
+   }
+  },
+  {
+   "code": "U0401",
+   "priority": 2,
+   "related": [
+    "U0100",
+    "U0101"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: engine & transmission",
+    "description": "Invalid Data Received From ECM/PCM A",
+    "severity": "High",
+    "symptoms": "Limp mode, random faults",
+    "causes": "ECM, wiring, software",
+    "action": "Check ECM, CAN and software updates",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: المحرك والجير",
+    "description": "بيانات غير صالحة مستقبلة من كمبيوتر المحرك",
+    "severity": "عالية",
+    "symptoms": "وضع طوارئ، أعطال متفرقة",
+    "causes": "الكمبيوتر، سلك، برمجة",
+    "action": "افحص الكمبيوتر وCAN وتحديث البرمجة",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0121",
+   "priority": 2,
+   "related": [
+    "U0122",
+    "U0151",
+    "U0415"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: brakes & safety",
+    "description": "Lost Communication With Anti-Lock Brake System (ABS) Control Module",
+    "severity": "High",
+    "symptoms": "ABS/ESP lights on",
+    "causes": "CAN wiring, ABS unit, fuse",
+    "action": "Confirm normal mechanical brake pedal feel before moving, and drive slowly with extra stopping distance until ABS module fuses and power feeds are checked.",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الفرامل والسلامة",
+    "description": "فقدان الاتصال مع وحدة ABS",
+    "severity": "عالية",
+    "symptoms": "لمبات ABS/ESP مضيئة",
+    "causes": "سلك CAN، وحدة ABS، فيوز",
+    "action": "افحص فيوزات ABS وخط الاتصال",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0122",
+   "priority": 2,
+   "related": [
+    "U0121",
+    "U0151",
+    "U0415"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: brakes & safety",
+    "description": "Lost Communication With Vehicle Dynamics Control Module",
+    "severity": "High",
+    "symptoms": "ESP/ABS light",
+    "causes": "CAN, ESP module",
+    "action": "Check wiring and fuses",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الفرامل والسلامة",
+    "description": "فقدان الاتصال مع وحدة ثبات السيارة (ESP)",
+    "severity": "عالية",
+    "symptoms": "لمبة ESP/ABS",
+    "causes": "CAN، وحدة ESP",
+    "action": "افحص الأسلاك والفيوزات",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0151",
+   "priority": 2,
+   "related": [
+    "U0121",
+    "U0122",
+    "U0415"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: brakes & safety",
+    "description": "Lost Communication With Restraints Control Module",
+    "severity": "High",
+    "symptoms": "SRS light",
+    "causes": "CAN, SRS module",
+    "action": "See a specialist immediately - airbags may not deploy",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الفرامل والسلامة",
+    "description": "فقدان الاتصال مع وحدة الوسائد الهوائية",
+    "severity": "عالية",
+    "symptoms": "لمبة SRS",
+    "causes": "CAN، وحدة SRS",
+    "action": "اذهب لورشة متخصصة فورًا لأن الوسادة قد لا تعمل",
+    "drive": "للورشة فقط وبحذر"
+   }
+  },
+  {
+   "code": "U0415",
+   "priority": 3,
+   "related": [
+    "U0121",
+    "U0122",
+    "U0151"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: brakes & safety",
+    "description": "Invalid Data Received From Anti-Lock Brake System (ABS) Control Module",
+    "severity": "Medium",
+    "symptoms": "ABS light",
+    "causes": "ABS module, wiring",
+    "action": "Check ABS module and wiring",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الفرامل والسلامة",
+    "description": "بيانات غير صالحة من وحدة ABS",
+    "severity": "متوسطة",
+    "symptoms": "لمبة ABS",
+    "causes": "وحدة ABS، سلك",
+    "action": "افحص وحدة ABS والأسلاك",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "U0140",
+   "priority": 3,
+   "related": [
+    "U0155",
+    "U0164",
+    "U0167"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: body & comfort",
+    "description": "Lost Communication With Body Control Module (BCM)",
+    "severity": "Medium",
+    "symptoms": "Lights, locks, windows malfunction",
+    "causes": "Fuse, CAN wiring, BCM",
+    "action": "Exterior lights, central locking, or wipers may be affected. Verify brake lights and turn signals work before driving, and check battery voltage and BCM fuses.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الهيكل والراحة",
+    "description": "فقدان الاتصال مع وحدة الجسم (BCM)",
+    "severity": "متوسطة",
+    "symptoms": "أعطال في الأنوار، الأقفال، الزجاج",
+    "causes": "فيوز، سلك CAN، BCM",
+    "action": "افحص الفيوزات وجهد البطارية والأسلاك",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "U0155",
+   "priority": 3,
+   "related": [
+    "U0140",
+    "U0164",
+    "U0167"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: body & comfort",
+    "description": "Lost Communication With Instrument Panel Cluster (IPC) Control Module",
+    "severity": "Medium",
+    "symptoms": "Gauges dead or odd warning lights",
+    "causes": "CAN wiring, instrument cluster",
+    "action": "Be aware that dashboard temperature or speed warnings may not display. Use the VEYRO app live-data screen to monitor engine temperature and speed until cluster wiring is inspected.",
+    "drive": "Yes, with care; repair soon"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الهيكل والراحة",
+    "description": "فقدان الاتصال مع لوحة العدادات (IPC)",
+    "severity": "متوسطة",
+    "symptoms": "عدادات معطلة أو لمبات غريبة",
+    "causes": "سلك CAN، لوحة العدادات",
+    "action": "افحص اتصال اللوحة والفيوز",
+    "drive": "ممكن بحذر وصلّحها قريبًا"
+   }
+  },
+  {
+   "code": "U0164",
+   "priority": 4,
+   "related": [
+    "U0140",
+    "U0155",
+    "U0167"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: body & comfort",
+    "description": "Lost Communication With HVAC Control Module",
+    "severity": "Low",
+    "symptoms": "A/C not responding",
+    "causes": "CAN, HVAC module",
+    "action": "Check fuse and connection",
+    "drive": "Yes - repair when convenient"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الهيكل والراحة",
+    "description": "فقدان الاتصال مع وحدة التكييف",
+    "severity": "منخفضة",
+    "symptoms": "التكييف لا يستجيب",
+    "causes": "CAN، وحدة التكييف",
+    "action": "افحص الفيوز والاتصال",
+    "drive": "ممكن – صلّحها بوقتها"
+   }
+  },
+  {
+   "code": "U0167",
+   "priority": 2,
+   "related": [
+    "U0140",
+    "U0155",
+    "U0164"
+   ],
+   "en": {
+    "type": "Generic",
+    "system": "Network (U)",
+    "subsystem": "Network & Communication",
+    "group": "Lost comm: body & comfort",
+    "description": "Lost Communication With Vehicle Immobilizer Control Module",
+    "severity": "High",
+    "symptoms": "Car won't start, key light",
+    "causes": "Immobilizer module, CAN",
+    "action": "Check key, module and fuses",
+    "drive": "Workshop only, drive gently"
+   },
+   "ar": {
+    "type": "عام (Generic)",
+    "system": "الشبكة (U)",
+    "subsystem": "الشبكة والاتصال",
+    "group": "فقدان اتصال: الهيكل والراحة",
+    "description": "فقدان الاتصال مع وحدة الإيموبلايزر",
+    "severity": "عالية",
+    "symptoms": "السيارة لا تدور، لمبة المفتاح",
+    "causes": "وحدة الإيموبلايزر، CAN",
+    "action": "افحص المفتاح والوحدة والفيوزات",
+    "drive": "للورشة فقط وبحذر"
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "term": "DTC",
+   "full_name": "Diagnostic Trouble Code",
+   "en": "Fault code stored by the car's computer",
+   "ar": "كود العطل اللي الكمبيوتر بيسجله"
+  },
+  {
+   "term": "OBD-II",
+   "full_name": "On-Board Diagnostics II",
+   "en": "Standard diagnostic system and 16-pin port in cars",
+   "ar": "نظام وفيشة الفحص الموحّدة في السيارات"
+  },
+  {
+   "term": "MIL / Check Engine",
+   "full_name": "Malfunction Indicator Lamp",
+   "en": "Dashboard warning light; flashing = severe misfire",
+   "ar": "لمبة الفحص؛ لو بتفلّش يبقى misfire شديد"
+  },
+  {
+   "term": "ECM / PCM",
+   "full_name": "Engine / Powertrain Control Module",
+   "en": "Main engine computer",
+   "ar": "كمبيوتر المحرك الرئيسي"
+  },
+  {
+   "term": "TCM",
+   "full_name": "Transmission Control Module",
+   "en": "Gearbox computer",
+   "ar": "كمبيوتر الجير"
+  },
+  {
+   "term": "BCM",
+   "full_name": "Body Control Module",
+   "en": "Controls lights, locks, windows",
+   "ar": "وحدة التحكم في الأنوار والأقفال والزجاج"
+  },
+  {
+   "term": "MAF",
+   "full_name": "Mass Air Flow sensor",
+   "en": "Measures air entering the engine",
+   "ar": "حساس يقيس كمية الهواء الداخل للمحرك"
+  },
+  {
+   "term": "MAP",
+   "full_name": "Manifold Absolute Pressure",
+   "en": "Measures intake manifold pressure",
+   "ar": "حساس ضغط مانيفولد الشفط"
+  },
+  {
+   "term": "IAT",
+   "full_name": "Intake Air Temperature",
+   "en": "Air temperature sensor",
+   "ar": "حساس حرارة الهواء الداخل"
+  },
+  {
+   "term": "ECT",
+   "full_name": "Engine Coolant Temperature",
+   "en": "Coolant temperature sensor",
+   "ar": "حساس حرارة مياه المحرك"
+  },
+  {
+   "term": "TPS",
+   "full_name": "Throttle Position Sensor",
+   "en": "Reports throttle opening",
+   "ar": "حساس وضع الخانق"
+  },
+  {
+   "term": "O2 sensor",
+   "full_name": "Oxygen (lambda) sensor",
+   "en": "Measures oxygen in exhaust to tune mixture",
+   "ar": "حساس الأكسجين لضبط الخلطة"
+  },
+  {
+   "term": "Bank 1 / Bank 2",
+   "full_name": "Engine side",
+   "en": "Bank 1 is the side with cylinder 1",
+   "ar": "Bank 1 هو الجانب اللي فيه السلندر رقم 1"
+  },
+  {
+   "term": "Sensor 1 / Sensor 2",
+   "full_name": "O2 sensor position",
+   "en": "1 = before catalyst, 2 = after",
+   "ar": "1 = قبل الكتاليزر، 2 = بعده"
+  },
+  {
+   "term": "Fuel trim",
+   "full_name": "Mixture correction",
+   "en": "Computer's short/long term fuel correction",
+   "ar": "تصحيح الكمبيوتر لخلطة الوقود"
+  },
+  {
+   "term": "Misfire",
+   "full_name": "Incomplete combustion",
+   "en": "A cylinder fails to burn its fuel",
+   "ar": "سلندر لا يحرق الوقود صح"
+  },
+  {
+   "term": "Catalytic converter",
+   "full_name": "Catalyst",
+   "en": "Cleans exhaust gases",
+   "ar": "المحول الحفاز اللي بينقّي العادم"
+  },
+  {
+   "term": "EGR",
+   "full_name": "Exhaust Gas Recirculation",
+   "en": "Returns some exhaust to the intake",
+   "ar": "إعادة جزء من العادم للشفط"
+  },
+  {
+   "term": "EVAP",
+   "full_name": "Evaporative Emission Control",
+   "en": "Traps fuel vapours from the tank",
+   "ar": "نظام حجز أبخرة البنزين"
+  },
+  {
+   "term": "VVT",
+   "full_name": "Variable Valve Timing",
+   "en": "Adjusts cam timing",
+   "ar": "تغيير توقيت الكامات"
+  },
+  {
+   "term": "ABS",
+   "full_name": "Anti-lock Braking System",
+   "en": "Prevents wheel lock under braking",
+   "ar": "نظام منع قفل الفرامل"
+  },
+  {
+   "term": "ESP / ESC",
+   "full_name": "Electronic Stability Control",
+   "en": "Helps prevent skidding",
+   "ar": "نظام الثبات الإلكتروني"
+  },
+  {
+   "term": "SRS",
+   "full_name": "Supplemental Restraint System",
+   "en": "Airbags and seatbelt pretensioners",
+   "ar": "الوسائد الهوائية وشدادات الحزام"
+  },
+  {
+   "term": "CAN bus",
+   "full_name": "Controller Area Network",
+   "en": "Network linking the car's modules",
+   "ar": "شبكة الاتصال بين وحدات السيارة"
+  },
+  {
+   "term": "DPF",
+   "full_name": "Diesel Particulate Filter",
+   "en": "Traps soot in diesel exhaust",
+   "ar": "فلتر سناج الديزل"
+  },
+  {
+   "term": "SCR / AdBlue",
+   "full_name": "Selective Catalytic Reduction / DEF",
+   "en": "Urea system reducing diesel NOx",
+   "ar": "نظام اليوريا لتقليل أكاسيد النيتروجين"
+  },
+  {
+   "term": "Turbo / Wastegate",
+   "full_name": "Turbocharger / boost valve",
+   "en": "Forced induction; wastegate limits boost",
+   "ar": "التيربو، والـ wastegate بيحدد الضغط"
+  },
+  {
+   "term": "TCC",
+   "full_name": "Torque Converter Clutch",
+   "en": "Locks the converter in automatics",
+   "ar": "قفل محول العزم في الأوتوماتيك"
+  },
+  {
+   "term": "KAM",
+   "full_name": "Keep Alive Memory",
+   "en": "Memory that stores learned settings",
+   "ar": "ذاكرة الإعدادات المتعلَّمة"
+  },
+  {
+   "term": "Limp mode",
+   "full_name": "Reduced-power safe mode",
+   "en": "Car limits power/speed to protect itself",
+   "ar": "وضع الطوارئ: السيارة تحدد القوة والسرعة"
+  }
+ ],
+ "reference": {
+  "how_to_read": {
+   "en": [
+    [
+     "First letter",
+     "P = Powertrain (engine & transmission), C = Chassis (ABS/brakes/suspension), B = Body (airbags/electrical), U = Network (module communication)"
+    ],
+    [
+     "Second digit",
+     "0 (and sometimes 2) = generic code shared by all manufacturers, 1 = manufacturer-specific code"
+    ],
+    [
+     "Third digit (P codes)",
+     "1-2 = fuel & air, 3 = ignition/misfire, 4 = emissions, 5 = speed & idle, 6 = computer & circuits, 7-8 = transmission"
+    ],
+    [
+     "Last two digits",
+     "Specific fault within the group"
+    ],
+    [
+     "Severity: Critical (priority 1)",
+     "Stop now - continuing may cause major damage or safety risk"
+    ],
+    [
+     "Severity: High (priority 2)",
+     "Go to a workshop as soon as possible, driving gently"
+    ],
+    [
+     "Severity: Medium (priority 3)",
+     "You can continue with care; repair soon"
+    ],
+    [
+     "Severity: Low (priority 4)",
+     "Usually no safety impact; fix at the next service"
+    ],
+    [
+     "Important",
+     "A flashing check-engine light means severe misfire: reduce speed and see a workshop immediately. A code points to a circuit or system, not necessarily the failed part, so test before replacing."
+    ]
+   ],
+   "ar": [
+    [
+     "الحرف الأول",
+     "P = المحرك وناقل الحركة، C = الشاسيه/ABS/التعليق، B = الهيكل/الوسائد/الكهرباء، U = شبكة الاتصال بين الوحدات"
+    ],
+    [
+     "الرقم الثاني",
+     "0 (وأحيانًا 2) = كود عام موحّد لكل الشركات، 1 = كود خاص بالشركة المصنّعة"
+    ],
+    [
+     "الرقم الثالث (في P)",
+     "1-2 = الوقود والهواء، 3 = الإشعال وmisfire، 4 = الانبعاثات، 5 = السرعة والرولانتي، 6 = الكمبيوتر والدوائر الكهربائية، 7-8 = ناقل الحركة"
+    ],
+    [
+     "آخر رقمين",
+     "رقم العطل المحدد داخل المجموعة"
+    ],
+    [
+     "الخطورة: حرجة (أولوية 1)",
+     "قف فورًا – استمرار القيادة قد يسبب تلفًا كبيرًا أو خطرًا على السلامة"
+    ],
+    [
+     "الخطورة: عالية (أولوية 2)",
+     "اذهب للورشة بأسرع وقت وبحذر"
+    ],
+    [
+     "الخطورة: متوسطة (أولوية 3)",
+     "ممكن تكمل بحذر وصلّح العطل قريبًا"
+    ],
+    [
+     "الخطورة: منخفضة (أولوية 4)",
+     "غالبًا لا يؤثر على الأمان؛ صلّحه في أقرب صيانة"
+    ],
+    [
+     "ملاحظة مهمة",
+     "لمبة الفحص لو بتفلّش (وميض) معناها misfire شديد؛ قلّل السرعة وروح الورشة فورًا. الكود بيحدد الدائرة أو النظام المتأثر وليس بالضرورة القطعة التالفة، فافحص قبل ما تبدّل."
+    ]
+   ]
+  },
+  "notes": {
+   "en": [
+    [
+     "Prepared",
+     "28 Nov 2026"
+    ],
+    [
+     "Total codes",
+     "130"
+    ],
+    [
+     "Base",
+     "60 codes from the attached VEYRO file + 70 additional common codes."
+    ],
+    [
+     "Title check",
+     "Code titles were cross-checked against an SAE J2012-based list (Delaware DMV: https://www.dmv.de.gov/vehicleservices/inspections/pdfs/dtc_list.pdf) and KBB for P20EE. Result: titles agree; wording of P0010, P0011 and P0711 was aligned to the standard phrasing."
+    ],
+    [
+     "Not cross-checked online",
+     "These newer codes were written from the standard SAE definitions and not verified against an online source: P0010, P0011, P0016, P0068, P0087, P0299, P0456, P2002, P2096, P2101, P2135, P2138, P2463."
+    ],
+    [
+     "Symptoms, causes, actions",
+     "General guidance, not from any specific manufacturer manual; the real diagnostic order varies by vehicle. Airbag, ABS and transmission work is best done at a qualified workshop."
+    ],
+    [
+     "C, B and U codes",
+     "Many of these mean different things across brands (e.g. C0265, C0110, C0161, B1318, B1000); check your manufacturer manual. \"Code Type\" is inferred from the code pattern only."
+    ],
+    [
+     "Severity",
+     "A general rating assigned by the file author, not part of the standard."
+    ]
+   ],
+   "ar": [
+    [
+     "تاريخ الإعداد",
+     "28 نوفمبر 2026"
+    ],
+    [
+     "عدد الأكواد",
+     "130"
+    ],
+    [
+     "الأساس",
+     "60 كود من ملف VEYRO المرفق + 70 كود شائع إضافي."
+    ],
+    [
+     "مراجعة الأسماء",
+     "تمت مطابقة أسماء الأكواد على قائمة SAE J2012 (قائمة DMV ولاية ديلاوير: https://www.dmv.de.gov/vehicleservices/inspections/pdfs/dtc_list.pdf) وعلى KBB لكود P20EE. نتيجة المطابقة: الأسماء متوافقة، وتم تعديل صياغة P0010 وP0011 وP0711 لتوافق الصيغة القياسية."
+    ],
+    [
+     "أكواد لم تُطابق أونلاين",
+     "هذه الأكواد الجديدة كُتبت بحسب تعريف SAE المعروف ولم تُراجع على مصدر أونلاين: P0010, P0011, P0016, P0068, P0087, P0299, P0456, P2002, P2096, P2101, P2135, P2138, P2463."
+    ],
+    [
+     "الأعراض والأسباب والإجراءات",
+     "إرشادية عامة وليست من دليل صيانة شركة معينة؛ الترتيب الفعلي للفحص يختلف حسب السيارة. الإجراءات المتعلقة بالوسائد الهوائية وABS وناقل الحركة يفضّل تنفيذها في ورشة متخصصة."
+    ],
+    [
+     "أكواد C وB وU",
+     "معاني كثير منها تختلف بين الشركات (مثل C0265 وC0110 وC0161 وB1318 وB1000)؛ راجع دليل الشركة لسيارتك. عمود \"نوع الكود\" مستنتج من شكل الكود فقط."
+    ],
+    [
+     "الخطورة",
+     "تقدير عام وضعه معدّ الملف، وليست جزءًا من المعيار."
+    ]
+   ]
+  }
+ }
+}

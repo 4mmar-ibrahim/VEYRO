@@ -1,0 +1,541 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * VEYRO Stage 10 Design Tokens — Refined Light & Dark Ambient Lighting
+ */
+:root {
+  --veyro-dock-offset: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  --font-latin: "Plus Jakarta Sans";
+  --font-arabic-family: "IBM Plex Sans Arabic";
+  --font-mono-code: "JetBrains Mono";
+  /* Surfaces */
+  --bg-canvas: #f4f7fc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eef2f7;
+  --bg-surface-subtle: #f8fafd;
+  --bg-pill-input: #e9eef5;
+  --bg-elevated: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-overlay: rgba(15, 23, 42, 0.52);
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Brand & Accent (VEYRO Electric Blue) */
+  --brand-primary: #007bff;
+  --brand-primary-hover: #0066d6;
+  --brand-primary-foreground: #ffffff;
+  --brand-soft: #dceeff;
+  --brand-soft-text: #0056b3;
+  --brand-soft-border: #93c5fd;
+
+  /* Focus */
+  --focus-ring: #007bff;
+  --focus-ring-offset: #ffffff;
+
+  /* Semantic Status */
+  --status-healthy-bg: #dcfce7;
+  --status-healthy-text: #166534;
+  --status-healthy-border: #bbf7d0;
+  --status-healthy-dot: #16a34a;
+
+  --status-warning-bg: #fef3c7;
+  --status-warning-text: #92400e;
+  --status-warning-border: #fde68a;
+  --status-warning-dot: #d97706;
+
+  --status-critical-bg: #fee2e2;
+  --status-critical-text: #991b1b;
+  --status-critical-border: #fecaca;
+  --status-critical-dot: #dc2626;
+
+  --status-info-bg: #e0f2fe;
+  --status-info-text: #0369a1;
+  --status-info-border: #bae6fd;
+  --status-info-dot: #007bff;
+
+  --status-neutral-bg: #e2e8f0;
+  --status-neutral-text: #475569;
+  --status-neutral-border: #cbd5e1;
+  --status-neutral-dot: #64748b;
+
+  /* Spacing & Layout */
+  --sidebar-width: 16.5rem;
+  --topbar-height: 4rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+
+  /* Shadows (Soft layered ambient elevation) */
+  --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(0, 123, 255, 0.03);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 123, 255, 0.06);
+  --shadow-md: 0 12px 30px rgba(0, 123, 255, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme="dark"],
+.dark {
+  --bg-canvas: #070d1a;
+  --bg-surface: #0f172a;
+  --bg-surface-muted: #1b2842;
+  --bg-surface-subtle: #131e36;
+  --bg-pill-input: #1b2842;
+  --bg-elevated: #16223d;
+  --bg-sidebar: #0d1526;
+  --bg-overlay: rgba(2, 6, 23, 0.78);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #1f2e47;
+  --border-strong: #334155;
+
+  --brand-primary: #3b82f6;
+  --brand-primary-hover: #2563eb;
+  --brand-primary-foreground: #ffffff;
+  --brand-soft: rgba(59, 130, 246, 0.2);
+  --brand-soft-text: #93c5fd;
+  --brand-soft-border: rgba(59, 130, 246, 0.45);
+
+  --focus-ring: #60a5fa;
+  --focus-ring-offset: #0b1120;
+
+  --status-healthy-bg: rgba(22, 163, 74, 0.2);
+  --status-healthy-text: #86efac;
+  --status-healthy-border: rgba(34, 197, 94, 0.4);
+  --status-healthy-dot: #22c55e;
+
+  --status-warning-bg: rgba(217, 119, 6, 0.2);
+  --status-warning-text: #fcd34d;
+  --status-warning-border: rgba(245, 158, 11, 0.4);
+  --status-warning-dot: #f59e0b;
+
+  --status-critical-bg: rgba(220, 38, 38, 0.2);
+  --status-critical-text: #fca5a5;
+  --status-critical-border: rgba(239, 68, 68, 0.4);
+  --status-critical-dot: #ef4444;
+
+  --status-info-bg: rgba(37, 137, 255, 0.2);
+  --status-info-text: #93c5fd;
+  --status-info-border: rgba(59, 130, 246, 0.4);
+  --status-info-dot: #3b82f6;
+
+  --status-neutral-bg: rgba(148, 163, 184, 0.16);
+  --status-neutral-text: #cbd5e1;
+  --status-neutral-border: #334155;
+  --status-neutral-dot: #94a3b8;
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.42), 0 0 18px rgba(59, 130, 246, 0.08);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(59, 130, 246, 0.18);
+}
+
+@theme inline {
+  --font-sans: var(--font-latin), var(--font-arabic-family), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-arabic-family), var(--font-latin), system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-soft);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  max-width: 100%;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    ellipse 85% 42% at 50% -6%,
+    rgba(0, 123, 255, 0.08),
+    transparent 70%
+  );
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition:
+    background-color 220ms ease,
+    color 180ms ease;
+}
+
+:root[data-theme="dark"] body,
+.dark body {
+  background-image:
+    radial-gradient(
+      ellipse 80% 45% at 50% -8%,
+      rgba(59, 130, 246, 0.16),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 50% 30% at 85% 95%,
+      rgba(37, 99, 235, 0.08),
+      transparent 70%
+    );
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic-family), var(--font-latin), system-ui, sans-serif;
+}
+
+/* Consistent accessible focus treatment */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Keep LTR technical tokens (VINs, DTCs, IDs, slugs, phones) isolated in RTL prose */
+[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Site-wide smooth page entrance transition */
+@keyframes veyro-page-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.veyro-page-enter {
+  animation: veyro-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Continuous vehicle cruising & road motion animations */
+@keyframes veyro-road-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes veyro-speed-streak {
+  0% {
+    transform: translate3d(115%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-135%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes veyro-car-cruise {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(2px, -1.5px, 0) rotate(-0.2deg);
+  }
+  70% {
+    transform: translate3d(-1px, 0.5px, 0) rotate(0.12deg);
+  }
+}
+
+@keyframes veyro-shadow-cruise {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.42;
+  }
+  35% {
+    transform: scaleX(0.985) scaleY(0.95);
+    opacity: 0.34;
+  }
+}
+
+@keyframes veyro-wheel-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.veyro-road-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.92) 0 28px,
+    transparent 28px 56px
+  );
+  animation: veyro-road-scroll 0.95s linear infinite;
+  will-change: transform;
+}
+
+.veyro-road-curb {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(147, 197, 253, 0.45) 0 42px,
+    transparent 42px 84px
+  );
+  animation: veyro-road-scroll 1.6s linear infinite;
+  will-change: transform;
+}
+
+.veyro-parallax-slow {
+  animation: veyro-road-scroll 16s linear infinite;
+  will-change: transform;
+}
+
+.veyro-speed-streak {
+  animation: veyro-speed-streak 2.1s linear infinite;
+  will-change: transform, opacity;
+}
+
+.veyro-car-cruise {
+  animation: veyro-car-cruise 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.veyro-shadow-cruise {
+  animation: veyro-shadow-cruise 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.veyro-wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: veyro-wheel-spin 0.7s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyro-page-enter,
+  .veyro-road-dashes,
+  .veyro-road-curb,
+  .veyro-parallax-slow,
+  .veyro-speed-streak,
+  .veyro-car-cruise,
+  .veyro-shadow-cruise,
+  .veyro-wheel-spin {
+    animation: none !important;
+  }
+}
+
+/* Print & PDF formatting (LTR & RTL logical properties only) */
+@page {
+  margin: 14mm;
+  size: auto;
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .print-hidden,
+  [data-print-hidden="true"],
+  [aria-live="polite"],
+  .fixed.bottom-0 {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    margin-block: 0 !important;
+    margin-inline: 0 !important;
+    padding-block: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  .printable-report {
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    max-width: none !important;
+    text-align: start;
+  }
+
+  .printable-report * {
+    box-shadow: none !important;
+  }
+
+  .printable-report [class*="border"] {
+    border-color: #94a3b8 !important;
+  }
+
+  .printable-report table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .printable-report th,
+  .printable-report td {
+    text-align: start;
+    padding-block: 0.4rem;
+    padding-inline: 0.5rem;
+    border-bottom: 1px solid #cbd5e1;
+    color: #000000 !important;
+  }
+
+  .printable-report section,
+  .printable-report tr,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none;
+  }
+}
+
+.veyro-glass-nav {
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 80%, white 20%);
+  background: var(--bg-surface);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 8px 24px rgb(15 23 42 / 8%);
+}
+
+.veyro-glass-dock {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 16px 40px rgb(15 23 42 / 16%),
+    0 3px 10px rgb(15 23 42 / 6%);
+}
+
+[data-theme="dark"] .veyro-glass-nav {
+  border-color: color-mix(in srgb, var(--border-subtle) 82%, white 18%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 12px 32px rgb(0 0 0 / 36%);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .veyro-glass-nav {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--bg-surface) 86%, transparent),
+      color-mix(in srgb, var(--brand-soft) 24%, var(--bg-surface) 52%)
+    );
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+}
+
+.veyro-glass-tab {
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.veyro-glass-tab:hover {
+  background-color: color-mix(in srgb, var(--bg-surface-muted) 72%, transparent);
+  color: var(--text-primary);
+}
+
+.veyro-glass-tab-active,
+.veyro-glass-tab-active:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand-soft-text);
+  box-shadow: inset 0 0 0 1px var(--brand-soft-border), 0 2px 5px rgb(15 23 42 / 7%);
+}
+
+.veyro-glass-tab:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyro-glass-tab {
+    transition: none;
+  }
+}
+
+.veyro-glass-dock {
+  --dock-surface: #f6faff;
+  --dock-text: #213650;
+  --dock-active-surface: #dceaff;
+  --dock-active-text: #103d8e;
+  --dock-active-border: #99bfff;
+  border-color: #b6c8df;
+  background: var(--dock-surface);
+}
+
+[data-theme="dark"] .veyro-glass-dock {
+  --dock-surface: #172640;
+  --dock-text: #e3ecfb;
+  --dock-active-surface: #264a79;
+  --dock-active-text: #fff;
+  --dock-active-border: #719fe1;
+  border-color: #4a607f;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .veyro-glass-dock {
+    background: linear-gradient(165deg, var(--dock-surface), color-mix(in srgb, var(--dock-surface) 92%, transparent));
+  }
+}
+
+.veyro-glass-dock .veyro-glass-tab {
+  color: var(--dock-text);
+}
+
+.veyro-glass-dock .veyro-glass-tab-active,
+.veyro-glass-dock .veyro-glass-tab-active:hover {
+  color: var(--dock-active-text);
+  background: var(--dock-active-surface);
+  box-shadow: inset 0 0 0 1px var(--dock-active-border);
+}

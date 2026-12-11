@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veyroai - الميكانيكي الذكي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F80ED'/%3E%3Cpath d='M16 20l16 28 16-28' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2F80ED; --blue-ink:#1D4ED8; --blue-soft:#E8F0FE; --bg:#EAEFF6;
+  --bubble:#EEF0F4; --ink:#1F2937; --muted:#7B8696; --line:#D9DFE8; --focus:#0B3D91;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; display:flex; align-items:center; justify-content:center;
+  background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif; font-size:1rem; line-height:1.7;
+}
+.app{width:100%; max-width:26rem; height:100dvh; max-height:100dvh; background:#fff; display:flex; flex-direction:column; overflow:hidden}
+@media(min-width:30rem){
+  .app{height:min(46rem,94dvh); border-radius:2rem; box-shadow:0 24px 60px rgba(31,41,55,.16)}
+}
+
+header{padding:1rem 1rem .8rem; text-align:center; border-bottom:1px solid #EEF1F5}
+.brand{margin:0; font-size:1.15rem; font-weight:600; line-height:1.3}
+.sub{margin:0; font-size:.85rem; color:var(--muted)}
+
+#log{flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:.75rem}
+.msg{max-width:80%; padding:.6rem .9rem .35rem; border-radius:1.1rem; font-size:.98rem; overflow-wrap:anywhere}
+.msg.user{margin-left:auto; background:var(--blue); color:#fff; border-bottom-right-radius:.3rem}
+.msg.assistant{margin-right:auto; background:var(--bubble); border-bottom-left-radius:.3rem}
+.msg.error{margin-right:auto; background:#FDECEC; color:#8E1F1F; border-bottom-left-radius:.3rem}
+.msg p{margin:.2rem 0}
+.msg ul,.msg ol{margin:.3rem 0; padding-inline-start:1.4rem}
+.msg ul{list-style:disc} .msg ol{list-style:decimal}
+.time{display:block; font-size:.72rem; margin-top:.1rem}
+.user .time{color:#D3E4FD; text-align:right}
+.assistant .time,.error .time{color:var(--muted); text-align:left}
+
+.dots{display:inline-flex; gap:.3rem; padding:.35rem 0 .5rem}
+.dots i{width:.5rem; height:.5rem; border-radius:50%; background:var(--muted); opacity:.35; animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s} .dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:1}}
+
+#chips{display:flex; flex-wrap:wrap; gap:.5rem; padding:0 1rem .75rem}
+.chip{font:inherit; font-size:.88rem; color:var(--blue-ink); background:var(--blue-soft); border:0; border-radius:999px; padding:.4rem .85rem; cursor:pointer}
+.chip:hover{background:#D7E5FC}
+
+.composer{display:flex; align-items:center; gap:.6rem; padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px)); border-top:1px solid #EEF1F5}
+#message-input{
+  flex:1; min-width:0; font:inherit; font-size:1rem; color:var(--ink);
+  border:1px solid var(--line); border-radius:999px; padding:.65rem 1.1rem; background:#fff;
+}
+#message-input::placeholder{color:#9AA3B0}
+#send-button{
+  flex:none; width:2.75rem; height:2.75rem; border:0; border-radius:50%; cursor:pointer;
+  background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center;
+}
+#send-button svg{width:1.15rem; height:1.15rem; transform:scaleX(-1)}
+#send-button:disabled{opacity:.5; cursor:not-allowed}
+#send-button:not(:disabled):hover{background:#2370D6}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none; opacity:.6}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 class="brand">Veyroai</h1>
+    <p class="sub">الدردشة مع الميكانيكي</p>
+  </header>
+
+  <div id="log" role="log" aria-live="polite" aria-label="سجل المحادثة"></div>
+
+  <div id="chips" aria-label="أسئلة سريعة">
+    <button class="chip" data-q="أضاءت لمبة فحص المحرك (التشيك) في لوحة العدادات">لمبة فحص المحرك</button>
+    <button class="chip" data-q="السيارة لا تدور عند تشغيلها">السيارة لا تدور</button>
+    <button class="chip" data-q="أسمع صوتًا غريبًا من المحرك">صوت غريب من المحرك</button>
+    <button class="chip" data-q="يوجد اهتزاز أو صرير عند الضغط على الفرامل">صرير في الفرامل</button>
+  </div>
+
+  <div class="composer">
+    <input id="message-input" type="text" autocomplete="off" enterkeyhint="send" aria-label="رسالتك" placeholder="اكتب رسالتك...">
+    <button id="send-button" type="button" aria-label="إرسال">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 2.5 2.8 10.2c-.9.4-.8 1.7.1 2l5.4 1.8 2 5.7c.3.9 1.5 1 2 .2l2.7-4.2 4.5 3.3c.7.5 1.7.1 1.9-.8L23 3.7c.2-.9-.7-1.6-1.5-1.2zM9.5 13.2l9-6.3-7 7.7-.4 3.2-1.6-4.6z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const log = document.getElementById('log');
+const input = document.getElementById('message-input');
+const sendButton = document.getElementById('send-button');
+const chips = document.getElementById('chips');
+const apiUrl = window.location.origin;
+let sessionId = null;
+
+function inline(parent, text) {
+  text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+    if (!part) return;
+    if (/^\*\*[^*]+\*\*$/.test(part)) {
+      const b = document.createElement('strong');
+      b.textContent = part.slice(2, -2);
+      parent.appendChild(b);
+    } else parent.appendChild(document.createTextNode(part));
+  });
+}
+
+function formatText(text) {
+  const wrap = document.createElement('div');
+  wrap.dir = 'auto';
+  let list = null, listType = null;
+  text.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+    const ul = /^[*\-•]\s+/.test(line), ol = /^\d+[.\-)]\s+/.test(line);
+    if (ul || ol) {
+      const type = ul ? 'ul' : 'ol';
+      if (!list || listType !== type) { list = document.createElement(type); listType = type; wrap.appendChild(list); }
+      const li = document.createElement('li');
+      inline(li, line.replace(ul ? /^[*\-•]\s+/ : /^\d+[.\-)]\s+/, ''));
+      list.appendChild(li);
+    } else {
+      list = null; listType = null;
+      const p = document.createElement('p');
+      inline(p, line);
+      wrap.appendChild(p);
+    }
+  });
+  return wrap;
+}
+
+function nowLabel() {
+  return new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+}
+
+function addMessage(kind, text) {
+  const msg = document.createElement('div');
+  msg.className = 'msg ' + kind;
+  if (kind === 'assistant') msg.appendChild(formatText(text));
+  else { const d = document.createElement('div'); d.dir = 'auto'; d.textContent = text; msg.appendChild(d); }
+  const t = document.createElement('span');
+  t.className = 'time';
+  t.textContent = nowLabel();
+  msg.appendChild(t);
+  log.appendChild(msg);
+  log.scrollTop = log.scrollHeight;
+  return msg;
+}
+
+function addTyping() {
+  const msg = document.createElement('div');
+  msg.className = 'msg assistant';
+  msg.innerHTML = '<span class="dots" role="status" aria-label="جارٍ الكتابة"><i></i><i></i><i></i></span>';
+  log.appendChild(msg);
+  log.scrollTop = log.scrollHeight;
+  return msg;
+}
+
+addMessage('assistant', 'أهلاً بك في Veyroai! أنا مساعد متخصص في الميكانيكا والسيارات. اكتب العَرَض الذي تلاحظه في سيارتك، أو اسأل عن الصيانة وقطع الغيار.');
+
+async function startSession() {
+  try {
+    const response = await fetch(`${apiUrl}/start_session`);
+    const data = await response.json();
+    if (data.session_id) sessionId = data.session_id;
+    else addMessage('error', 'لم تبدأ الجلسة. أعد تحميل الصفحة وحاول مرة أخرى.');
+  } catch (e) {
+    addMessage('error', 'تعذّر الاتصال بالخادم. تأكد أن الخادم يعمل ثم أعد تحميل الصفحة.');
+  }
+}
+
+async function sendMessage(text) {
+  const message = (text ?? input.value).trim();
+  if (!message || sendButton.disabled) return;
+  chips.hidden = true;
+  addMessage('user', message);
+  input.value = '';
+  sendButton.disabled = true;
+  const typing = addTyping();
+  try {
+    const response = await fetch(`${apiUrl}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, session_id: sessionId })
+    });
+    const data = await response.json();
+    typing.remove();
+    if (data.response) { sessionId = data.session_id; addMessage('assistant', data.response); }
+    else addMessage('error', data.error || 'حدث خطأ غير معروف. أعد إرسال رسالتك.');
+  } catch (e) {
+    typing.remove();
+    addMessage('error', 'تعذّر الاتصال بالخادم. تحقق من الاتصال ثم أعد إرسال رسالتك.');
+  }
+  sendButton.disabled = false;
+  input.focus();
+}
+
+window.addEventListener('load', startSession);
+sendButton.addEventListener('click', () => sendMessage());
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) sendMessage(); });
+chips.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) sendMessage(c.dataset.q); });
+</script>
+</body>
+</html>

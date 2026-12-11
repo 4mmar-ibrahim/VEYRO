@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Hydraulic Maintenance Lift">
+  <defs>
+    <linearGradient id="bg-lift" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="60%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#144d94" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg-lift)" />
+  <g stroke="#334155" stroke-opacity="0.35" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90" />
+    <line x1="0" y1="180" x2="640" y2="180" />
+    <line x1="0" y1="270" x2="640" y2="270" />
+    <line x1="160" y1="0" x2="160" y2="360" />
+    <line x1="320" y1="0" x2="320" y2="360" />
+    <line x1="480" y1="0" x2="480" y2="360" />
+  </g>
+  <!-- Workshop Floor -->
+  <rect x="44" y="302" width="552" height="14" rx="7" fill="#0b1322" stroke="#475569" stroke-width="2" />
+  <!-- Two-Post Hydraulic Lift Columns -->
+  <rect x="110" y="64" width="26" height="238" rx="6" fill="#144d94" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="2" />
+  <rect x="504" y="64" width="26" height="238" rx="6" fill="#144d94" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="2" />
+  <!-- Overhead Crossbar -->
+  <rect x="104" y="54" width="432" height="16" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <!-- Lift Arms & Platform -->
+  <rect x="136" y="198" width="368" height="12" rx="6" fill="#d97706" />
+  <rect x="166" y="188" width="44" height="12" rx="4" fill="#94a3b8" />
+  <rect x="430" y="188" width="44" height="12" rx="4" fill="#94a3b8" />
+  <!-- Raised Vehicle Silhouette -->
+  <path d="M150 182 H490 C500 182 506 174 506 164 V142 C506 132 496 124 478 122 L428 116 L378 82 C370 76 356 72 340 72 H242 C226 72 212 78 202 88 L170 118 L144 126 C134 130 130 138 130 148 V164 C130 174 138 182 150 182 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="3" />
+  <circle cx="206" cy="180" r="24" fill="#0f172a" stroke="#cbd5e1" stroke-width="4" />
+  <circle cx="206" cy="180" r="9" fill="#14b8a6" />
+  <circle cx="434" cy="180" r="24" fill="#0f172a" stroke="#cbd5e1" stroke-width="4" />
+  <circle cx="434" cy="180" r="9" fill="#14b8a6" />
+  <!-- Service Check Callouts Under Lift -->
+  <rect x="184" y="232" width="124" height="54" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="2" />
+  <circle cx="210" cy="259" r="12" fill="#14b8a6" fill-opacity="0.2" stroke="#14b8a6" stroke-width="2" />
+  <path d="M204 259 L209 264 L217 254" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="232" y="249" width="60" height="7" rx="3.5" fill="#e2e8f0" />
+  <rect x="232" y="263" width="44" height="6" rx="3" fill="#64748b" />
+  <rect x="332" y="232" width="124" height="54" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#d97706" stroke-opacity="0.7" stroke-width="2" />
+  <path d="M358 247 C358 247 348 258 348 264 C348 269.5 352.5 274 358 274 C363.5 274 368 269.5 368 264 C368 258 358 247 358 247 Z" fill="#d97706" />
+  <rect x="380" y="249" width="60" height="7" rx="3.5" fill="#e2e8f0" />
+  <rect x="380" y="263" width="46" height="6" rx="3" fill="#64748b" />
+  <!-- Top Badge -->
+  <rect x="44" y="32" width="190" height="32" rx="16" fill="#0f172a" fill-opacity="0.78" stroke="#d97706" stroke-opacity="0.65" stroke-width="1.5" />
+  <circle cx="64" cy="48" r="5" fill="#d97706" />
+  <text x="78" y="53" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">PERIODIC SERVICE LIFT</text>
+</svg>

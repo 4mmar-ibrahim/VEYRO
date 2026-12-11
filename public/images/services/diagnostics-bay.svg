@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="OBD-II Diagnostics Bay">
+  <defs>
+    <linearGradient id="bg-diag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#143a6b" />
+      <stop offset="100%" stop-color="#144d94" />
+    </linearGradient>
+    <linearGradient id="screen-diag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2239" />
+      <stop offset="100%" stop-color="#0f2f4f" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg-diag)" />
+  <g stroke="#334155" stroke-opacity="0.35" stroke-width="1">
+    <line x1="0" y1="72" x2="640" y2="72" />
+    <line x1="0" y1="144" x2="640" y2="144" />
+    <line x1="0" y1="216" x2="640" y2="216" />
+    <line x1="0" y1="288" x2="640" y2="288" />
+    <line x1="128" y1="0" x2="128" y2="360" />
+    <line x1="256" y1="0" x2="256" y2="360" />
+    <line x1="384" y1="0" x2="384" y2="360" />
+    <line x1="512" y1="0" x2="512" y2="360" />
+  </g>
+  <!-- Bay Floor Platform -->
+  <rect x="44" y="274" width="380" height="16" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+  <!-- Vehicle Silhouette -->
+  <path d="M76 266 H392 C402 266 408 258 408 248 V224 C408 214 398 206 382 204 L334 196 L284 156 C276 150 264 146 250 146 H162 C146 146 132 152 122 162 L88 198 L68 206 C58 210 54 218 54 228 V248 C54 258 62 266 76 266 Z" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+  <path d="M148 164 H252 C262 164 270 168 278 174 L306 196 H122 L140 172 C143 167 145 164 148 164 Z" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2" />
+  <!-- Wheels -->
+  <circle cx="132" cy="264" r="28" fill="#0f172a" stroke="#94a3b8" stroke-width="5" />
+  <circle cx="132" cy="264" r="11" fill="#d97706" />
+  <circle cx="344" cy="264" r="28" fill="#0f172a" stroke="#94a3b8" stroke-width="5" />
+  <circle cx="344" cy="264" r="11" fill="#d97706" />
+  <!-- OBD Cable Link -->
+  <path d="M236 212 C276 212 316 244 432 232" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+  <circle cx="236" cy="212" r="7" fill="#14b8a6" stroke="#ffffff" stroke-width="2" />
+  <!-- Diagnostic Telemetry Console -->
+  <rect x="434" y="62" width="166" height="226" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+  <rect x="448" y="80" width="138" height="108" rx="10" fill="url(#screen-diag)" stroke="#14b8a6" stroke-opacity="0.6" stroke-width="2" />
+  <!-- Live Waveform -->
+  <polyline points="458,136 476,136 488,108 502,158 518,100 532,146 544,136 576,136" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Status Readout Bars -->
+  <rect x="450" y="204" width="90" height="10" rx="5" fill="#14b8a6" fill-opacity="0.85" />
+  <rect x="548" y="204" width="36" height="10" rx="5" fill="#d97706" />
+  <rect x="450" y="224" width="134" height="8" rx="4" fill="#475569" />
+  <rect x="450" y="242" width="106" height="8" rx="4" fill="#475569" />
+  <circle cx="464" cy="266" r="6" fill="#22c55e" />
+  <circle cx="486" cy="266" r="6" fill="#d97706" />
+  <rect x="506" y="261" width="78" height="10" rx="5" fill="#334155" />
+  <!-- Top Badge -->
+  <rect x="44" y="42" width="176" height="32" rx="16" fill="#0f172a" fill-opacity="0.72" stroke="#14b8a6" stroke-opacity="0.65" stroke-width="1.5" />
+  <circle cx="64" cy="58" r="5" fill="#14b8a6" />
+  <text x="78" y="63" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">OBD-II CAN BAY</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "name": "@veyro/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VEYRO Stage 1 NestJS + PostgreSQL + Prisma API foundation",
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test:auth": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/auth.integration.test.js",
+    "test:stage3": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/driver-stage3.integration.test.js",
+    "test:stage4": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/stage4-provider-admin-public.integration.test.js",
+    "test:stage5": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/driver-stage5-ble.integration.test.js",
+    "test:stage6": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/driver-stage6-assistant.integration.test.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:reset": "prisma migrate reset --force",
+    "bootstrap:owner": "tsx src/scripts/bootstrap-owner.ts",
+    "test:bookings-recovery": "tsc -p tsconfig.test.json && node --test .tmp-test-dist/test/bookings-recovery.integration.test.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@nestjs/throttler": "^6.8.0",
+    "@prisma/client": "^6.6.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "cookie-parser": "^1.4.7",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.6",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
