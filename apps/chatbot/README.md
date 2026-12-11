@@ -32,7 +32,7 @@
 شغّل خدمة Python من جذر المشروع:
 
 ```powershell
-python -m pip install -r apps/chatbot/backend/requirements.txt
+python -m pip install -r apps/chatbot/requirements.txt
 python -m uvicorn backend.main:app --app-dir apps/chatbot --host 127.0.0.1 --port 8000
 ```
 
