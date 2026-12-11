@@ -5,12 +5,14 @@ import {
   ForbiddenException,
   HttpException,
   HttpStatus,
+  Inject,
   Injectable,
   Logger,
   UnauthorizedException,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { JwtService } from "@nestjs/jwt";
+import type { JwtService } from "@nestjs/jwt";
+import { AUTH_JWT_SERVICE } from "./jwt-service.token";
 import {
   OnboardingStatus,
   Prisma,
@@ -88,7 +90,7 @@ export class AuthService {
   private readonly logger = new Logger(AuthService.name);
   constructor(
     private readonly prisma: PrismaService,
-    private readonly jwtService: JwtService,
+    @Inject(AUTH_JWT_SERVICE) private readonly jwtService: JwtService,
     private readonly configService: ConfigService<AppEnv, true>,
   ) {}
 

@@ -2,12 +2,13 @@ import {
   CanActivate,
   ExecutionContext,
   ForbiddenException,
+  Inject,
   Injectable,
   UnauthorizedException,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { Reflector } from "@nestjs/core";
-import { JwtService } from "@nestjs/jwt";
+import type { JwtService } from "@nestjs/jwt";
 import type { AppEnv } from "../../../config/env";
 import { PrismaService } from "../../../prisma/prisma.service";
 import {
@@ -18,6 +19,7 @@ import {
   ROLE_PERMISSIONS,
 } from "../auth.types";
 import { IS_PUBLIC_KEY } from "../decorators/public.decorator";
+import { AUTH_JWT_SERVICE } from "../jwt-service.token";
 
 const UNSAFE_HTTP_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -25,7 +27,7 @@ const UNSAFE_HTTP_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 export class JwtAuthGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
-    private readonly jwtService: JwtService,
+    @Inject(AUTH_JWT_SERVICE) private readonly jwtService: JwtService,
     private readonly configService: ConfigService<AppEnv, true>,
     private readonly prisma: PrismaService,
   ) {}

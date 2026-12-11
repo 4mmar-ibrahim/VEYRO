@@ -138,7 +138,7 @@ describe("VEYRO Stage 6 AI Chatbot Proxy Integration Tests (Stub Upstream + Post
     process.env.CHATBOT_RATE_LIMIT_TTL_MS = "60000";
     process.env.CHATBOT_RATE_LIMIT_MAX = "8";
 
-    const { AppModule } = await import("../src/app.module");
+    const { AppModule } = await import("../src/app.module.js");
     app = await NestFactory.create<NestExpressApplication>(AppModule, {
       logger: false,
     });

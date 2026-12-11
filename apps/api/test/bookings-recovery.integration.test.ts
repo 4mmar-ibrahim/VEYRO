@@ -47,7 +47,7 @@ describe("PostgreSQL bookings and password recovery", () => {
     process.env.PASSWORD_RESET_DELIVERY_TOKEN = deliveryCredential;
     process.env.PASSWORD_RESET_WEB_ORIGIN = "http://127.0.0.1:3100";
     process.env.AUTH_RATE_LIMIT_MAX = "100";
-    const { AppModule } = await import("../src/app.module");
+    const { AppModule } = await import("../src/app.module.js");
     app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: false });
     app.use(cookieParser());
     app.setGlobalPrefix("api/v1");
