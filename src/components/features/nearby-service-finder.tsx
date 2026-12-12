@@ -234,9 +234,8 @@ export function NearbyServiceFinder({ locale, compact = false }: { locale: Local
                 {place.rating != null && place.rating > 0 && <span>{number.format(place.rating)} ★{Boolean(place.ratingCount) && ` (${number.format(place.ratingCount!)})`}</span>}
                 {place.openNow != null && <span>{place.openNow ? t("Open now", "مفتوح دلوقتي") : t("Closed now", "مغلق دلوقتي")}</span>}
               </div>
-              <Credits items={place.attributions} />
               <div className="flex flex-wrap items-center gap-2">
-                <Button asChild size="sm" variant={index === 0 ? "primary" : "outline"}><a href={directionsUrl(place, origin)} target="_blank" rel="noreferrer"><Navigation aria-hidden className="size-4" />{t("Get directions", "الاتجاهات")}</a></Button>
+                <Button asChild size="sm" variant={index === 0 ? "primary" : "outline"}><a href={directionsUrl(place, origin)} target="_blank" rel="noreferrer"><Navigation aria-hidden className="size-4" />{t("Directions in Google Maps", "الاتجاهات على خرائط Google")}</a></Button>
                 {phone && phone.replace(/\D/g, "").length >= 6 && <Button asChild size="sm" variant="outline">
                   <a href={`tel:${phone}`}><Phone aria-hidden className="size-4" />{t("Call", "اتصل")} <bdi>{place.phone}</bdi></a>
                 </Button>}
@@ -263,7 +262,7 @@ export function NearbyServiceFinder({ locale, compact = false }: { locale: Local
         </div>}
       </div>
       {places.length > 0 && <div className="flex flex-wrap gap-x-3 text-xs text-[var(--text-secondary)]">
-        <a href="https://www.openstreetmap.org/copyright" className="underline" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+        <a href="https://www.openstreetmap.org/copyright" className="underline underline-offset-2" target="_blank" rel="noreferrer">© OpenStreetMap</a>
       </div>}
       <Link href={`/${locale}/driver/${compact ? "nearby" : "workshops"}`} className="inline-flex min-h-10 items-center font-semibold text-[var(--brand-primary)] hover:underline">
         {compact ? t("Explore on the map", "استكشف على الخريطة") : t("Browse bookable workshops", "شوف الورش المتاحة للحجز")}

@@ -43,16 +43,14 @@ async function readPlaces(origin: GeoCoordinates, category: NearbyCategory, radi
 export async function searchNearbyOsm(origin: GeoCoordinates, category: NearbyCategory, locale: string, signal: AbortSignal) {
   const radius = category === "rest_stops" ? 25000 : 12000;
   const elements = await readPlaces(origin, category, radius, signal);
-  const genericNames = {
-    gas_stations: locale === "ar" ? "محطة وقود بدون اسم" : "Unnamed gas station",
-    mechanics: locale === "ar" ? "ورشة بدون اسم" : "Unnamed repair shop",
-    rest_stops: locale === "ar" ? "استراحة بدون اسم" : "Unnamed rest stop",
-  };
   const candidates = elements.flatMap((element): NearbyService[] => {
     const coords = element.center ?? element;
     const tags = element.tags;
     if (!tags || !finite(coords.lat) || !finite(coords.lon)) return [];
-    const name = tags[`name:${locale}`] || tags.name || tags.brand || tags.operator || genericNames[category];
+    const otherLocale = locale === "ar" ? "en" : "ar";
+    const name = [tags[`name:${locale}`], tags.name, tags[`name:${otherLocale}`], tags.brand, tags.operator]
+      .map((label) => label?.trim()).find(Boolean);
+    if (!name) return [];
     return [{
       id: `osm:${element.type}:${element.id}`, name,
       coordinates: { lat: coords.lat, lng: coords.lon },

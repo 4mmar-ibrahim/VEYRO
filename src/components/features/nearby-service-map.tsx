@@ -41,7 +41,7 @@ export function NearbyServiceMap({
     map.current = instance;
     const tiles = sdk.tileLayer(process.env.NEXT_PUBLIC_OSM_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(instance);
     tiles.on("tileerror", () => setError(true));
     tiles.on("tileload", () => setError(false));
