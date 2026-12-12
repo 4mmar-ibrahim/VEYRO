@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validAddressList, validHours, validWeekdays } from "./admin-access";
 
 export const envSchema = z.object({
   NODE_ENV: z
@@ -6,6 +7,10 @@ export const envSchema = z.object({
     .default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   API_TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+  ADMIN_ACCESS_NETWORKS: z.string().trim().refine(validAddressList, "Use comma-separated IPs or CIDRs").optional(),
+  ADMIN_ACCESS_COUNTRIES: z.string().trim().regex(/^(?:[A-Z]{2},)*[A-Z]{2}$/).optional(),
+  ADMIN_ACCESS_HOURS: z.string().trim().refine(validHours, "Use HH:mm-HH:mm in Africa/Cairo").optional(),
+  ADMIN_ACCESS_WEEKDAYS: z.string().trim().refine(validWeekdays, "Use comma-separated weekdays 1 (Monday) through 7").optional(),
   API_BIND_HOST: z.string().trim().min(1).optional(),
   API_PREFIX: z
     .string()

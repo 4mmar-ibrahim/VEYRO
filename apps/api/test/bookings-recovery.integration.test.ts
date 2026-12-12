@@ -47,6 +47,7 @@ describe("PostgreSQL bookings and password recovery", () => {
     process.env.PASSWORD_RESET_DELIVERY_TOKEN = deliveryCredential;
     process.env.PASSWORD_RESET_WEB_ORIGIN = "http://127.0.0.1:3100";
     process.env.AUTH_RATE_LIMIT_MAX = "100";
+    process.env.ADMIN_ACCESS_NETWORKS = "192.0.2.0/24";
     const { AppModule } = await import("../src/app.module.js");
     app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: false });
     app.use(cookieParser());
@@ -132,6 +133,9 @@ describe("PostgreSQL bookings and password recovery", () => {
     assert.equal((await request(path, "GET", undefined, otherDriver)).status, 404);
     assert.equal((await request(path, "GET", undefined, otherProvider)).status, 404);
     assert.equal((await request(path, "GET", undefined, admin)).status, 200);
+    const restricted = await request(path + "/status", "PATCH", { status: "confirmed" }, admin);
+    assert.equal(restricted.status, 403);
+    assert.equal((await restricted.json()).error, "ADMIN_ACCESS_POLICY_DENIED");
     assert.equal((await request(path + "/messages", "GET", undefined, admin)).status, 403);
     const availability = await request(`/bookings/availability?serviceId=${data.serviceId}&date=${data.scheduledDateIso}`, "GET", undefined, driver);
     assert.deepEqual((await availability.json()).unavailable, ["12:00 PM"]);
@@ -144,6 +148,17 @@ describe("PostgreSQL bookings and password recovery", () => {
     assert.equal((await request(path + "/messages", "POST", { text: "We will bring it." }, provider)).status, 201);
     assert.equal((await (await request(path + "/messages", "GET", undefined, driver)).json()).length, 2);
     assert.equal((await request(path + "/messages", "GET", undefined, otherDriver)).status, 404);
+    assert.equal((await request(path + "/messages", "GET", undefined, otherProvider)).status, 404);
+
+    const providerProfile = await prisma.providerProfile.findUniqueOrThrow({ where: { id: booking.mechanicId } });
+    await prisma.providerProfile.update({ where: { id: providerProfile.id }, data: { suspended: true } });
+    try {
+      assert.equal((await request(path, "GET", undefined, provider)).status, 404);
+      assert.equal((await request(path + "/messages", "GET", undefined, provider)).status, 404);
+      assert.equal((await request(path, "GET", undefined, driver)).status, 200);
+    } finally {
+      await prisma.providerProfile.update({ where: { id: providerProfile.id }, data: { suspended: providerProfile.suspended } });
+    }
 
     assert.equal((await request(path + "/status", "PATCH", { status: "confirmed" }, provider)).status, 200);
     assert.equal((await request(path + "/status", "PATCH", { status: "in_progress" }, provider)).status, 200);

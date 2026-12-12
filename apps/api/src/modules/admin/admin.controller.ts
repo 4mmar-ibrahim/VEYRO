@@ -13,6 +13,7 @@ import { UserRole } from "@prisma/client";
 import { PrismaService } from "../../prisma/prisma.service";
 import type { AuthenticatedAccount } from "../auth/auth.types";
 import { CurrentUser } from "../auth/decorators/current-user.decorator";
+import { AdminAccess, AdminAccessBoundary } from "../auth/guards/admin-access.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import {
   CategoryMutationDto,
@@ -30,6 +31,7 @@ import { AdminService } from "./admin.service";
 
 @ApiTags("admin")
 @ApiBearerAuth()
+@AdminAccessBoundary()
 @Roles(UserRole.admin, UserRole.owner)
 @Controller("admin")
 export class AdminController {
@@ -97,6 +99,7 @@ export class AdminController {
     return this.adminService.getApplicationDetail(user, applicationId);
   }
 
+  @AdminAccess("admin:moderate_applications")
   @Post("applications/:applicationId/review")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Review and transition a provider application" })
@@ -123,6 +126,7 @@ export class AdminController {
     return this.adminService.getProviderDetail(user, profileId);
   }
 
+  @AdminAccess("admin:moderate_applications")
   @Post("providers/:profileId/suspension")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Suspend or reactivate a provider workshop" })
@@ -151,6 +155,7 @@ export class AdminController {
     return this.adminService.getServiceModerationDetail(user, serviceId);
   }
 
+  @AdminAccess("admin:moderate_applications")
   @Post("services/moderations/:moderationId/review")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
@@ -164,6 +169,7 @@ export class AdminController {
     return this.adminService.reviewServiceModeration(user, moderationId, dto);
   }
 
+  @AdminAccess("admin:moderate_applications")
   @Post("services/:serviceId/withdraw")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
@@ -192,6 +198,7 @@ export class AdminController {
     return this.adminService.getUserDetail(user, userId);
   }
 
+  @AdminAccess("admin:manage_users")
   @Post("users/:userId/status")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Suspend or reactivate a user account" })
@@ -203,6 +210,7 @@ export class AdminController {
     return this.adminService.setUserActiveStatus(user, userId, dto);
   }
 
+  @AdminAccess("admin:manage_categories")
   @Post("categories")
   @ApiOperation({ summary: "Create a service category" })
   async createCategory(
@@ -212,6 +220,7 @@ export class AdminController {
     return this.adminService.createCategory(user, dto);
   }
 
+  @AdminAccess("admin:manage_categories")
   @Patch("categories/:categoryId")
   @ApiOperation({ summary: "Update a service category" })
   async updateCategory(
@@ -228,6 +237,7 @@ export class AdminController {
     return this.adminService.getCategoryImpact(categoryId);
   }
 
+  @AdminAccess("admin:manage_categories")
   @Post("categories/:categoryId/toggle")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Toggle category active visibility" })
@@ -244,6 +254,7 @@ export class AdminController {
     return this.adminService.listDtcKnowledge(user);
   }
 
+  @AdminAccess("admin:manage_knowledge")
   @Post("dtc-knowledge")
   @ApiOperation({ summary: "Create a diagnostic knowledge entry" })
   async createDtcKnowledgeEntry(
@@ -253,6 +264,7 @@ export class AdminController {
     return this.adminService.createDtcKnowledgeEntry(user, dto);
   }
 
+  @AdminAccess("admin:manage_knowledge")
   @Patch("dtc-knowledge/:entryId")
   @ApiOperation({ summary: "Update a diagnostic knowledge entry" })
   async updateDtcKnowledgeEntry(
@@ -263,6 +275,7 @@ export class AdminController {
     return this.adminService.updateDtcKnowledgeEntry(user, entryId, dto);
   }
 
+  @AdminAccess("admin:manage_knowledge")
   @Post("dtc-knowledge/:entryId/toggle")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Toggle diagnostic knowledge active flag" })
@@ -279,6 +292,7 @@ export class AdminController {
     return this.adminService.getAdminSettingsWorkspace(user);
   }
 
+  @AdminAccess("admin:manage_operations")
   @Patch("settings/operational")
   @ApiOperation({ summary: "Update operational directory display settings" })
   async updateOperationalSettings(
@@ -304,6 +318,7 @@ export class AdminController {
   }
 
   @Roles(UserRole.owner)
+  @AdminAccess("owner:manage_roles")
   @Patch("owner/users/:userId/role")
   @ApiOperation({ summary: "Update an account's role (Owner only)" })
   async updatePrivilegedRole(
@@ -315,6 +330,7 @@ export class AdminController {
   }
 
   @Roles(UserRole.owner)
+  @AdminAccess("owner:manage_settings")
   @Patch("owner/settings")
   @ApiOperation({ summary: "Update Owner governance platform settings" })
   async updatePlatformSettings(

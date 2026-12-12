@@ -1,5 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { CurrentUser } from "../auth/decorators/current-user.decorator";
+import { AdminAccess } from "../auth/guards/admin-access.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
 import type { AuthenticatedAccount } from "../auth/auth.types";
 import { BookingMessageDto, BookingRatingDto, BookingScheduleDto, BookingStatusDto, CancelBookingDto, CreateBookingDto, SavedAddressDto } from "./bookings.dto";
@@ -47,6 +48,7 @@ export class BookingsController {
   }
 
   @Roles("provider", "admin", "owner")
+  @AdminAccess("admin:manage_bookings")
   @Patch(":id/status")
   status(@CurrentUser() actor: AuthenticatedAccount, @Param("id") id: string, @Body() dto: BookingStatusDto) {
     return this.bookings.advance(actor, id, dto);

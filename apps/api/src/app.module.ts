@@ -8,6 +8,7 @@ import { AdminModule } from "./modules/admin/admin.module";
 import { AuditModule } from "./modules/audit/audit.module";
 import { AuthModule } from "./modules/auth/auth.module";
 import { JwtAuthGuard } from "./modules/auth/guards/jwt-auth.guard";
+import { AdminAccessGuard } from "./modules/auth/guards/admin-access.guard";
 import { RolesGuard } from "./modules/auth/guards/roles.guard";
 import { BookingsModule } from "./modules/bookings/bookings.module";
 import { DriverModule } from "./modules/driver/driver.module";
@@ -53,6 +54,7 @@ import { PrismaModule } from "./prisma/prisma.module";
       provide: APP_GUARD,
       useClass: RolesGuard,
     },
+    { provide: APP_GUARD, useClass: AdminAccessGuard },
   ],
 })
 export class AppModule {}

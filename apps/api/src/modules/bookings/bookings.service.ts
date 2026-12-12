@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { PrismaService } from "../../prisma/prisma.service";
 import type { AuthenticatedAccount } from "../auth/auth.types";
 import { PublicDirectoryService } from "../public-directory/public-directory.service";
+import { bookingScope } from "./booking-access";
 import type { BookingMessageDto, BookingRatingDto, BookingScheduleDto, BookingStatusDto, CancelBookingDto, CreateBookingDto, SavedAddressDto } from "./bookings.dto";
 
 const bookingInclude = {
@@ -46,13 +47,6 @@ function mapBooking(booking: Booking) {
     createdAt: booking.createdAt.toISOString(),
     updatedAt: booking.updatedAt.toISOString(),
   };
-}
-
-function bookingScope(actor: AuthenticatedAccount): Prisma.ConsumerBookingWhereInput {
-  if (actor.role === "admin" || actor.role === "owner") return {};
-  return actor.role === "driver"
-    ? { driverUserId: actor.id }
-    : { providerProfile: { ownerUserId: actor.id, suspended: false, onboardingStatus: "approved" } };
 }
 
 function validateSchedule(dto: BookingScheduleDto) {
@@ -132,16 +126,19 @@ export class BookingsService {
 
   async list(actor: AuthenticatedAccount) {
     const bookings = await this.prisma.consumerBooking.findMany({
-      where: bookingScope(actor),
+      where: bookingScope(actor, "view"),
       include: bookingInclude,
       orderBy: { createdAt: "desc" },
     });
     return bookings.map(mapBooking);
   }
 
-  private async findRecord(actor: AuthenticatedAccount, id: string, db: Prisma.TransactionClient = this.prisma) {
+  private async findRecord(
+    actor: AuthenticatedAccount, id: string, db: Prisma.TransactionClient = this.prisma,
+    action: Parameters<typeof bookingScope>[1] = "view",
+  ) {
     const booking = await db.consumerBooking.findFirst({
-      where: { id, ...bookingScope(actor) },
+      where: { AND: [{ id }, bookingScope(actor, action)] },
       include: bookingInclude,
     });
     if (!booking) throw new NotFoundException("Booking not found.");
@@ -214,16 +211,17 @@ export class BookingsService {
   private async update(
     actor: AuthenticatedAccount,
     id: string,
+    action: "driver_update" | "advance",
     allowed: ConsumerBookingStatus[],
     data: Prisma.ConsumerBookingUpdateManyMutationInput,
     notify: boolean,
     schedule?: BookingScheduleDto,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      const current = await this.findRecord(actor, id, tx);
+      const current = await this.findRecord(actor, id, tx, action);
       if (schedule && current.providerProfileId) await this.reserveSlot(tx, current.providerProfileId, schedule, id);
       const changed = await tx.consumerBooking.updateMany({
-        where: { id, ...bookingScope(actor), status: { in: allowed } },
+        where: { AND: [{ id, status: { in: allowed } }, bookingScope(actor, action)] },
         data,
       });
       if (changed.count !== 1) throw new ConflictException({
@@ -241,7 +239,7 @@ export class BookingsService {
 
   reschedule(actor: AuthenticatedAccount, id: string, dto: BookingScheduleDto) {
     validateSchedule(dto);
-    return this.update(actor, id, ["pending", "confirmed"], {
+    return this.update(actor, id, "driver_update", ["pending", "confirmed"], {
       status: "pending",
       scheduledDateIso: dto.scheduledDateIso,
       scheduledTimeSlot: dto.scheduledTimeSlot.trim(),
@@ -249,7 +247,7 @@ export class BookingsService {
   }
 
   cancel(actor: AuthenticatedAccount, id: string, dto: CancelBookingDto) {
-    return this.update(actor, id, ["pending", "confirmed", "on_the_way"], {
+    return this.update(actor, id, "driver_update", ["pending", "confirmed", "on_the_way"], {
       status: "cancelled",
       cancelReason: dto.reason?.trim(),
       etaMinutes: null,
@@ -264,11 +262,11 @@ export class BookingsService {
       in_progress: ["confirmed", "on_the_way"],
       completed: ["in_progress"],
     };
-    return this.update(actor, id, previous[dto.status], { status: dto.status }, true);
+    return this.update(actor, id, "advance", previous[dto.status], { status: dto.status }, true);
   }
 
   rate(actor: AuthenticatedAccount, id: string, dto: BookingRatingDto) {
-    return this.update(actor, id, ["completed"], {
+    return this.update(actor, id, "driver_update", ["completed"], {
       ratingStars: dto.stars,
       ratingTags: dto.tags,
       ratingComment: dto.comment.trim(),
@@ -276,9 +274,9 @@ export class BookingsService {
   }
 
   async messages(actor: AuthenticatedAccount, id: string) {
-    await this.findRecord(actor, id);
+    await this.findRecord(actor, id, this.prisma, "message");
     return this.prisma.bookingMessage.findMany({
-      where: { bookingId: id, booking: bookingScope(actor) },
+      where: { bookingId: id, booking: bookingScope(actor, "message") },
       select: { id: true, senderUserId: true, text: true, createdAt: true },
       orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     });
@@ -288,7 +286,7 @@ export class BookingsService {
     const text = dto.text.trim();
     if (!text) throw new BadRequestException("Enter a message.");
     return this.prisma.$transaction(async (tx) => {
-      await this.findRecord(actor, id, tx);
+      await this.findRecord(actor, id, tx, "message");
       return tx.bookingMessage.create({
         data: { bookingId: id, text, senderUserId: actor.id },
         select: { id: true, senderUserId: true, text: true, createdAt: true },
