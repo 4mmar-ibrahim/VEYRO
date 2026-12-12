@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { isCoordinates, searchNearbyGoogle } from "@/lib/maps/nearby-google.server";
+import { isCoordinates } from "@/lib/maps/nearby-google.server";
+import { searchNearbyOsm } from "@/lib/maps/nearby-osm.server";
 import { nearbyCategories, type NearbyCategory } from "@/lib/maps/nearby-services";
 
 export async function POST(request: Request) {
@@ -13,12 +14,10 @@ export async function POST(request: Request) {
   if (!isCoordinates(input?.origin) || !nearbyCategories.includes(input.category as NearbyCategory)) {
     return new Response(null, { status: 400 });
   }
-  const key = process.env.GOOGLE_MAPS_API_KEY?.trim();
-  if (!key) return NextResponse.json({ error: "MAPS_NOT_CONFIGURED" }, { status: 503 });
   try {
-    const results = await searchNearbyGoogle(
-      key, input.origin, input.category as NearbyCategory, input.locale === "ar" ? "ar" : "en",
-      AbortSignal.any([request.signal, AbortSignal.timeout(12000)]),
+    const results = await searchNearbyOsm(
+      input.origin, input.category as NearbyCategory, input.locale === "ar" ? "ar" : "en",
+      AbortSignal.any([request.signal, AbortSignal.timeout(14500)]),
     );
     return NextResponse.json({ results }, { headers: { "Cache-Control": "no-store" } });
   } catch {

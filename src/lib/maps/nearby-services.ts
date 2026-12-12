@@ -26,7 +26,8 @@ export interface NearbyService {
 export function directionsUrl(place: NearbyService, origin: GeoCoordinates) {
   const query = new URLSearchParams({
     api: "1", travelmode: "driving", dir_action: "navigate", origin: `${origin.lat},${origin.lng}`,
-    destination: `${place.coordinates.lat},${place.coordinates.lng}`, destination_place_id: place.id,
+    destination: `${place.coordinates.lat},${place.coordinates.lng}`,
   });
+  if (!place.id.startsWith("osm:")) query.set("destination_place_id", place.id);
   return "https://www.google.com/maps/dir/?" + query;
 }

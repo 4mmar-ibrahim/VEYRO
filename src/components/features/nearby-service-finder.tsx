@@ -6,7 +6,7 @@ import { Coffee, Fuel, LocateFixed, MapPin, Navigation, Phone, RotateCw, Wrench 
 import { NearbyServiceMap } from "@/components/features/nearby-service-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { GeocodeApiResponse, GeoCoordinates } from "@/lib/maps/google-maps";
+import type { GeoCoordinates } from "@/lib/maps/google-maps";
 import { directionsUrl, nearbyCategories, type MapsAttribution, type NearbyCategory, type NearbyService } from "@/lib/maps/nearby-services";
 import type { Locale } from "@/types/veyro";
 
@@ -142,12 +142,12 @@ export function NearbyServiceFinder({ locale, compact = false }: { locale: Local
     setLocationStatus("address");
     try {
       const query = new URLSearchParams({ address: address.trim(), lang: locale });
-      const response = await fetch("/api/maps/geocode?" + query, { cache: "no-store", signal: AbortSignal.timeout(10000) });
-      const data = await response.json() as GeocodeApiResponse;
+      const response = await fetch("/api/maps/nearby-origin?" + query, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+      const data = await response.json() as { location?: GeoCoordinates & { label: string } };
       if (operation !== locationOperation.current) return;
-      if (!response.ok || !data.ok || data.source !== "google_geocoding" || !data.location) throw new Error("Address unavailable");
+      if (!response.ok || !data.location) throw new Error("Address unavailable");
       setOrigin({ lat: data.location.lat, lng: data.location.lng });
-      setOriginLabel(ar ? data.location.labelAr : data.location.labelEn);
+      setOriginLabel(data.location.label);
       setLocationStatus("idle");
     } catch {
       if (operation === locationOperation.current) setLocationStatus("not_found");
@@ -206,7 +206,7 @@ export function NearbyServiceFinder({ locale, compact = false }: { locale: Local
       {origin && !current && <p role="status" className="text-sm">{t("Finding nearby places and driving routes…", "جاري البحث عن الأماكن ومسارات القيادة…")}</p>}
       {current?.error && <p role="alert" className="text-sm text-[var(--status-critical-text)]">
         {current.error === "config" ? t("Nearby search is unavailable on this deployment.", "البحث عن الأماكن القريبة مش متاح هنا حاليًا.") :
-          t("Google Maps could not complete the nearby search. Try again.", "تعذر البحث في خرائط Google. جرّب تاني.")}
+          t("Nearby search could not finish. Try again.", "تعذر البحث عن الخدمات القريبة. جرّب تاني.")}
       </p>}
       {current && !current.error && !places.length && <p role="status" className="text-sm">{t("No matching places were found near this starting point.", "مفيش أماكن مطابقة بالقرب من نقطة البداية.")}</p>}
       {!compact && origin && <div className="flex gap-2 lg:hidden" role="group" aria-label={t("Results view", "طريقة العرض")}>
@@ -263,9 +263,7 @@ export function NearbyServiceFinder({ locale, compact = false }: { locale: Local
         </div>}
       </div>
       {places.length > 0 && <div className="flex flex-wrap gap-x-3 text-xs text-[var(--text-secondary)]">
-        <span translate="no">Google Maps</span>
-        <a href="https://www.google.com/intl/en_US/help/terms_maps/" className="underline" target="_blank" rel="noreferrer">{t("Maps terms", "شروط الخرائط")}</a>
-        <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noreferrer">{t("Google privacy", "خصوصية Google")}</a>
+        <a href="https://www.openstreetmap.org/copyright" className="underline" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
       </div>}
       <Link href={`/${locale}/driver/${compact ? "nearby" : "workshops"}`} className="inline-flex min-h-10 items-center font-semibold text-[var(--brand-primary)] hover:underline">
         {compact ? t("Explore on the map", "استكشف على الخريطة") : t("Browse bookable workshops", "شوف الورش المتاحة للحجز")}

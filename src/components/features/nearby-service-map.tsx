@@ -1,12 +1,11 @@
 "use client";
 
+import "leaflet/dist/leaflet.css";
 import * as React from "react";
-import { loadGoogleMapsSdk } from "./google-providers-map";
+import type { CircleMarker, LayerGroup, Map as LeafletMap } from "leaflet";
 import type { GeoCoordinates } from "@/lib/maps/google-maps";
 import type { NearbyService } from "@/lib/maps/nearby-services";
 import type { Locale } from "@/types/veyro";
-
-type MapsSdk = NonNullable<Window["google"]>["maps"];
 
 export function NearbyServiceMap({
   locale, origin, places, selected, onSelect,
@@ -18,83 +17,79 @@ export function NearbyServiceMap({
   onSelect: (id: string) => void;
 }) {
   const node = React.useRef<HTMLDivElement>(null);
-  const map = React.useRef<InstanceType<MapsSdk["Map"]> | null>(null);
-  const markers = React.useRef(new Map<string, InstanceType<MapsSdk["Marker"]>>());
-  const [status, setStatus] = React.useState<"loading" | "ready" | "error">("loading");
-  const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+  const map = React.useRef<LeafletMap | null>(null);
+  const layer = React.useRef<LayerGroup | null>(null);
+  const pins = React.useRef(new Map<string, CircleMarker>());
+  const [sdk, setSdk] = React.useState<typeof import("leaflet") | null>(null);
+  const [error, setError] = React.useState(false);
   const ar = locale === "ar";
 
   React.useEffect(() => {
     let active = true;
-    const authenticationFailed = () => setStatus("error");
-    window.addEventListener("veyro:maps-auth-failure", authenticationFailed);
-    void loadGoogleMapsSdk(key ?? "", locale).then((ready) => {
-      if (active) setStatus(ready ? "ready" : "error");
+    void import("leaflet").then((loaded) => {
+      if (active) setSdk(loaded);
+    }).catch(() => {
+      if (active) setError(true);
     });
-    return () => {
-      active = false;
-      window.removeEventListener("veyro:maps-auth-failure", authenticationFailed);
-    };
-  }, [key, locale]);
+    return () => { active = false; };
+  }, []);
 
   React.useEffect(() => {
-    const sdk = window.google?.maps;
-    if (status !== "ready" || !node.current || !sdk) return;
-    map.current ??= new sdk.Map(node.current, {
-      center: origin, zoom: 13, streetViewControl: false, mapTypeControl: false, fullscreenControl: false,
-    });
-    const instance = map.current;
-    const start = new sdk.Marker({
-      map: instance, position: origin, title: ar ? "نقطة البداية" : "Search origin",
-      icon: { path: sdk.SymbolPath.CIRCLE, scale: 7, fillColor: "#1a65ca", fillOpacity: 1, strokeColor: "#fff", strokeWeight: 2 },
-    });
-    const pins = new Map(places.map((place, index) => {
-      const pin = new sdk.Marker({ map: instance, position: place.coordinates, title: place.name, label: String(index + 1) });
-      pin.addListener("click", () => onSelect(place.id));
-      return [place.id, pin] as const;
-    }));
-    markers.current = pins;
-    const fit = () => {
-      if (!node.current?.clientWidth) return;
-      if (!places.length) {
-        instance.setCenter(origin);
-        return;
-      }
-      const positions = [origin, ...places.map((place) => place.coordinates)];
-      instance.fitBounds({
-        north: Math.max(...positions.map((position) => position.lat)),
-        south: Math.min(...positions.map((position) => position.lat)),
-        east: Math.max(...positions.map((position) => position.lng)),
-        west: Math.min(...positions.map((position) => position.lng)),
-      }, 45);
-    };
-    fit();
-    const resize = new ResizeObserver(fit);
-    resize.observe(node.current);
+    if (!sdk || !node.current) return;
+    const container = node.current;
+    const instance = sdk.map(container, { scrollWheelZoom: false });
+    map.current = instance;
+    const tiles = sdk.tileLayer(process.env.NEXT_PUBLIC_OSM_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    }).addTo(instance);
+    tiles.on("tileerror", () => setError(true));
+    tiles.on("tileload", () => setError(false));
+    layer.current = sdk.layerGroup().addTo(instance);
+    const resize = new ResizeObserver(() => instance.invalidateSize());
+    resize.observe(container);
     return () => {
       resize.disconnect();
-      start.setMap(null);
-      pins.forEach((pin) => pin.setMap(null));
-      markers.current = new Map();
+      instance.remove();
+      map.current = null;
+      layer.current = null;
     };
-  }, [ar, onSelect, origin, places, status]);
+  }, [sdk]);
 
   React.useEffect(() => {
-    const sdk = window.google?.maps;
-    if (!sdk || status !== "ready") return;
-    markers.current.forEach((pin, id) => {
-      pin.setZIndex(id === selected ? 1000 : 1);
-      pin.setIcon(id === selected
-        ? { path: sdk.SymbolPath.CIRCLE, scale: 15, fillColor: "#a6d2ff", fillOpacity: 1, strokeColor: "#144d94", strokeWeight: 3 }
-        : undefined);
-    });
-  }, [selected, places, origin, status]);
+    if (!sdk || !map.current || !layer.current) return;
+    const markers = layer.current;
+    const start: [number, number] = [origin.lat, origin.lng];
+    markers.clearLayers();
+    pins.current.clear();
+    sdk.circleMarker(start, { radius: 7, color: "#fff", fillColor: "#216acc", fillOpacity: 1 }).addTo(markers);
+    const bounds = sdk.latLngBounds([start]);
+    for (const place of places) {
+      const point: [number, number] = [place.coordinates.lat, place.coordinates.lng];
+      bounds.extend(point);
+      const pin = sdk.circleMarker(point, { radius: 8, color: "#fff", fillColor: "#be123c", fillOpacity: 1 }).addTo(markers);
+      const label = document.createElement("span");
+      label.textContent = place.name;
+      pin.bindTooltip(label);
+      pin.on("click", () => onSelect(place.id));
+      pins.current.set(place.id, pin);
+    }
+    map.current.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
+  }, [sdk, origin, places, onSelect]);
 
-  if (status === "error") return <p role="status" className="rounded-2xl border border-[var(--border-subtle)] p-4 text-sm">
-    {ar ? "الخريطة غير متاحة حاليًا. تقدر تستخدم قائمة النتائج والاتجاهات." : "The map is unavailable. The results list and directions are still available."}
-  </p>;
-  return <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
-    {status === "loading" && <p role="status" className="p-3 text-sm">{ar ? "جاري تحميل الخريطة…" : "Loading map…"}</p>}
-    <div ref={node} aria-label={ar ? "خريطة الخدمات القريبة" : "Nearby services map"} className="h-[22rem] w-full lg:h-[30rem]" />
+  React.useEffect(() => {
+    for (const [id, pin] of pins.current) {
+      pin.setRadius(id === selected ? 12 : 8);
+      pin.setStyle({ fillColor: id === selected ? "#1d4ed8" : "#be123c" });
+      if (id === selected) pin.bringToFront();
+    }
+  }, [selected, sdk, origin, places, onSelect]);
+
+  return <div className="isolate overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
+    {error && <p role="status" className="p-3 text-sm">
+      {ar ? "تحميل الخريطة مش متاح حاليًا. تقدر تستخدم قائمة النتائج." : "The map could not load. You can still use the results list."}
+    </p>}
+    {!sdk && !error && <p role="status" className="p-3 text-sm">{ar ? "جاري تحميل الخريطة…" : "Loading map…"}</p>}
+    <div ref={node} dir="ltr" aria-label={ar ? "خريطة الخدمات القريبة" : "Nearby services map"} className="h-[22rem] w-full lg:h-[30rem]" />
   </div>;
 }
