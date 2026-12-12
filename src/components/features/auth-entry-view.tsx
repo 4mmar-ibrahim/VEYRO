@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -1058,13 +1059,19 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
             </div>
           ) : null}
           {showGoogle && (
-            <div className="space-y-3 border-t border-[var(--border-subtle)] pt-5">
-              <Button type="button" variant="outline" className="h-12 w-full rounded-xl font-semibold"
-                disabled={busy || (googleIntent === "register" && !regTerms)}
-                onClick={() => window.location.assign(googleHref)}>
-                {googleIntent === "link" ? (isAr ? "ربط حساب Google" : "Link Google account") :
+            <div className="flex flex-col items-center gap-3">
+              <span className="flex w-full items-center gap-3 text-xs font-medium text-[var(--text-secondary)] before:h-px before:flex-1 before:bg-[var(--border-subtle)] after:h-px after:flex-1 after:bg-[var(--border-subtle)]">
+                {googleIntent === "link" ? (isAr ? "اربط حسابك بجوجل" : "Link your Google account") :
+                  isAr ? "أو بواسطة" : "Or continue with"}
+              </span>
+              <Button type="button" variant="outline" size="icon"
+                className="size-12 rounded-xl border-[#747775] bg-white hover:bg-neutral-100 dark:border-[#8e918f] dark:bg-[#131314] dark:hover:bg-neutral-800"
+                aria-label={googleIntent === "link" ? (isAr ? "ربط حساب Google" : "Link Google account") :
                   googleIntent === "register" ? (isAr ? "التسجيل باستخدام Google" : "Sign up with Google") :
                     (isAr ? "تسجيل الدخول باستخدام Google" : "Sign in with Google")}
+                disabled={busy || (googleIntent === "register" && !regTerms)}
+                onClick={() => window.location.assign(googleHref)}>
+                <Image src="/icons/google.svg" alt="" width={20} height={20} />
               </Button>
             </div>
           )}

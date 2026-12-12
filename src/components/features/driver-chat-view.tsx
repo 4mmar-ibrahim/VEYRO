@@ -215,6 +215,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
   const [assistantStatus, setAssistantStatus] =
     React.useState<AssistantStatusPayload | null>(null);
   const [apiMessages, setApiMessages] = React.useState<ApiChatBubble[]>([]);
+  const apiConversationRef = React.useRef<HTMLDivElement>(null);
   const [availableScans, setAvailableScans] = React.useState<
     VehicleScanSummary[]
   >([]);
@@ -480,6 +481,13 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
     setScanSummaryHint(`${veh?.makeModel ?? ""} · ${codeList}`);
   };
 
+  React.useEffect(() => {
+    const conversation = apiConversationRef.current;
+    if (conversation && (apiMessages.length > 1 || sending || failedAttempt)) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
+  }, [apiMessages.length, sending, failedAttempt]);
+
   if (loading) {
     return <LoadingState rows={5} />;
   }
@@ -492,43 +500,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
       assistantStatus !== null && !assistantStatus.configured;
 
     return (
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-extrabold tracking-tight">
-                {isAr ? "المساعد الذكي للتشخيص" : "AI Mechanic Assistant"}
-              </h1>
-              <StatusChip
-                tone={
-                  governanceBlocked
-                    ? "critical"
-                    : upstreamUnconfigured
-                      ? "warning"
-                      : "healthy"
-                }
-              >
-                {governanceBlocked
-                  ? isAr
-                    ? "متوقف بالإدارة"
-                    : "Governance Paused"
-                  : upstreamUnconfigured
-                    ? isAr
-                      ? "غير مُعد بالخادم"
-                      : "Gateway Unconfigured"
-                    : isAr
-                      ? "متصل عبر الخادم"
-                      : "Server Gateway Ready"}
-              </StatusChip>
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">
-              {isAr
-                ? "استشارات تشخيصية ثنائية اللغة مدعومة ببيانات فحوصاتك المملوكة دون مشاركة بيانات المركبة الحساسة."
-                : "Bilingual diagnostic guidance grounded in your verified scans with VIN/PII stripped on the server."}
-            </p>
-          </div>
-        </div>
-
+      <div className="space-y-3 sm:space-y-5">
         {/* Governance or Upstream Configuration Notices */}
         {governanceBlocked ? (
           <div
@@ -577,9 +549,39 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
           </div>
         ) : null}
 
-        {/* Attached Scan Context Picker & Safety Presentation */}
-        <div className="grid min-w-0 grid-cols-1 gap-3 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-xs)] md:grid-cols-2">
-          <div className="min-w-0 space-y-1.5">
+        <section aria-labelledby="veyro-assistant-heading" className="flex h-[calc(100dvh-var(--veyro-dock-offset)-10.25rem)] min-h-[22rem] max-h-[780px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] sm:rounded-3xl lg:h-[calc(100dvh-9rem)]">
+          <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[var(--border-subtle)] px-3 py-2.5 sm:px-5 sm:py-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white">
+                <Bot className="size-5" aria-hidden />
+              </div>
+              <h1 id="veyro-assistant-heading" className="text-base font-extrabold leading-tight text-[var(--text-primary)] sm:text-lg">
+                {isAr ? "مساعد VEYRO الذكي" : "AI Mechanic Assistant"}
+              </h1>
+            </div>
+              <StatusChip
+                tone={
+                  governanceBlocked
+                    ? "critical"
+                    : upstreamUnconfigured
+                      ? "warning"
+                      : "healthy"
+                }
+              >
+                {governanceBlocked
+                  ? isAr
+                    ? "متوقف بالإدارة"
+                    : "Governance Paused"
+                  : upstreamUnconfigured
+                    ? isAr
+                      ? "غير مُعد بالخادم"
+                      : "Gateway Unconfigured"
+                    : isAr
+                      ? "متصل عبر الخادم"
+                      : "Server Gateway Ready"}
+              </StatusChip>
+          </header>
+          <div className="min-w-0 shrink-0 space-y-1 border-b border-[var(--border-subtle)] px-3 py-2 sm:px-5">
             <label
               htmlFor="assistant-scan-selector"
               className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)]"
@@ -587,8 +589,8 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
               <FileSearch className="size-3.5 text-[var(--brand-primary)]" />
               <span>
                 {isAr
-                  ? "سياق الفحص المرفق (اختياري)"
-                  : "Attached Diagnostic Scan Context (Optional)"}
+                  ? "إرفاق تقرير فحص (اختياري)"
+                  : "Attach a scan (optional)"}
               </span>
             </label>
             <div className="flex items-center gap-2">
@@ -596,14 +598,14 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                 value={selectedScanId || "none"}
                 onValueChange={handleSelectScanAttachment}
               >
-                <SelectTrigger id="assistant-scan-selector">
+                <SelectTrigger id="assistant-scan-selector" className="min-h-10 min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">
                     {isAr
-                      ? "محادثة عامة (بدون فحص مرفق)"
-                      : "General chat (no scan attached)"}
+                      ? "محادثة عامة"
+                      : "General chat"}
                   </SelectItem>
                   {availableScans.map((scn) => {
                     const veh = availableVehicles.find(
@@ -635,43 +637,22 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
             ) : null}
           </div>
 
-          <div className="flex items-start gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--brand-primary)]" />
-            <span>
+
+          <div ref={apiConversationRef} tabIndex={0} aria-label={isAr ? "رسائل المحادثة" : "Chat messages"}
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[var(--bg-canvas)] p-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-primary)] sm:space-y-5 sm:p-6">
+            <details className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sm text-[var(--text-secondary)]">
+              <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 px-3 py-2 font-semibold [&::-webkit-details-marker]:hidden">
+                <ShieldCheck className="size-4 shrink-0 text-[var(--brand-primary)]" />
+                {isAr ? "تنبيه السلامة" : "Safety information"}
+                <ChevronDown className="ms-auto size-4 shrink-0" />
+              </summary>
+              <p className="border-t border-[var(--border-subtle)] px-3 py-2 leading-relaxed">
               {assistantStatus?.safetyNotice[locale] ??
                 (isAr
                   ? "التوجيه التشخيصي بالذكاء الاصطناعي استرشادي فقط ولا يغني عن الفحص الفعلي لدى فني مختص."
                   : "AI diagnostic guidance is advisory only and does not replace physical inspection by a qualified technician.")}
-            </span>
-          </div>
-        </div>
-
-        {/* Chat Conversation Window */}
-        <div className="flex h-[calc(100dvh-15.5rem)] min-h-[400px] max-h-[760px] min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] lg:h-[calc(100dvh-14.5rem)]">
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-gradient-to-r from-[#f8fbff] to-[var(--bg-surface)] px-4 py-2.5 dark:from-slate-900 dark:to-slate-900 sm:px-5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#007bff] to-[#0056d6] text-white shadow-xs">
-                <Bot className="size-4.5" />
-              </div>
-              <div>
-                <p className="text-sm font-extrabold text-[var(--text-primary)]">
-                  {isAr ? "مساعد VEYRO الذكي" : "VEYRO AI Assistant"}
-                </p>
-                <p className="text-[11px] font-medium text-[var(--text-muted)]">
-                  {isAr
-                    ? "تشخيص ذكي آمن مدعوم بالخادم"
-                    : "Server-Verified Diagnostic Guidance"}
-                </p>
-              </div>
-            </div>
-            {selectedScanId ? (
-              <StatusChip tone="info" withDot={false}>
-                {scanSummaryHint ?? selectedScanId}
-              </StatusChip>
-            ) : null}
-          </div>
-
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain bg-[var(--bg-canvas)] p-4 sm:p-6">
+              </p>
+            </details>
             {apiMessages.map((msg) => {
               const isUser = msg.role === "user";
               const st = msg.structured;
@@ -686,7 +667,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                     </span>
                   ) : null}
                   <div
-                    className={`min-w-0 max-w-[87%] space-y-2 break-words rounded-2xl px-4 py-3 text-sm sm:max-w-[76%] leading-relaxed shadow-2xs ${
+                    className={`min-w-0 max-w-[calc(100%-2.25rem)] space-y-2 break-words rounded-2xl px-3 py-2.5 text-sm leading-relaxed sm:max-w-[76%] sm:px-4 sm:py-3 shadow-2xs ${
                       isUser
                         ? "rounded-ee-sm bg-[#075bb4] text-white"
                         : "rounded-ss-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
@@ -821,7 +802,8 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                     ? "اكتب سؤالك حول الأعطال أو الصيانة..."
                     : "Ask about a fault code or symptom..."
                 }
-                className="h-9 flex-1 border-0 bg-transparent px-2.5 shadow-none focus-visible:ring-0"
+                aria-label={isAr ? "اكتب رسالة" : "Write a message"}
+                className="h-11 min-w-0 flex-1 border-0 bg-transparent px-2 text-base shadow-none focus-visible:ring-0"
               />
               <Button
                 type="submit"
@@ -834,7 +816,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
               </Button>
             </form>
           </div>
-        </div>
+        </section>
       </div>
     );
   }

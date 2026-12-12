@@ -1,4 +1,4 @@
-const CACHE_NAME = "veyro-pwa-v7";
+const CACHE_NAME = "veyro-pwa-v8";
 const OFFLINE_URL = "/offline.html";
 
 const PRECACHE_URLS = [
@@ -6,7 +6,7 @@ const PRECACHE_URLS = [
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/icons/icon.svg",
+  "/icons/icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {

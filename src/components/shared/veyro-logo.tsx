@@ -14,17 +14,12 @@ export function VeyroLogo({
   tagline = "Smart Vehicle Management Platform",
   className,
 }: VeyroLogoProps) {
-  const dimension = { sm: 28, md: 36, lg: 88 }[size];
+  const dimension = { sm: 40, md: 54, lg: 148 }[size];
   return (
     <span className={cn("inline-flex items-center gap-2", size === "lg" && "flex-col text-center", className)}>
-      <Image src="/icons/icon.svg" alt="" width={dimension} height={dimension} className="shrink-0" />
-      <span>
-        <span className={cn("font-black italic leading-none tracking-tight text-[#0A2540] dark:text-white",
-          { sm: "text-lg", md: "text-xl", lg: "text-4xl" }[size])}>
-          <span className="text-[var(--brand-primary)]">V</span>EYRO
-        </span>
-        {showTagline && <span className="mt-1.5 block text-xs font-semibold text-[var(--text-secondary)]">{tagline}</span>}
-      </span>
+      <Image src="/icons/veyro-brand.webp" alt="VEYRO" width={dimension} height={dimension}
+        className="aspect-square shrink-0 rounded-lg bg-white object-contain p-0.5" />
+      {showTagline && <span className="text-xs font-semibold text-[var(--text-secondary)]">{tagline}</span>}
     </span>
   );
 }
