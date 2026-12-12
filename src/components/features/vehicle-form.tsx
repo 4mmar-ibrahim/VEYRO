@@ -25,7 +25,8 @@ import {
 } from "@/components/ui/select";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { DataLayerError } from "@/lib/data/rules";
-import { driverService } from "@/lib/data/services";
+import { VehicleRemoveButton } from "./vehicle-remove-button";
+import { driverService, type DriverVehicleDetailData } from "@/lib/data/services";
 import {
   type FieldErrors,
   validateIntegerRange,
@@ -90,6 +91,7 @@ export function VehicleForm({
   const { notify } = useFeedback();
   const BackIcon = locale === "ar" ? ArrowRight : ArrowLeft;
 
+  const [savedVehicle, setSavedVehicle] = React.useState<DriverVehicleDetailData["vehicle"] | null>(null);
   const [loading, setLoading] = React.useState(mode === "edit");
   const [loadErrorCode, setLoadErrorCode] = React.useState<
     "NOT_FOUND" | "FORBIDDEN" | "OTHER" | null
@@ -123,6 +125,7 @@ export function VehicleForm({
     try {
       const detail = await driverService.getVehicleById(vehicleId);
       const v = detail.vehicle;
+      setSavedVehicle(v);
       setNickname(v.nickname ?? "");
       setMake(v.make);
       setModel(v.model);
@@ -326,7 +329,7 @@ export function VehicleForm({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
             {mode === "edit"
@@ -340,18 +343,28 @@ export function VehicleForm({
           </p>
         </div>
 
-        <Button asChild variant="outline" size="sm">
-          <Link
-            href={
-              mode === "edit" && vehicleId
-                ? `/${locale}/driver/vehicles/${vehicleId}`
-                : `/${locale}/driver/vehicles`
-            }
-          >
-            <BackIcon className="size-4" />
-            <span>{dict.common.back}</span>
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link
+              href={
+                mode === "edit" && vehicleId
+                  ? `/${locale}/driver/vehicles/${vehicleId}`
+                  : `/${locale}/driver/vehicles`
+              }
+            >
+              <BackIcon className="size-4" />
+              <span>{dict.common.back}</span>
+            </Link>
+          </Button>
+          {mode === "edit" && savedVehicle && savedVehicle.id === vehicleId ? (
+            <VehicleRemoveButton
+              locale={locale}
+              dict={dict}
+              vehicle={savedVehicle}
+              disabled={submitting}
+            />
+          ) : null}
+        </div>
       </div>
 
       <Card>

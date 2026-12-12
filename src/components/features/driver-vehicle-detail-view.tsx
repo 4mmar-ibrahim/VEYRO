@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Activity,
   ArrowLeft,
@@ -13,10 +12,8 @@ import {
   Pencil,
   Play,
   ShieldAlert,
-  Trash2,
   Wrench,
 } from "lucide-react";
-import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { useFeedback } from "@/components/shared/feedback-provider";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
@@ -32,6 +29,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { DataLayerError } from "@/lib/data/rules";
 import { isApiMode } from "@/lib/data/repository-mode";
+import { VehicleRemoveButton } from "./vehicle-remove-button";
 import { VehicleRegistrationPanel } from "./vehicle-registration-panel";
 import {
   driverService,
@@ -51,7 +49,6 @@ export function DriverVehicleDetailView({
   dict,
   vehicleId,
 }: DriverVehicleDetailViewProps) {
-  const router = useRouter();
   const { notify } = useFeedback();
   const BackIcon = locale === "ar" ? ArrowRight : ArrowLeft;
 
@@ -64,8 +61,6 @@ export function DriverVehicleDetailView({
   >(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
   const [settingActive, setSettingActive] = React.useState(false);
-  const [removeOpen, setRemoveOpen] = React.useState(false);
-  const [removing, setRemoving] = React.useState(false);
 
   const loadDetail = React.useCallback(async () => {
     setLoading(true);
@@ -160,35 +155,6 @@ export function DriverVehicleDetailView({
     }
   };
 
-  const handleConfirmRemove = async () => {
-    setRemoving(true);
-    try {
-      const res = await driverService.removeVehicle(vehicle.id);
-      notify({
-        tone: "success",
-        title: dict.driver.garage.removedToastTitle,
-        description:
-          res.removedScanCount > 0
-            ? dict.driver.garage.removedScansNote.replace(
-                "{count}",
-                String(res.removedScanCount),
-              )
-            : vehicle.makeModel,
-      });
-      router.push(`/${locale}/driver/vehicles`);
-    } catch (err) {
-      notify({
-        tone: "error",
-        title: dict.states.errorTitle,
-        description:
-          err instanceof DataLayerError
-            ? err.localizedMessage[locale]
-            : dict.states.errorDesc,
-      });
-    } finally {
-      setRemoving(false);
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -239,16 +205,7 @@ export function DriverVehicleDetailView({
               <span>{dict.driver.garage.editAction}</span>
             </Link>
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setRemoveOpen(true)}
-            className="text-[var(--status-critical-text)] hover:bg-[var(--status-critical-bg)]"
-          >
-            <Trash2 className="size-3.5" />
-            <span>{dict.driver.garage.removeAction}</span>
-          </Button>
+          <VehicleRemoveButton locale={locale} dict={dict} vehicle={vehicle} />
         </div>
       </div>
 
@@ -450,24 +407,7 @@ export function DriverVehicleDetailView({
         )}
       </section>
 
-      <ConfirmDialog
-        open={removeOpen}
-        onOpenChange={setRemoveOpen}
-        title={dict.driver.garage.removeConfirmTitle}
-        description={
-          vehicle.scanCount > 0
-            ? dict.driver.garage.removeConfirmWithHistory.replace(
-                "{count}",
-                String(vehicle.scanCount),
-              )
-            : dict.driver.garage.removeConfirmNoHistory
-        }
-        confirmLabel={dict.driver.garage.removeAction}
-        cancelLabel={dict.common.cancel}
-        destructive
-        isPending={removing}
-        onConfirm={handleConfirmRemove}
-      />
+
     </div>
   );
 }
