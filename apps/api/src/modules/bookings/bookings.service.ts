@@ -6,7 +6,10 @@ import type { AuthenticatedAccount } from "../auth/auth.types";
 import { PublicDirectoryService } from "../public-directory/public-directory.service";
 import type { BookingMessageDto, BookingRatingDto, BookingScheduleDto, BookingStatusDto, CancelBookingDto, CreateBookingDto, SavedAddressDto } from "./bookings.dto";
 
-const bookingInclude = { vehicle: true, providerProfile: true } satisfies Prisma.ConsumerBookingInclude;
+const bookingInclude = {
+  vehicle: true, providerProfile: true,
+  driver: { select: { displayNameEn: true, displayNameAr: true } },
+} satisfies Prisma.ConsumerBookingInclude;
 type Booking = Prisma.ConsumerBookingGetPayload<{ include: typeof bookingInclude }>;
 
 function mapBooking(booking: Booking) {
@@ -15,6 +18,7 @@ function mapBooking(booking: Booking) {
     id: booking.id,
     bookingNumber: booking.bookingNumber,
     driverUserId: booking.driverUserId,
+    driverName: { en: booking.driver.displayNameEn, ar: booking.driver.displayNameAr },
     vehicleId: booking.vehicleId,
     vehicleLabel: [vehicle.make, vehicle.model, vehicle.year].join(" "),
     plateNumber: vehicle.plateNumber ?? "—",
@@ -45,6 +49,7 @@ function mapBooking(booking: Booking) {
 }
 
 function bookingScope(actor: AuthenticatedAccount): Prisma.ConsumerBookingWhereInput {
+  if (actor.role === "admin" || actor.role === "owner") return {};
   return actor.role === "driver"
     ? { driverUserId: actor.id }
     : { providerProfile: { ownerUserId: actor.id, suspended: false, onboardingStatus: "approved" } };
@@ -62,6 +67,8 @@ function validateSchedule(dto: BookingScheduleDto) {
 }
 
 const statusTitle = {
+  pending: { en: "Booking request sent", ar: "تم إرسال طلب الحجز" },
+  rejected: { en: "Booking request declined", ar: "تم رفض طلب الحجز" },
   confirmed: { en: "Booking confirmed", ar: "تم تأكيد الحجز" },
   on_the_way: { en: "The workshop is on the way", ar: "الفني في الطريق إليك" },
   in_progress: { en: "Service in progress", ar: "الخدمة قيد التنفيذ" },
@@ -86,6 +93,42 @@ async function notifyDriver(tx: Prisma.TransactionClient, booking: Booking) {
 @Injectable()
 export class BookingsService {
   constructor(private readonly prisma: PrismaService, private readonly directory: PublicDirectoryService) {}
+
+  async availability(serviceId: string, date: string) {
+    if (typeof serviceId !== "string" || !serviceId || serviceId.length > 100 ||
+        typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new BadRequestException("Choose a service and date.");
+    }
+    validateSchedule({ scheduledDateIso: date, scheduledTimeSlot: "availability" });
+    const service = await this.directory.getPublishedServiceById(serviceId);
+    const taken = await this.prisma.consumerBooking.findMany({
+      where: {
+        providerProfileId: service.providerProfile.id, scheduledDateIso: date,
+        status: { in: ["pending", "confirmed", "on_the_way", "in_progress"] },
+      },
+      select: { scheduledTimeSlot: true },
+    });
+    return { unavailable: [...new Set(taken.map((booking) => booking.scheduledTimeSlot))] };
+  }
+
+  private async reserveSlot(
+    tx: Prisma.TransactionClient, providerId: string, dto: BookingScheduleDto, ignoreId?: string,
+  ) {
+    await tx.$queryRaw`SELECT id FROM "ProviderProfile" WHERE id = ${providerId} FOR UPDATE`;
+    const conflict = await tx.consumerBooking.findFirst({
+      where: {
+        providerProfileId: providerId, scheduledDateIso: dto.scheduledDateIso,
+        scheduledTimeSlot: dto.scheduledTimeSlot.trim(),
+        status: { in: ["pending", "confirmed", "on_the_way", "in_progress"] },
+        ...(ignoreId ? { id: { not: ignoreId } } : {}),
+      },
+      select: { id: true },
+    });
+    if (conflict) throw new ConflictException({
+      error: "BOOKING_SLOT_UNAVAILABLE",
+      localizedMessage: { en: "This time is already booked. Choose another time.", ar: "الموعد محجوز. اختر موعدًا تاني." },
+    });
+  }
 
   async list(actor: AuthenticatedAccount) {
     const bookings = await this.prisma.consumerBooking.findMany({
@@ -125,6 +168,7 @@ export class BookingsService {
         const vehicle = await tx.vehicle.findFirst({ where: { id: dto.vehicleId, ownerUserId: actor.id } });
         if (!vehicle) throw new NotFoundException("Vehicle not found.");
         const listing = await this.directory.getPublishedServiceById(dto.serviceId, tx);
+        await this.reserveSlot(tx, listing.providerProfile.id, dto);
         const address = dto.locationType === "workshop"
           ? listing.providerProfile.addressSummary.en || listing.providerProfile.workshopName.en
           : dto.addressText.trim();
@@ -136,6 +180,7 @@ export class BookingsService {
             vehicleId: vehicle.id,
             serviceId: listing.id,
             requestId: dto.requestId,
+            status: "pending",
             bookingNumber: "#VYR" + randomBytes(8).toString("hex").toUpperCase(),
             providerProfileId: listing.providerProfile.id,
             serviceTitleEn: listing.titleSnapshot.en,
@@ -158,7 +203,7 @@ export class BookingsService {
         return mapBooking(booking);
       });
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      if (error instanceof ConflictException || (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
         const saved = await findPrevious();
         if (saved) return mapBooking(saved);
       }
@@ -172,9 +217,11 @@ export class BookingsService {
     allowed: ConsumerBookingStatus[],
     data: Prisma.ConsumerBookingUpdateManyMutationInput,
     notify: boolean,
+    schedule?: BookingScheduleDto,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      await this.findRecord(actor, id, tx);
+      const current = await this.findRecord(actor, id, tx);
+      if (schedule && current.providerProfileId) await this.reserveSlot(tx, current.providerProfileId, schedule, id);
       const changed = await tx.consumerBooking.updateMany({
         where: { id, ...bookingScope(actor), status: { in: allowed } },
         data,
@@ -194,14 +241,15 @@ export class BookingsService {
 
   reschedule(actor: AuthenticatedAccount, id: string, dto: BookingScheduleDto) {
     validateSchedule(dto);
-    return this.update(actor, id, ["confirmed"], {
+    return this.update(actor, id, ["pending", "confirmed"], {
+      status: "pending",
       scheduledDateIso: dto.scheduledDateIso,
       scheduledTimeSlot: dto.scheduledTimeSlot.trim(),
-    }, false);
+    }, false, dto);
   }
 
   cancel(actor: AuthenticatedAccount, id: string, dto: CancelBookingDto) {
-    return this.update(actor, id, ["confirmed", "on_the_way"], {
+    return this.update(actor, id, ["pending", "confirmed", "on_the_way"], {
       status: "cancelled",
       cancelReason: dto.reason?.trim(),
       etaMinutes: null,
@@ -210,6 +258,8 @@ export class BookingsService {
 
   advance(actor: AuthenticatedAccount, id: string, dto: BookingStatusDto) {
     const previous: Record<BookingStatusDto["status"], ConsumerBookingStatus[]> = {
+      confirmed: ["pending"],
+      rejected: ["pending"],
       on_the_way: ["confirmed"],
       in_progress: ["confirmed", "on_the_way"],
       completed: ["in_progress"],

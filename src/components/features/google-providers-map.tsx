@@ -19,6 +19,7 @@ interface GoogleLatLngLike {
 interface GoogleMapInstance {
   setCenter: (pos: GeoCoordinates) => void;
   panTo: (pos: GeoCoordinates) => void;
+  fitBounds: (bounds: { north: number; south: number; east: number; west: number }, padding?: number) => void;
   addListener: (
     event: string,
     handler: (ev: { latLng?: GoogleLatLngLike | null }) => void,
@@ -28,6 +29,8 @@ interface GoogleMapInstance {
 interface GoogleMarkerInstance {
   setMap: (map: GoogleMapInstance | null) => void;
   addListener: (event: string, handler: () => void) => void;
+  setZIndex: (value: number) => void;
+  setIcon: (icon?: { path: number; scale: number; fillColor: string; fillOpacity: number; strokeColor: string; strokeWeight: number }) => void;
 }
 
 interface GoogleMapsNamespace {
@@ -88,7 +91,7 @@ interface GoogleProvidersMapProps {
 
 let googleMapsScriptPromise: Promise<boolean> | null = null;
 
-function loadGoogleMapsSdk(apiKey: string, locale: Locale): Promise<boolean> {
+export function loadGoogleMapsSdk(apiKey: string, locale: Locale): Promise<boolean> {
   if (typeof window === "undefined" || !apiKey) {
     return Promise.resolve(false);
   }
@@ -112,6 +115,7 @@ function loadGoogleMapsSdk(apiKey: string, locale: Locale): Promise<boolean> {
     }
 
     window.gm_authFailure = () => {
+      window.dispatchEvent(new Event("veyro:maps-auth-failure"));
       resolve(false);
     };
 

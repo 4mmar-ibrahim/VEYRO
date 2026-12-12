@@ -97,6 +97,7 @@ describe("PostgreSQL bookings and password recovery", () => {
     const otherDriver = await login("salma@veyro.demo");
     const provider = await login("delta@veyro.demo");
     const otherProvider = await login("west@veyro.demo");
+    const admin = await login("nadia@veyro.admin");
     const vehicles = await (await request("/driver/vehicles", "GET", undefined, driver)).json();
     const vehicle = vehicles[0] ?? vehicles.vehicles?.[0];
     assert.ok(vehicle?.id);
@@ -122,6 +123,7 @@ describe("PostgreSQL bookings and password recovery", () => {
       return record;
     }));
     const booking = results[0];
+    assert.equal(booking.status, "pending");
     assert.equal(booking.id, results[1].id);
     assert.equal(booking.providerOwnerUserId, provider.user.id);
     assert.equal(booking.totalEgp, booking.basePriceEgp + 50);
@@ -129,6 +131,11 @@ describe("PostgreSQL bookings and password recovery", () => {
     const path = "/bookings/" + booking.id;
     assert.equal((await request(path, "GET", undefined, otherDriver)).status, 404);
     assert.equal((await request(path, "GET", undefined, otherProvider)).status, 404);
+    assert.equal((await request(path, "GET", undefined, admin)).status, 200);
+    assert.equal((await request(path + "/messages", "GET", undefined, admin)).status, 403);
+    const availability = await request(`/bookings/availability?serviceId=${data.serviceId}&date=${data.scheduledDateIso}`, "GET", undefined, driver);
+    assert.deepEqual((await availability.json()).unavailable, ["12:00 PM"]);
+    assert.equal((await request("/bookings", "POST", { ...data, requestId: randomUUID() }, driver)).status, 409);
     assert.equal((await request(path + "/status", "PATCH", { status: "in_progress" }, driver)).status, 403);
     assert.equal((await request(path + "/status", "PATCH", { status: "completed" }, provider)).status, 409);
     assert.equal((await request(path + "/schedule", "PATCH", { scheduledDateIso: data.scheduledDateIso, scheduledTimeSlot: "1:00 PM" }, driver)).status, 200);
@@ -138,12 +145,24 @@ describe("PostgreSQL bookings and password recovery", () => {
     assert.equal((await (await request(path + "/messages", "GET", undefined, driver)).json()).length, 2);
     assert.equal((await request(path + "/messages", "GET", undefined, otherDriver)).status, 404);
 
+    assert.equal((await request(path + "/status", "PATCH", { status: "confirmed" }, provider)).status, 200);
     assert.equal((await request(path + "/status", "PATCH", { status: "in_progress" }, provider)).status, 200);
     assert.equal((await request(path + "/status", "PATCH", { status: "completed" }, provider)).status, 200);
     assert.equal((await request(path + "/rating", "POST", { stars: 5, tags: ["On time"], comment: "Good work" }, driver)).status, 201);
     const persisted = await prisma.consumerBooking.findUniqueOrThrow({ where: { id: booking.id } });
     assert.equal(persisted.ratingStars, 5);
     assert.equal(persisted.status, "completed");
+    for (const action of ["reject", "cancel"]) {
+      const created = await request("/bookings", "POST", { ...data, requestId: randomUUID(), scheduledTimeSlot: "04:00 PM" }, driver);
+      assert.equal(created.status, 201);
+      const record = await created.json();
+      bookingIds.add(record.id);
+      const target = "/bookings/" + record.id;
+      const result = action === "reject"
+        ? await request(target + "/status", "PATCH", { status: "rejected" }, provider)
+        : await request(target + "/cancel", "POST", { reason: "Test cancellation" }, driver);
+      assert.equal((await result.json()).status, action === "reject" ? "rejected" : "cancelled");
+    }
 
     const address = await request("/driver/consumer/addresses", "POST", {
       label: "Home", addressLine: data.addressText, city: "Cairo",
@@ -188,5 +207,43 @@ describe("PostgreSQL bookings and password recovery", () => {
     assert.equal((await request("/auth/me", "GET", undefined, session)).status, 401);
     assert.equal((await request("/auth/login", "POST", { identifier: email, password: original })).status, 401);
     await login(email, changed);
+  });
+
+  it("persists driver-owned custom expense categories, creates expenses and preserves ownership", async () => {
+    const driver = await login("karim@veyro.demo");
+    const other = await login("salma@veyro.demo");
+    const categoriesPath = "/driver/expenses/categories";
+    const name = "  إكسسوارات خاصة " + randomUUID().slice(0, 8);
+    const categoryResponse = await request(categoriesPath, "POST", { name }, driver);
+    assert.equal(categoryResponse.status, 201);
+    const category = await categoryResponse.json();
+    let expenseId: string | undefined;
+    try {
+      const duplicate = await request(categoriesPath, "POST", { name: name.toUpperCase() }, driver);
+      assert.equal((await duplicate.json()).id, category.id);
+      const ownList = await (await request(categoriesPath, "GET", undefined, driver)).json();
+      assert.ok(ownList.some((item: { id: string }) => item.id === category.id));
+      const otherList = await (await request(categoriesPath, "GET", undefined, other)).json();
+      assert.ok(!otherList.some((item: { id: string }) => item.id === category.id));
+
+      const vehicles = await (await request("/driver/vehicles", "GET", undefined, driver)).json();
+      const vehicle = vehicles[0] ?? vehicles.vehicles?.[0];
+      const input = { amountPiastres: 12550, title: "اختبار المصاريف", spentOn: "2025-03-01", notes: "اختبار", category: "other" };
+      const created = await request("/driver/expenses", "POST", { ...input, vehicleId: vehicle.id, customCategoryId: category.id }, driver);
+      assert.equal(created.status, 201);
+      const row = await created.json();
+      expenseId = row.id;
+      assert.equal(row.category, category.id);
+      assert.equal(row.amountPiastres, 12550);
+      assert.equal((await request("/driver/expenses/" + expenseId, "PUT", input, other)).status, 404);
+      for (const builtin of ["jerrycan", "car_wash"]) {
+        const update = await request("/driver/expenses/" + expenseId, "PUT", { ...input, category: builtin }, driver);
+        assert.equal(update.status, 200);
+        assert.equal((await update.json()).category, builtin);
+      }
+    } finally {
+      if (expenseId) await prisma.vehicleExpense.deleteMany({ where: { id: expenseId } });
+      await prisma.customExpenseCategory.deleteMany({ where: { id: category.id } });
+    }
   });
 });

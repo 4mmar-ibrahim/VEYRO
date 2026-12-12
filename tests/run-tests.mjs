@@ -26,3 +26,4 @@ require(path.join(repoRoot, ".test-dist", "tests", "cross-role-service-lifecycle
 require(path.join(repoRoot, ".test-dist", "tests", "driver-scan-persistence.test.js"));
 require(path.join(repoRoot, ".test-dist", "tests", "stage10-consumer-flows.test.js"));
 require(path.join(repoRoot, ".test-dist", "tests", "ble-elm327-protocol.test.js"));
+require(path.join(repoRoot, ".test-dist", "tests", "nearby-google.test.js"));

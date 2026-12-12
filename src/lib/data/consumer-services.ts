@@ -99,6 +99,19 @@ function bookingPath(id: string) {
 }
 
 export const consumerBookingService = {
+  async unavailableSlots(serviceId: string, date: string): Promise<string[]> {
+    const params = new URLSearchParams({ serviceId, date });
+    const response = await veyroHttpRequest<{ unavailable: string[] }>("/bookings/availability?" + params, { cache: "no-store" });
+    return response.unavailable;
+  },
+
+  async listForAdministration(): Promise<ConsumerBookingRecord[]> {
+    if (isApiMode()) return veyroHttpRequest("/bookings", { cache: "no-store" });
+    const store = readDemoStore();
+    const actor = getActiveActor(store);
+    assertActorPermission(actor, "admin:read_ops");
+    return store.consumerBookings ?? [];
+  },
   listMessages(id: string): Promise<BookingMessage[]> {
     return veyroHttpRequest(bookingPath(id) + "/messages");
   },
@@ -344,7 +357,8 @@ export const consumerBookingService = {
     }
     const store = readDemoStore();
     const actor = getActiveActor(store);
-    assertActorPermission(actor, "provider:write_own");
+    const isStaff = actor?.role === "admin" || actor?.role === "owner";
+    assertActorPermission(actor, isStaff ? "admin:read_ops" : "provider:write_own");
     const bookings = store.consumerBookings ?? [];
     const idx = bookings.findIndex((b) => b.id === bookingId);
     const existing = idx !== -1 ? bookings[idx] : undefined;
@@ -354,6 +368,7 @@ export const consumerBookingService = {
         ar: "الحجز غير موجود.",
       });
     }
+    if (!isStaff && existing.providerOwnerUserId) assertResourceOwnership(actor, existing.providerOwnerUserId);
     const etaMinutes =
       nextStatus === "on_the_way"
         ? 12
@@ -368,12 +383,16 @@ export const consumerBookingService = {
     };
 
     const statusLabelEn: Record<Exclude<ConsumerBookingStatus, "cancelled">, string> = {
+      pending: "Awaiting confirmation",
+      rejected: "Booking declined",
       confirmed: "Booking confirmed",
       on_the_way: "Mechanic is on the way",
       in_progress: "Service in progress",
       completed: "Service completed — receipt ready",
     };
     const statusLabelAr: Record<Exclude<ConsumerBookingStatus, "cancelled">, string> = {
+      pending: "في انتظار التأكيد",
+      rejected: "تم رفض الحجز",
       confirmed: "تم تأكيد الحجز",
       on_the_way: "الميكانيكي في الطريق إليك",
       in_progress: "الخدمة قيد التنفيذ الآن",

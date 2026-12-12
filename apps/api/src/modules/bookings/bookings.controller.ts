@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { CurrentUser } from "../auth/decorators/current-user.decorator";
 import { Roles } from "../auth/decorators/roles.decorator";
 import type { AuthenticatedAccount } from "../auth/auth.types";
@@ -10,9 +10,16 @@ import { BookingsService } from "./bookings.service";
 export class BookingsController {
   constructor(private readonly bookings: BookingsService) {}
 
+  @Roles("driver", "provider", "admin", "owner")
   @Get()
   list(@CurrentUser() actor: AuthenticatedAccount) {
     return this.bookings.list(actor);
+  }
+
+  @Roles("driver")
+  @Get("availability")
+  availability(@Query("serviceId") serviceId: string, @Query("date") date: string) {
+    return this.bookings.availability(serviceId, date);
   }
 
   @Roles("driver")
@@ -21,6 +28,7 @@ export class BookingsController {
     return this.bookings.create(actor, dto);
   }
 
+  @Roles("driver", "provider", "admin", "owner")
   @Get(":id")
   find(@CurrentUser() actor: AuthenticatedAccount, @Param("id") id: string) {
     return this.bookings.find(actor, id);
@@ -38,7 +46,7 @@ export class BookingsController {
     return this.bookings.cancel(actor, id, dto);
   }
 
-  @Roles("provider")
+  @Roles("provider", "admin", "owner")
   @Patch(":id/status")
   status(@CurrentUser() actor: AuthenticatedAccount, @Param("id") id: string, @Body() dto: BookingStatusDto) {
     return this.bookings.advance(actor, id, dto);

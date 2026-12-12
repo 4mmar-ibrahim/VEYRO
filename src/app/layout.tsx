@@ -19,6 +19,7 @@ import { headers } from "next/headers";
 import { AuthProvider } from "@/components/shared/auth-provider";
 import { FeedbackProvider } from "@/components/shared/feedback-provider";
 import { PwaRegister } from "@/components/shared/pwa-register";
+import { PwaInstallProvider } from "@/components/shared/pwa-install";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { DEFAULT_LOCALE, getDirection, isValidLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -66,7 +67,7 @@ export default async function RootLayout({
                 labels={dict.driver.pwa}
                 className="mx-auto w-full max-w-6xl px-4 pt-3 sm:px-6"
               />
-              {children}
+              <PwaInstallProvider>{children}</PwaInstallProvider>
             </AuthProvider>
           </FeedbackProvider>
         </ThemeProvider>

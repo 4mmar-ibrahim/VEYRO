@@ -74,6 +74,7 @@ export interface ApiAuthMeResponse {
 }
 
 export interface ApiAuthCapabilities {
+  googleAvailable?: boolean;
   registrationRoles: ("driver" | "provider")[];
   disallowedRegistrationRoles: ("admin" | "owner")[];
   passwordRecovery: {
@@ -223,6 +224,7 @@ export async function veyroHttpRequest<T>(
 export function mapApiUserToDemoUser(user: ApiAuthUserPayload): DemoUser {
   return {
     id: user.id,
+    email: user.email ?? undefined,
     role: user.role,
     displayName: user.displayName,
     handle: user.handle,

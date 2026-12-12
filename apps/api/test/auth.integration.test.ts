@@ -10,9 +10,13 @@ process.env.AUTH_RATE_LIMIT_TTL_MS = "60000";
 process.env.AUTH_RATE_LIMIT_MAX = "8";
 process.env.PASSWORD_RESET_CHANNEL = "none";
 process.env.CORS_ORIGIN = "http://localhost:3000,http://localhost:3005";
+process.env.GOOGLE_OAUTH_CLIENT_ID = "veyro-google-fixture";
+process.env.GOOGLE_OAUTH_CLIENT_SECRET = "fixture-server-secret";
+process.env.GOOGLE_OAUTH_REDIRECT_URI = "http://localhost:3000/api/v1/auth/google/callback";
 
 import "reflect-metadata";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { after, before, describe, it } from "node:test";
 import { ValidationPipe, type INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
@@ -94,6 +98,58 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
         await app.close();
       }
     }
+  });
+
+  it("registers and links Google identities using verified OAuth exchanges", async (context) => {
+    const email = `google.${randomUUID()}@example.com`;
+    const subject = randomUUID();
+    const originalFetch = globalThis.fetch;
+    let verification = true;
+    let exchanges = 0;
+    context.mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url === "https://oauth2.googleapis.com/token") {
+        exchanges++;
+        assert.equal((init?.body as URLSearchParams).get("grant_type"), "authorization_code");
+        assert.ok((init?.body as URLSearchParams).get("code_verifier"));
+        return Response.json({ access_token: "fixture-token" });
+      }
+      if (url === "https://openidconnect.googleapis.com/v1/userinfo") {
+        assert.equal(new Headers(init?.headers).get("authorization"), "Bearer fixture-token");
+        return Response.json({ email, email_verified: verification, sub: subject, name: "Test Driver" });
+      }
+      return originalFetch(input, init);
+    });
+    async function google(intent: string, invalidState = false, access?: string) {
+      const start = await fetch(`${baseUrl}/auth/google/start?locale=ar&intent=${intent}&accepted=1`, { redirect: "manual" });
+      const target = new URL(start.headers.get("location")!);
+      assert.equal(target.origin, "https://accounts.google.com");
+      assert.equal(target.searchParams.get("code_challenge_method"), "S256");
+      const cookie = start.headers.getSetCookie()[0];
+      assert.match(cookie ?? "", /HttpOnly/i);
+      const cookieHeader = [cookie?.split(";")[0], access ? `veyro_access_token=${access}` : null].filter(Boolean).join("; ");
+      return fetch(`${baseUrl}/auth/google/callback?` + new URLSearchParams({
+        state: invalidState ? "invalid" : target.searchParams.get("state")!, code: "fixture-code",
+      }), { headers: { Cookie: cookieHeader }, redirect: "manual" });
+    }
+    assert.match((await google("register", true)).headers.get("location")!, /google=failed/);
+    assert.equal(exchanges, 0);
+    verification = false;
+    assert.match((await google("register")).headers.get("location")!, /google=failed/);
+    verification = true;
+    const registration = await google("register");
+    assert.equal(registration.headers.get("location"), "http://localhost:3000/ar/driver");
+    const user = await prisma.user.findUniqueOrThrow({ where: { googleSubject: subject } });
+    createdUserIds.push(user.id);
+    assert.equal(user.role, "driver");
+    assert.ok(parseSetCookies(registration.headers).veyro_access_token);
+    assert.equal((await google("login")).headers.get("location"), "http://localhost:3000/ar/driver");
+    assert.equal(await prisma.user.count({ where: { email } }), 1);
+    await prisma.user.update({ where: { id: user.id }, data: { googleSubject: null } });
+    assert.match((await google("register")).headers.get("location")!, /google=existing/);
+    const access = parseSetCookies(registration.headers).veyro_access_token!;
+    assert.equal((await google("link", false, access)).headers.get("location"), "http://localhost:3000/ar/driver");
+    assert.equal(await prisma.user.count({ where: { email, googleSubject: subject } }), 1);
   });
 
   it("reports live health and accurate password-recovery availability", async () => {

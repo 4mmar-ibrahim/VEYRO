@@ -424,6 +424,20 @@ html[lang="ar"] body {
     border-collapse: collapse;
   }
 
+  .expense-print table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .expense-print thead {
+    display: table-header-group;
+    background: #eff5fb;
+  }
+
+  .expense-print th:nth-child(4) {
+    width: 32%;
+  }
+
   .printable-report th,
   .printable-report td {
     text-align: start;
@@ -525,7 +539,9 @@ html[lang="ar"] body {
 
 @supports (backdrop-filter: blur(1px)) {
   .veyro-glass-dock {
-    background: linear-gradient(165deg, var(--dock-surface), color-mix(in srgb, var(--dock-surface) 92%, transparent));
+    background: color-mix(in srgb, var(--dock-surface) 88%, transparent);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 8px 30px rgb(15 38 72 / 16%);
   }
 }
 

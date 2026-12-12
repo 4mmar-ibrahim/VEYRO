@@ -109,6 +109,8 @@ enum ConsumerBookingStatus {
   in_progress
   completed
   cancelled
+  pending
+  rejected
 }
 
 enum BookingLocationType {
@@ -122,6 +124,8 @@ enum BookingPaymentMethod {
 }
 
 model User {
+  googleSubject        String? @unique
+  customExpenseCategories CustomExpenseCategory[]
   expenses             VehicleExpense[]
   savedAddresses       SavedAddress[]
   bookingNotifications BookingNotification[]
@@ -656,6 +660,8 @@ enum ExpenseCategory {
   parking
   insurance
   other
+  jerrycan
+  car_wash
 }
 
 model VehicleExpense {
@@ -664,6 +670,8 @@ model VehicleExpense {
   vehicleId      String?
   vehicleLabel   String
   category       ExpenseCategory
+  customCategoryId String?
+  customCategory CustomExpenseCategory? @relation(fields: [customCategoryId], references: [id], onDelete: SetNull)
   title          String
   amountPiastres Int
   spentOn        DateTime        @db.Date
@@ -675,4 +683,15 @@ model VehicleExpense {
 
   @@index([ownerUserId, spentOn])
   @@index([vehicleId])
+}
+
+model CustomExpenseCategory {
+  id String @id @default(cuid())
+  ownerUserId String
+  name String
+  normalizedName String
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+  expenses VehicleExpense[]
+
+  @@unique([ownerUserId, normalizedName])
 }

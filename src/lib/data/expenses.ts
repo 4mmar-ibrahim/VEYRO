@@ -4,8 +4,10 @@ import { assertActorPermission, DataLayerError } from "./rules";
 import { readDemoSession, readDemoStore, writeDemoStore } from "./store";
 
 export const expenseCategories = {
-  fuel: { en: "Fuel", ar: "بنزين ووقود" },
-  oil: { en: "Oil & fluids", ar: "زيوت وسوائل" },
+  fuel: { en: "Gasoline", ar: "بنزين" },
+  oil: { en: "Engine Oil", ar: "زيت" },
+  jerrycan: { en: "Jerrycan", ar: "جيركن" },
+  car_wash: { en: "Car Wash", ar: "غسيل عربية" },
   maintenance: { en: "Maintenance", ar: "صيانة" },
   parts: { en: "Parts & accessories", ar: "قطع غيار وإكسسوارات" },
   parking: { en: "Parking & tolls", ar: "ركن ورسوم طرق" },
@@ -13,7 +15,8 @@ export const expenseCategories = {
   other: { en: "Other", ar: "أخرى" },
 } as const;
 
-export type ExpenseCategory = keyof typeof expenseCategories;
+export type ExpenseCategory = string;
+export type CustomExpenseCategory = { id: string; name: string };
 
 export interface ExpenseInput {
   vehicleId?: string;
@@ -43,6 +46,34 @@ function expenseActor() {
 }
 
 export const expenseService = {
+  async categories(): Promise<CustomExpenseCategory[]> {
+    if (isApiMode()) return veyroHttpRequest("/driver/expenses/categories", { cache: "no-store" });
+    const { store, actor } = expenseActor();
+    return (store.expenseCategories ?? []).filter((item) => item.ownerUserId === actor.id);
+  },
+
+  async createCategory(rawName: string): Promise<CustomExpenseCategory> {
+    const name = rawName.normalize("NFKC").trim().replace(/\s+/gu, " ");
+    const normalizedName = name.toLowerCase();
+    if (!name || name.length > 60 || Object.values(expenseCategories).some((label) =>
+      [label.en.toLowerCase(), label.ar].includes(normalizedName))) {
+      throw new DataLayerError("VALIDATION", {
+        en: "Enter a new category name of up to 60 characters.",
+        ar: "اكتب اسم تصنيف جديد لا يزيد عن ٦٠ حرفًا.",
+      });
+    }
+    if (isApiMode()) return veyroHttpRequest("/driver/expenses/categories", {
+      method: "POST", body: JSON.stringify({ name }),
+    });
+    const { store, actor } = expenseActor();
+    const categories = store.expenseCategories ?? [];
+    const existing = categories.find((item) => item.ownerUserId === actor.id && item.normalizedName === normalizedName);
+    if (existing) return existing;
+    const item = { id: crypto.randomUUID(), name, normalizedName, ownerUserId: actor.id };
+    writeDemoStore({ ...store, expenseCategories: [...categories, item] });
+    return item;
+  },
+
   async list(): Promise<VehicleExpense[]> {
     if (isApiMode()) return veyroHttpRequest("/driver/expenses", { cache: "no-store" });
     const { store, actor } = expenseActor();
@@ -56,9 +87,10 @@ export const expenseService = {
 
   async save(input: ExpenseInput, id?: string): Promise<VehicleExpense> {
     if (isApiMode()) {
+      const custom = !Object.hasOwn(expenseCategories, input.category);
       return veyroHttpRequest(id ? "/driver/expenses/" + encodeURIComponent(id) : "/driver/expenses", {
         method: id ? "PUT" : "POST",
-        body: JSON.stringify(input),
+        body: JSON.stringify(custom ? { ...input, category: "other", customCategoryId: input.category } : input),
       });
     }
 

@@ -20,6 +20,8 @@ import { DriverHeroCarScene } from "@/components/features/driver-hero-car-scene"
 import { useAuth } from "@/components/shared/auth-provider";
 import { useTheme } from "@/components/shared/theme-provider";
 import { Button } from "@/components/ui/button";
+import { VeyroLogo } from "@/components/shared/veyro-logo";
+import { PwaInstallSection } from "@/components/shared/pwa-install";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { getDefaultRouteForRole } from "@/lib/auth/permissions";
 import type { Locale } from "@/types/veyro";
@@ -171,25 +173,7 @@ export function DevEntryView({ locale }: DevEntryViewProps) {
 
         {/* Center Brand Identity + Animated Driving Car Showcase */}
         <main className="relative z-10 flex w-full max-w-lg flex-1 flex-col items-center justify-center px-5 py-6 text-center">
-          {/* App Logo Emblem */}
-          <div className="flex items-center justify-center gap-3">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007bff] to-[#0056d6] text-white shadow-[var(--shadow-md)]">
-              <svg viewBox="0 0 24 24" className="size-8" fill="none">
-                <path
-                  d="M5 6.5L12 19L19 6.5"
-                  stroke="white"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="12" cy="7.5" r="2" fill="white" opacity="0.9" />
-              </svg>
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-4xl font-black italic tracking-tight text-[var(--text-primary)] sm:text-5xl">
-            <span className="text-[var(--brand-primary)]">V</span>EYRO
-          </h1>
+          <h1><VeyroLogo size="lg" /></h1>
           <p className="mt-1.5 text-xs font-bold text-[var(--text-muted)] sm:text-sm">
             {isAr
               ? "منصة إدارة وتشخيص المركبات الذكية"
@@ -436,6 +420,9 @@ export function DevEntryView({ locale }: DevEntryViewProps) {
             </div>
           </div>
         </main>
+        <div className="mx-auto mt-5 w-full max-w-2xl px-2">
+          <PwaInstallSection locale={locale} />
+        </div>
       </div>
     </div>
   );

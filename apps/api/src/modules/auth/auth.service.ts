@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
   BadRequestException,
   ConflictException,
@@ -8,6 +8,7 @@ import {
   Inject,
   Injectable,
   Logger,
+  NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -48,6 +49,7 @@ import {
 } from "./password.util";
 
 export interface AuthCapabilitiesPayload {
+  googleAvailable: boolean;
   registrationRoles: ("driver" | "provider")[];
   disallowedRegistrationRoles: ("admin" | "owner")[];
   passwordRecovery: {
@@ -127,6 +129,7 @@ export class AuthService {
         };
 
     return {
+      googleAvailable: Boolean(this.googleConfig()),
       registrationRoles: ["driver", "provider"],
       disallowedRegistrationRoles: ["admin", "owner"],
       passwordRecovery: {
@@ -148,6 +151,131 @@ export class AuthService {
         },
       },
     };
+  }
+
+  private googleConfig() {
+    const clientId = this.configService.get("GOOGLE_OAUTH_CLIENT_ID", { infer: true });
+    const clientSecret = this.configService.get("GOOGLE_OAUTH_CLIENT_SECRET", { infer: true });
+    const redirectUri = this.configService.get("GOOGLE_OAUTH_REDIRECT_URI", { infer: true });
+    if (!clientId || !clientSecret || !redirectUri) return null;
+    const url = new URL(redirectUri);
+    const origins = this.configService.get("CORS_ORIGIN", { infer: true }).split(",").map((origin) => origin.trim());
+    if (!origins.includes(url.origin) || url.username || url.password || url.search || url.hash) return null;
+    const production = this.configService.get("NODE_ENV", { infer: true }) === "production";
+    if (production && url.protocol !== "https:") return null;
+    return { clientId, clientSecret, redirectUri, origin: url.origin };
+  }
+
+  startGoogle(locale: string, intent: string, res: Response) {
+    const config = this.googleConfig();
+    if (!config) throw new NotFoundException("Google authentication is unavailable.");
+    const state = randomBytes(32).toString("base64url");
+    const verifier = randomBytes(32).toString("base64url");
+    const options = { ...this.buildCookieOptions(), sameSite: "lax" as const };
+    res.cookie("veyro_google_state", JSON.stringify({
+      state, verifier, locale: locale === "ar" ? "ar" : "en",
+      intent: intent === "register" || intent === "link" ? intent : "login",
+      expiresAt: Date.now() + 5 * 60_000,
+    }), { ...options, maxAge: 5 * 60_000 });
+    const remote = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    remote.search = new URLSearchParams({
+      client_id: config.clientId, redirect_uri: config.redirectUri,
+      response_type: "code", scope: "openid email profile", state,
+      code_challenge_method: "S256",
+      code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+      prompt: "select_account",
+    }).toString();
+    return res.redirect(remote.href);
+  }
+
+  async finishGoogle(
+    state: string, code: string, request: AuthenticatedRequest, clientMeta: RequestClientMeta, res: Response,
+  ) {
+    const config = this.googleConfig();
+    if (!config) throw new NotFoundException("Google authentication is unavailable.");
+    const cookie = request.cookies?.veyro_google_state;
+    res.clearCookie("veyro_google_state", { ...this.buildCookieOptions(), sameSite: "lax" });
+    let flow: { state: string; verifier: string; locale: string; intent: string; expiresAt: number } | undefined;
+    try { if (typeof cookie === "string") flow = JSON.parse(cookie); } catch { /* invalid flow */ }
+    const locale = flow?.locale === "ar" ? "ar" : "en";
+    const redirectError = (reason: string) => res.redirect(`${config.origin}/${locale}/auth?google=${reason}`);
+    if (!flow || !Number.isFinite(flow.expiresAt) || flow.expiresAt <= Date.now() ||
+        typeof state !== "string" || !state || flow.state !== state || typeof code !== "string" || !code) {
+      return redirectError("failed");
+    }
+    try {
+      const token = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(7000),
+        body: new URLSearchParams({
+          client_id: config.clientId, client_secret: config.clientSecret, redirect_uri: config.redirectUri,
+          grant_type: "authorization_code", code, code_verifier: flow.verifier,
+        }),
+      });
+      if (!token.ok) return redirectError("failed");
+      const { access_token: accessToken } = await token.json();
+      if (typeof accessToken !== "string" || !accessToken) return redirectError("failed");
+      const identity = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+        headers: { Authorization: `Bearer ${accessToken}` }, redirect: "error", signal: AbortSignal.timeout(7000),
+      });
+      if (!identity.ok) return redirectError("failed");
+      const profile = await identity.json();
+      if (profile.email_verified !== true || typeof profile.sub !== "string" ||
+          typeof profile.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ||
+          profile.email.length > 254 || !profile.sub || profile.sub.length > 255) return redirectError("failed");
+      const email = profile.email.trim().toLowerCase();
+      let user = await this.prisma.user.findUnique({ where: { googleSubject: profile.sub } });
+      if (flow.intent === "link") {
+        const cookieToken = request.cookies?.[ACCESS_COOKIE_NAME];
+        const payload = typeof cookieToken === "string"
+          ? await this.jwtService.verifyAsync<JwtAccessPayload>(cookieToken).catch(() => null)
+          : null;
+        const session = payload?.typ === "access" && payload.sid && payload.sub ? await this.prisma.userSession.findFirst({
+          where: { id: payload.sid, userId: payload.sub, revokedAt: null, expiresAt: { gt: new Date() } },
+          include: { user: true },
+        }) : null;
+        if (!session || session.user.email !== email || !session.user.active || session.user.suspendedAt ||
+            !["driver", "provider"].includes(session.user.role) || (user && user.id !== session.userId)) {
+          return redirectError("existing");
+        }
+        const linked = await this.prisma.user.updateMany({
+          where: { id: session.userId, role: { in: ["driver", "provider"] }, active: true, suspendedAt: null,
+            OR: [{ googleSubject: null }, { googleSubject: profile.sub }] },
+          data: { googleSubject: profile.sub },
+        });
+        if (!linked.count) return redirectError("existing");
+        user = session.user;
+      }
+      if (!user) {
+        if (await this.prisma.user.findUnique({ where: { email }, select: { id: true } })) return redirectError("existing");
+        if (flow.intent !== "register") return redirectError("register");
+        const displayName = (typeof profile.name === "string" ? profile.name.trim().slice(0, 100) : "") || email.split("@")[0]!;
+        const handle = await this.buildUniqueHandle(email, UserRole.driver);
+        user = await this.prisma.user.create({
+          data: {
+            email, handle, googleSubject: profile.sub, role: UserRole.driver,
+            displayNameEn: displayName, displayNameAr: displayName,
+            avatarInitials: this.buildInitials(displayName), governorateEn: "Cairo", governorateAr: "القاهرة",
+            summaryHintEn: "Registered VEYRO driver", summaryHintAr: "سائق مسجل في VEYRO",
+            driverPreference: { create: { preferredLocale: locale } },
+          },
+        });
+      }
+      if (!user.active || user.suspendedAt || !["driver", "provider"].includes(user.role)) return redirectError("failed");
+      await this.prisma.user.update({ where: { id: user.id }, data: {
+        lastLoginAt: new Date(),
+        auditEvents: { create: {
+          actorRole: user.role, action: flow.intent === "link" ? "auth.google_link" : "auth.google_login",
+          targetType: "user", targetId: user.id,
+          summaryEn: "Authenticated with Google", summaryAr: "تمت المصادقة باستخدام Google",
+        } },
+      } });
+      await this.createSessionAndAttachCookies(user, clientMeta, res);
+      return res.redirect(`${config.origin}/${locale}/${user.role}`);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return redirectError("existing");
+      this.logger.warn("Google authentication failed");
+      return redirectError("failed");
+    }
   }
 
   async registerPublicAccount(

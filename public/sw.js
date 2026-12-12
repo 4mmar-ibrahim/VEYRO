@@ -1,4 +1,4 @@
-const CACHE_NAME = "veyro-pwa-v6";
+const CACHE_NAME = "veyro-pwa-v7";
 const OFFLINE_URL = "/offline.html";
 
 const PRECACHE_URLS = [
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => key.startsWith("veyro-pwa-") && key !== CACHE_NAME)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -97,7 +97,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request)),
+        .catch(async () => (await caches.match(request)) ?? Response.error()),
     );
   }
 });

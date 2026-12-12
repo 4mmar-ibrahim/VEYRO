@@ -648,6 +648,12 @@ export function DriverServicesDirectory({
 
   return (
     <div className="min-w-0 space-y-5">
+      <Button asChild variant="outline">
+        <Link href={`/${locale}/driver/nearby`}>
+          <MapPin aria-hidden className="size-4" />
+          {isAr ? "خريطة الميكانيكيين والمحطات والاستراحات" : "Map of mechanics, gas stations and rest stops"}
+        </Link>
+      </Button>
       {/* SMART GOOGLE MAPS LOCATION & AUTO-NEAREST PANEL */}
       <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-xs)] sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">

@@ -61,6 +61,13 @@ export default async function AdminLayout({
       status: "available",
     },
     {
+      id: "bookings",
+      label: locale === "ar" ? "الحجوزات" : "Bookings",
+      href: `/${locale}/admin/bookings`,
+      icon: "calendar",
+      status: "available",
+    },
+    {
       id: "categories",
       label: dict.admin.nav.categories,
       href: `/${locale}/admin/categories`,

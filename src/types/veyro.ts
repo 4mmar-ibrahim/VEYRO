@@ -36,6 +36,7 @@ export type RouteFamily =
 
 export interface DemoUser {
   id: string;
+  email?: string;
   role: VeyroRole;
   displayName: LocalizedText;
   handle: string;
@@ -401,6 +402,8 @@ export interface AuditEvent {
 }
 
 export type ConsumerBookingStatus =
+  | "pending"
+  | "rejected"
   | "confirmed"
   | "on_the_way"
   | "in_progress"
@@ -445,6 +448,7 @@ export interface ConsumerServicePackage {
 }
 
 export interface ConsumerBookingRecord {
+  driverName?: LocalizedText;
   id: string;
   bookingNumber: string;
   driverUserId: string;
@@ -585,6 +589,7 @@ export interface DemoStoreSchema {
   mechanics?: MechanicProfileRecord[];
   servicePackages?: ConsumerServicePackage[];
   expenses?: DemoExpense[];
+  expenseCategories?: { id: string; name: string; ownerUserId: string; normalizedName: string }[];
   consumerBookings?: ConsumerBookingRecord[];
   savedAddresses?: SavedAddressRecord[];
   savedCards?: SavedPaymentCardRecord[];

@@ -372,6 +372,19 @@ export function BookingWizard({ locale }: BookingWizardProps) {
 
   const selectedVehicle =
     vehicles.find((v) => v.id === selectedVehicleId) ?? null;
+  const [availability, setAvailability] = React.useState<{ key: string; unavailable: string[]; error?: boolean } | null>(null);
+  const availabilityKey = selectedServiceId + ":" + selectedDateIso;
+  const availabilityCurrent = availability?.key === availabilityKey ? availability : null;
+  React.useEffect(() => {
+    if (!apiMode || !selectedServiceId || !selectedDateIso || step !== 3) return;
+    let live = true;
+    void consumerBookingService.unavailableSlots(selectedServiceId, selectedDateIso).then(
+      (unavailable) => { if (live) setAvailability({ key: availabilityKey, unavailable }); },
+      () => { if (live) setAvailability({ key: availabilityKey, unavailable: [], error: true }); },
+    );
+    return () => { live = false; };
+  }, [apiMode, availabilityKey, selectedServiceId, selectedDateIso, step]);
+
   const selectedService =
     serviceOptions.find((s) => s.id === selectedServiceId) ?? null;
   const selectedMechanic =
@@ -470,9 +483,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
       setConfirmedBooking(created);
       notify({
         tone: "success",
-        title: isAr
-          ? `تم تأكيد الحجز ${created.bookingNumber}`
-          : `Booking confirmed! ${created.bookingNumber}`,
+        title: created.status === "pending" ? (isAr ? "تم إرسال الطلب" : "Booking request sent") : (isAr ? "تم تأكيد الحجز" : "Booking confirmed"),
       });
     } catch (error) {
       notify({
@@ -510,15 +521,13 @@ export function BookingWizard({ locale }: BookingWizardProps) {
           <CheckCircle2 className="size-9" />
         </div>
         <h1 className="mt-4 text-2xl font-extrabold">
-          {isAr ? "تم تأكيد الحجز!" : "Booking confirmed!"}
+          {confirmedBooking.status === "pending" ? (isAr ? "تم إرسال طلب الحجز" : "Booking request sent") : (isAr ? "تم تأكيد الحجز!" : "Booking confirmed!") }
         </h1>
         <p className="mt-1 text-base font-bold text-[var(--brand-primary)]" dir="ltr">
           {confirmedBooking.bookingNumber}
         </p>
         <p className="mt-2 text-sm text-[var(--text-muted)]">
-          {isAr
-            ? `سيصلك ${confirmedBooking.mechanicName.ar} في الموعد المحدد.`
-            : `${confirmedBooking.mechanicName.en} has received your request.`}
+          {confirmedBooking.status === "pending" ? (isAr ? "في انتظار قبول الورشة." : "Waiting for the workshop to accept.") : confirmedBooking.mechanicName[locale]}
         </p>
 
         <div className="mt-6 space-y-2.5 rounded-2xl bg-[var(--bg-surface-subtle)] p-4 text-start text-sm">
@@ -803,8 +812,10 @@ export function BookingWizard({ locale }: BookingWizardProps) {
                   <button
                     key={slot}
                     type="button"
+                    aria-pressed={active}
+                    disabled={apiMode && (!availabilityCurrent || availabilityCurrent.error || availabilityCurrent.unavailable.includes(slot))}
                     onClick={() => setSelectedTimeSlot(slot)}
-                    className={`rounded-2xl border py-2.5 text-xs font-bold transition-colors ${
+                    className={`rounded-2xl border py-2.5 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-50 ${
                       active
                         ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-soft-text)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
@@ -818,7 +829,13 @@ export function BookingWizard({ locale }: BookingWizardProps) {
           </div>
 
           {apiMode ? (
-            <p className="text-sm">{selectedService?.subtitle[locale]}</p>
+            <div className="space-y-2 text-sm">
+              <p>{selectedService?.subtitle[locale]}</p>
+              {!availabilityCurrent && <p role="status">{isAr ? "جاري التحقق من المواعيد…" : "Checking time slots…"}</p>}
+              {availabilityCurrent?.error && <p role="alert">{isAr ? "تعذر تحميل المواعيد. ارجع وأعد المحاولة." : "Could not check availability. Go back and try again."}</p>}
+              {availabilityCurrent && !availabilityCurrent.error && TIME_SLOTS.every((slot) => availabilityCurrent.unavailable.includes(slot)) &&
+                <p role="status">{isAr ? "مفيش مواعيد في اليوم ده. اختر يوم تاني." : "No slots are available on this date. Choose another date."}</p>}
+            </div>
           ) : (
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -882,6 +899,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
 
           <Button
             type="button"
+            disabled={apiMode && (!availabilityCurrent || availabilityCurrent.error || availabilityCurrent.unavailable.includes(selectedTimeSlot))}
             onClick={() => setStep(4)}
             className="h-12 w-full rounded-2xl text-base font-bold"
           >

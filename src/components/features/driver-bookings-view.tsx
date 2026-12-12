@@ -121,12 +121,12 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
 
   const upcomingList = bookings.filter(
     (b) =>
-      b.status === "confirmed" ||
+      b.status === "pending" || b.status === "confirmed" ||
       b.status === "on_the_way" ||
       b.status === "in_progress",
   );
   const completedList = bookings.filter((b) => b.status === "completed");
-  const cancelledList = bookings.filter((b) => b.status === "cancelled");
+  const cancelledList = bookings.filter((b) => b.status === "cancelled" || b.status === "rejected");
 
   const activeList =
     tab === "upcoming"
@@ -252,8 +252,8 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
           {
             id: "cancelled" as const,
             label: isAr
-              ? `الملغاة (${cancelledList.length})`
-              : `Cancelled (${cancelledList.length})`,
+              ? `الملغاة والمرفوضة (${cancelledList.length})`
+              : `Cancelled / rejected (${cancelledList.length})`,
           },
         ].map((item) => (
           <button
@@ -277,8 +277,8 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
           title={
             tab === "cancelled"
               ? isAr
-                ? "لا توجد حجوزات ملغاة"
-                : "No cancelled bookings"
+                ? "لا توجد حجوزات ملغاة أو مرفوضة"
+                : "No cancelled or rejected bookings"
               : isAr
                 ? "لا توجد حجوزات هنا حالياً"
                 : "No bookings in this tab"
@@ -367,7 +367,7 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
                           : "info"
                     }
                   >
-                    {bkg.status === "confirmed"
+                    {bkg.status === "pending" ? (isAr ? "قيد الانتظار" : "Pending") : bkg.status === "rejected" ? (isAr ? "مرفوض" : "Rejected") : bkg.status === "confirmed"
                       ? isAr
                         ? "مؤكد"
                         : "Confirmed"
@@ -435,7 +435,7 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
               {/* Slim Compact Actions Bar */}
               <div className="border-t border-[var(--border-subtle)]/60 pt-2.5">
                 {tab === "upcoming" ? (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Button
                       asChild
                       size="sm"
@@ -446,7 +446,7 @@ export function DriverBookingsView({ locale }: DriverBookingsViewProps) {
                         <span>{isAr ? "تتبع الخدمة" : "Track"}</span>
                       </Link>
                     </Button>
-                    {(!isApiMode() || bkg.status === "confirmed") && <Button
+                    {(!isApiMode() || bkg.status === "confirmed" || bkg.status === "pending") && <Button
                       type="button"
                       size="sm"
                       variant="outline"

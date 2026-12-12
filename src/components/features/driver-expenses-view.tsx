@@ -2,18 +2,18 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { BarChart3, Download, Fuel, Pencil, Plus, ReceiptText, Trash2, Wallet } from "lucide-react";
+import { BarChart3, Download, Printer, Fuel, Pencil, Plus, ReceiptText, Trash2, Wallet } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { expenseCategories, expenseCsvCell, expenseService, parseExpenseAmount, type ExpenseCategory, type VehicleExpense } from "@/lib/data/expenses";
+import { expenseCategories, expenseCsvCell, expenseService, parseExpenseAmount, type CustomExpenseCategory, type ExpenseCategory, type VehicleExpense } from "@/lib/data/expenses";
 import { DataLayerError } from "@/lib/data/rules";
 import { driverService } from "@/lib/data/services";
 import type { Locale, VehicleWithLatestScan } from "@/types/veyro";
 
-const categories = Object.keys(expenseCategories) as ExpenseCategory[];
+const presetCategories: Record<string, { en: string; ar: string }> = expenseCategories;
 const emptyForm = { vehicleId: "", category: "fuel" as ExpenseCategory, title: "", amount: "", spentOn: "", notes: "" };
 const selectClass = "h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm";
 const panelClass = "min-w-0 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-xs)] sm:p-6";
@@ -42,10 +42,37 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
   const [error, setError] = React.useState("");
   const [notice, setNotice] = React.useState("");
 
+  const [customCategories, setCustomCategories] = React.useState<CustomExpenseCategory[]>([]);
+  const [categoryEditor, setCategoryEditor] = React.useState(false);
+  const [categoryName, setCategoryName] = React.useState("");
+  const [categoryError, setCategoryError] = React.useState("");
+  const categories = [...Object.keys(presetCategories), ...customCategories.map((item) => item.id)];
+  const categoryLabel = (category: string) => presetCategories[category]?.[locale] ??
+    customCategories.find((item) => item.id === category)?.name ?? t("Other", "أخرى");
+
+  async function addCategory(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setCategoryError("");
+    try {
+      const item = await expenseService.createCategory(categoryName);
+      setCustomCategories((items) => [...items.filter(({ id }) => id !== item.id), item]);
+      if (editor) setForm((value) => ({ ...value, category: item.id }));
+      setCategoryName("");
+      setCategoryEditor(false);
+    } catch (cause) {
+      setCategoryError(cause instanceof DataLayerError ? cause.localizedMessage[locale] : t("Could not save category.", "تعذر حفظ التصنيف."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const load = React.useCallback(async () => {
     setLoadState("loading");
     try {
-      const [expenses, workspace] = await Promise.all([expenseService.list(), driverService.getWorkspace()]);
+      const [expenses, workspace, custom] = await Promise.all([expenseService.list(), driverService.getWorkspace(), expenseService.categories()]);
+      setCustomCategories(custom);
       setRows(expenses);
       setVehicles(workspace.vehicles);
       setActiveVehicleId(workspace.activeVehicleId ?? null);
@@ -150,7 +177,7 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
   function downloadReport() {
     const report = [
       [t("Date", "التاريخ"), t("Vehicle", "العربية"), t("Category", "النوع"), t("Description", "الوصف"), t("Amount (EGP)", "المبلغ (جنيه مصري)"), t("Notes", "ملاحظات")],
-      ...filtered.map((row) => [row.spentOn, row.vehicleLabel, expenseCategories[row.category][locale], row.title, (row.amountPiastres / 100).toFixed(2), row.notes]),
+      ...filtered.map((row) => [row.spentOn, row.vehicleLabel, categoryLabel(row.category), row.title, (row.amountPiastres / 100).toFixed(2), row.notes]),
       ["", "", "", t("Total", "الإجمالي"), (summary.total / 100).toFixed(2), ""],
     ].map((row) => row.map(expenseCsvCell).join(",")).join("\r\n");
     const url = URL.createObjectURL(new Blob(["\uFEFF", report], { type: "text/csv;charset=utf-8" }));
@@ -167,8 +194,9 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div className="space-y-5">
-      <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#101e36] via-[#142e50] to-[#0d494c] p-5 text-white sm:p-8">
+    <>
+    <div className="space-y-5 print-hidden">
+      <header className="relative overflow-hidden rounded-3xl bg-[#142e50] p-5 text-white sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-3 inline-flex rounded-xl bg-white/12 p-2.5"><Wallet aria-hidden className="size-5" /></div>
@@ -181,8 +209,14 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
             ) : (
               <Button asChild><Link href={"/" + locale + "/driver/vehicles/new"}>{t("Add a vehicle", "أضف عربية")}</Link></Button>
             )}
+            <Button variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white" onClick={() => { setCategoryError(""); setCategoryEditor(true); }}>
+              <Plus className="size-4" />{t("Add new category", "إضافة تصنيف جديد")}
+            </Button>
+            <Button variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white" disabled={!filtered.length} onClick={() => window.print()}>
+              <Printer className="size-4" />{t("Print / Save PDF", "طباعة / حفظ PDF")}
+            </Button>
             <Button variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white" disabled={!filtered.length} onClick={downloadReport}>
-              <Download className="size-4" />{t("Download report", "تنزيل التقرير")}
+              <Download className="size-4" />{t("Export CSV", "تصدير CSV")}
             </Button>
           </div>
         </div>
@@ -214,7 +248,7 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
             <span>{t("Category", "نوع المصروف")}</span>
             <select className={selectClass} value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
               <option value="">{t("All categories", "كل الأنواع")}</option>
-              {categories.map((category) => <option key={category} value={category}>{expenseCategories[category][locale]}</option>)}
+              {categories.map((category) => <option key={category} value={category}>{categoryLabel(category)}</option>)}
             </select>
           </label>
           <label className="min-w-0 space-y-1 text-sm font-semibold">
@@ -240,7 +274,7 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
               const share = Math.round(amount / summary.total * 100);
               return (
                 <li key={category}>
-                  <div className="mb-1 flex justify-between gap-2 text-sm"><span>{expenseCategories[category][locale]}</span><strong>{money(amount)} <span className="font-normal text-[var(--text-muted)]">· {share}%</span></strong></div>
+                  <div className="mb-1 flex justify-between gap-2 text-sm"><span>{categoryLabel(category)}</span><strong>{money(amount)} <span className="font-normal text-[var(--text-muted)]">· {share}%</span></strong></div>
                   <div aria-hidden className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-surface-muted)]"><div className="h-full rounded-full bg-[var(--brand-primary)]" style={{ width: share + "%" }} /></div>
                 </li>
               );
@@ -272,7 +306,7 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
               <li key={row.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 py-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-4">
                 <div className="min-w-0">
                   <p className="break-words font-semibold">{row.title}</p>
-                  <p className="mt-1 break-words text-xs text-[var(--text-muted)]">{row.vehicleLabel} · {expenseCategories[row.category][locale]} · <time dateTime={row.spentOn}>{row.spentOn}</time></p>
+                  <p className="mt-1 break-words text-xs text-[var(--text-muted)]">{row.vehicleLabel} · {categoryLabel(row.category)} · <time dateTime={row.spentOn}>{row.spentOn}</time></p>
                   {row.notes && <p className="mt-1 break-words text-xs text-[var(--text-secondary)]">{row.notes}</p>}
                 </div>
                 <strong className="text-sm tabular-nums">{money(row.amountPiastres)}</strong>
@@ -296,8 +330,12 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
               {vehicles.map((vehicle) => <option key={vehicle.id} value={vehicle.id}>{vehicle.nickname || vehicle.makeModel}</option>)}
             </select></label>
             <label className="space-y-1"><span>{t("Category", "نوع المصروف")}</span><select className={selectClass} value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value as ExpenseCategory })}>
-              {categories.map((category) => <option key={category} value={category}>{expenseCategories[category][locale]}</option>)}
+              {categories.map((category) => <option key={category} value={category}>{categoryLabel(category)}</option>)}
             </select></label>
+            <Button type="button" variant="outline" size="sm" className="w-fit"
+              onClick={() => { setCategoryError(""); setCategoryEditor(true); }}>
+              <Plus className="size-4" />{t("Add new category", "إضافة تصنيف جديد")}
+            </Button>
             <label className="space-y-1"><span>{t("Description", "الوصف")}</span><Input required maxLength={100} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder={t("e.g. Engine oil 5W-30", "مثال: جركن زيت 5W-30")} /></label>
             <div className="grid grid-cols-2 gap-3">
               <label className="min-w-0 space-y-1"><span>{t("Amount (EGP)", "المبلغ بالجنيه")}</span><Input required inputMode="decimal" maxLength={12} value={form.amount} onChange={(event) => setForm({ ...form, amount: event.target.value })} /></label>
@@ -316,6 +354,35 @@ export function DriverExpensesView({ locale }: { locale: Locale }) {
         confirmLabel={t("Delete expense", "حذف المصروف")}
         cancelLabel={t("Cancel", "إلغاء")}
         destructive isPending={busy} onConfirm={remove} />
+      <Dialog open={categoryEditor} onOpenChange={(open) => { if (!busy) setCategoryEditor(open); }}>
+        <DialogContent>
+          <DialogTitle>{t("Add new category", "إضافة تصنيف جديد")}</DialogTitle>
+          <DialogDescription>{t("Use this category in future expenses.", "استخدم التصنيف ده في المصاريف القادمة.")}</DialogDescription>
+          <form onSubmit={(event) => void addCategory(event)} className="space-y-3">
+            <label className="block space-y-1 text-sm font-semibold">
+              <span>{t("Category name", "اسم التصنيف")}</span>
+              <Input required maxLength={60} value={categoryName} onChange={(event) => setCategoryName(event.target.value)} />
+            </label>
+            {categoryError && <p role="alert" className="text-sm text-[var(--status-critical-text)]">{categoryError}</p>}
+            <Button disabled={busy} type="submit">{t("Save category", "حفظ التصنيف")}</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
+    <section className="print-only printable-report expense-print hidden" dir={ar ? "rtl" : "ltr"} lang={locale}>
+      <h1 className="text-2xl font-bold">{t("VEYRO Vehicle Expense Report", "تقرير مصاريف العربيات · VEYRO")}</h1>
+      <p>{t("Period", "الفترة")} · <bdi>{from || "—"}</bdi> – <bdi>{to || "—"}</bdi></p>
+      <p className="mb-4">{t("Total spent", "الإجمالي")} <strong>{money(summary.total)}</strong> · {filtered.length} {t("entries", "مصروف")}</p>
+      <h2 className="font-bold">{t("Category totals", "إجماليات التصنيفات")}</h2>
+      <ul className="mb-4">{breakdown.map(([category, amount]) => <li key={category}>{categoryLabel(category)} · {money(amount)}</li>)}</ul>
+      <table>
+        <thead><tr>{[t("Date", "التاريخ"), t("Vehicle", "العربية"), t("Category", "التصنيف"), t("Description", "الوصف"), t("Amount", "المبلغ")].map((title) => <th scope="col" key={title}>{title}</th>)}</tr></thead>
+        <tbody>{filtered.map((row) => <tr key={row.id}>
+          <td><bdi>{row.spentOn}</bdi></td><td>{row.vehicleLabel}</td><td>{categoryLabel(row.category)}</td>
+          <td>{row.title}{row.notes && <div>{row.notes}</div>}</td><td><bdi>{money(row.amountPiastres)}</bdi></td>
+        </tr>)}</tbody>
+      </table>
+    </section>
+    </>
   );
 }

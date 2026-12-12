@@ -290,16 +290,16 @@ export function DriverDiagnosticsHub({
   return (
     <div className="space-y-4">
       {/* Compact Unified Header + Active Vehicle Picker */}
-      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:p-4">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-center gap-2.5">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#007bff] to-[#0056d6] text-white shadow-xs">
             <Cpu className="size-5" />
           </span>
           <div className="min-w-0">
-            <h1 className="text-base font-extrabold tracking-tight text-[var(--text-primary)] sm:text-xl">
+            <h1 className="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
               {isAr ? "فحص الأعطال و OBD-II" : "Scanning & Diagnostic"}
             </h1>
-            <p className="truncate text-[11px] text-[var(--text-muted)] sm:text-xs">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {isAr
                 ? "فحص الأعطال بالبلوتوث، الواي فاي، الكابل، أو تحليل الأعراض"
                 : "Scan via Bluetooth/Wi-Fi/USB, check symptoms, or import DTC logs"}

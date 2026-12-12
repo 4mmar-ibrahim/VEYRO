@@ -49,8 +49,8 @@ export class CancelBookingDto {
 }
 
 export class BookingStatusDto {
-  @IsIn(["on_the_way", "in_progress", "completed"])
-  status!: "on_the_way" | "in_progress" | "completed";
+  @IsIn(["confirmed", "rejected", "on_the_way", "in_progress", "completed"])
+  status!: "confirmed" | "rejected" | "on_the_way" | "in_progress" | "completed";
 }
 
 export class BookingRatingDto {

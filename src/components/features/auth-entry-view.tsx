@@ -26,6 +26,7 @@ import { getDefaultRouteForRole } from "@/lib/auth/permissions";
 import { consumerAuthExtras } from "@/lib/data/consumer-services";
 import { veyroHttpRequest, type ApiAuthCapabilities } from "@/lib/data/http-client";
 import { DataLayerError } from "@/lib/data/rules";
+import { getApiBaseUrl } from "@/lib/data/repository-mode";
 import { authService, demoStoreService } from "@/lib/data/services";
 import type { DemoUser, Locale, VeyroRole } from "@/types/veyro";
 
@@ -452,6 +453,14 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
             ? "انتهت صلاحية الجلسة أو تم إلغاؤها. سجل الدخول للمتابعة."
             : "Your session expired or was revoked. Sign in to continue.")
         : null;
+  const googleStatus = searchParams.get("google");
+  const googleIntent = auth ? "link" : mode === "register" ? "register" : "login";
+  const showGoogle = apiMode && capabilities?.googleAvailable &&
+    (!auth || auth.user.role === "driver" || auth.user.role === "provider") &&
+    (mode === "sign_in" || (mode === "register" && registerRole === "driver"));
+  const googleHref = showGoogle ? getApiBaseUrl() + "/auth/google/start?" + new URLSearchParams({
+    locale, intent: googleIntent, accepted: regTerms ? "1" : "0",
+  }) : "";
 
   return (
     <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -484,7 +493,16 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-md flex-1 space-y-5 pb-12 pt-2 sm:py-6">
+        <main className="mx-auto my-auto w-full max-w-lg space-y-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-9">
+          {googleStatus && (
+            <p role="alert" className="rounded-xl bg-[var(--status-warning-bg)] p-3 text-sm text-[var(--status-warning-text)]">
+              {googleStatus === "existing"
+                ? (isAr ? "ادخل بكلمة المرور أولًا، ثم اربط حساب Google من هنا." : "Sign in with your password first, then link your Google account here.")
+                : googleStatus === "register"
+                  ? (isAr ? "أنشئ حسابًا أولًا من صفحة التسجيل." : "Create a driver account from the sign-up form first.")
+                  : (isAr ? "تعذر إكمال تسجيل الدخول عبر Google. حاول مرة أخرى." : "Google sign-in could not be completed. Try again.")}
+            </p>
+          )}
           {signedOut ? (
             <div className="flex items-center gap-2 rounded-2xl border border-[var(--status-healthy-border)] bg-[var(--status-healthy-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--status-healthy-text)]">
               <CheckCircle2 className="size-4 shrink-0" />
@@ -1039,6 +1057,17 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
               </form>
             </div>
           ) : null}
+          {showGoogle && (
+            <div className="space-y-3 border-t border-[var(--border-subtle)] pt-5">
+              <Button type="button" variant="outline" className="h-12 w-full rounded-xl font-semibold"
+                disabled={busy || (googleIntent === "register" && !regTerms)}
+                onClick={() => window.location.assign(googleHref)}>
+                {googleIntent === "link" ? (isAr ? "ربط حساب Google" : "Link Google account") :
+                  googleIntent === "register" ? (isAr ? "التسجيل باستخدام Google" : "Sign up with Google") :
+                    (isAr ? "تسجيل الدخول باستخدام Google" : "Sign in with Google")}
+              </Button>
+            </div>
+          )}
         </main>
       </div>
     </div>

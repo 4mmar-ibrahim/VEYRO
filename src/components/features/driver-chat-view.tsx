@@ -647,7 +647,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
         </div>
 
         {/* Chat Conversation Window */}
-        <div className="flex h-[calc(100dvh-15.5rem)] min-h-[340px] max-h-[620px] min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] lg:h-[calc(100dvh-14.5rem)]">
+        <div className="flex h-[calc(100dvh-15.5rem)] min-h-[400px] max-h-[760px] min-w-0 flex-col overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] lg:h-[calc(100dvh-14.5rem)]">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-gradient-to-r from-[#f8fbff] to-[var(--bg-surface)] px-4 py-2.5 dark:from-slate-900 dark:to-slate-900 sm:px-5">
             <div className="flex items-center gap-2.5">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#007bff] to-[#0056d6] text-white shadow-xs">
@@ -671,7 +671,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
             ) : null}
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto p-3.5 sm:p-4">
+          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain bg-[var(--bg-canvas)] p-4 sm:p-6">
             {apiMessages.map((msg) => {
               const isUser = msg.role === "user";
               const st = msg.structured;
@@ -686,10 +686,10 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                     </span>
                   ) : null}
                   <div
-                    className={`max-w-[84%] space-y-2 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-2xs ${
+                    className={`min-w-0 max-w-[87%] space-y-2 break-words rounded-2xl px-4 py-3 text-sm sm:max-w-[76%] leading-relaxed shadow-2xs ${
                       isUser
-                        ? "rounded-ee-sm bg-gradient-to-br from-[#007bff] to-[#0066d6] text-white"
-                        : "rounded-ss-sm border border-[var(--border-subtle)]/80 bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
+                        ? "rounded-ee-sm bg-[#075bb4] text-white"
+                        : "rounded-ss-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
                     {st?.safetyNotice ? (
@@ -768,7 +768,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                   <Bot className="size-3.5" />
                 </span>
                 <div className="inline-flex items-center gap-2 rounded-2xl rounded-ss-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-2.5 text-xs font-medium text-[var(--text-secondary)]">
-                  <Loader2 className="size-3.5 animate-spin text-[var(--brand-primary)]" />
+                  <Loader2 className="size-4 motion-safe:animate-spin text-[var(--brand-primary)]" />
                   <span>
                     {isAr
                       ? "جاري تحليل الرسالة عبر المساعد الذكي..."
@@ -828,7 +828,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                 disabled={governanceBlocked || sending || !draft.trim()}
                 size="icon"
                 aria-label={isAr ? "إرسال" : "Send"}
-                className="size-9 shrink-0 rounded-xl shadow-xs"
+                className="size-11 shrink-0 rounded-xl shadow-xs"
               >
                 <Send className="size-4" />
               </Button>
@@ -1096,8 +1096,8 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                   <div
                     className={`max-w-[84%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-2xs ${
                       isUser
-                        ? "rounded-ee-sm bg-gradient-to-br from-[#007bff] to-[#0066d6] text-white"
-                        : "rounded-ss-sm border border-[var(--border-subtle)]/80 bg-[var(--bg-surface-subtle)] text-[var(--text-primary)]"
+                        ? "rounded-ee-sm bg-[#075bb4] text-white"
+                        : "rounded-ss-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
                     }`}
                   >
                     <p dir="auto" className="whitespace-pre-line">
@@ -1133,7 +1133,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
                 disabled={sending || !draft.trim()}
                 size="icon"
                 aria-label={isAr ? "إرسال" : "Send"}
-                className="size-9 shrink-0 rounded-xl shadow-xs"
+                className="size-11 shrink-0 rounded-xl shadow-xs"
               >
                 <Send className="size-4" />
               </Button>

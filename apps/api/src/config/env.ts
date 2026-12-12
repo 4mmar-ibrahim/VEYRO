@@ -37,6 +37,9 @@ export const envSchema = z.object({
     .string()
     .trim()
     .min(16, "JWT_SECRET must be at least 16 characters"),
+  GOOGLE_OAUTH_CLIENT_ID: z.string().trim().min(1).optional(),
+  GOOGLE_OAUTH_CLIENT_SECRET: z.string().trim().min(1).optional(),
+  GOOGLE_OAUTH_REDIRECT_URI: z.string().url().optional(),
   VIN_ENCRYPTION_KEY: z
     .string()
     .trim()

@@ -381,6 +381,7 @@ function normalizeStore(candidate: DemoStoreSchema): DemoStoreSchema {
     servicePackages,
     consumerBookings,
     expenses: Array.isArray(candidate.expenses) ? candidate.expenses : [],
+    expenseCategories: Array.isArray(candidate.expenseCategories) ? candidate.expenseCategories : [],
     savedAddresses,
     savedCards,
     notifications,

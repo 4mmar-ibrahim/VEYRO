@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Patch,
   Post,
+  Query,
   Req,
   Res,
   UseGuards,
@@ -53,6 +54,21 @@ function extractClientMeta(req: AuthenticatedRequest) {
 @UseGuards(AuthThrottlerGuard)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @Public()
+  @Get("google/start")
+  googleStart(@Query("locale") locale: string, @Query("intent") intent: string, @Query("accepted") accepted: string, @Res() res: Response) {
+    return this.authService.startGoogle(locale, intent === "register" && accepted !== "1" ? "login" : intent, res);
+  }
+
+  @Public()
+  @Get("google/callback")
+  googleCallback(
+    @Query("state") state: string, @Query("code") code: string,
+    @Req() req: AuthenticatedRequest, @Res() res: Response,
+  ) {
+    return this.authService.finishGoogle(state, code, req, extractClientMeta(req), res);
+  }
 
   @Public()
   @SkipThrottle()

@@ -16,16 +16,16 @@ import {
   Disc,
   Droplets,
   Grid2x2,
-  MapPin,
   Navigation,
   Search,
   ShieldCheck,
   Snowflake,
-  Star,
   User,
   Wrench,
 } from "lucide-react";
 import { DriverHeroCarScene } from "@/components/features/driver-hero-car-scene";
+import { NearbyServiceFinder } from "@/components/features/nearby-service-finder";
+import { PwaInstallSection } from "@/components/shared/pwa-install";
 import { useAuth } from "@/components/shared/auth-provider";
 import { LoadingState } from "@/components/shared/states";
 import {
@@ -40,6 +40,7 @@ import {
   consumerBookingService,
   mechanicDirectoryService,
 } from "@/lib/data/consumer-services";
+import { bookingStatusLabel } from "@/lib/data/booking-status";
 import { isApiMode } from "@/lib/data/repository-mode";
 import { DataLayerError } from "@/lib/data/rules";
 import { driverService } from "@/lib/data/services";
@@ -48,7 +49,6 @@ import type {
   ConsumerServicePackage,
   DistanceUnit,
   Locale,
-  MechanicProfileRecord,
   VehicleWithLatestScan,
 } from "@/types/veyro";
 
@@ -119,7 +119,6 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
 
   const [loading, setLoading] = React.useState(true);
   const [packages, setPackages] = React.useState<ConsumerServicePackage[]>([]);
-  const [mechanics, setMechanics] = React.useState<MechanicProfileRecord[]>([]);
   const [upcomingBooking, setUpcomingBooking] =
     React.useState<ConsumerBookingRecord | null>(null);
   const [activeVehicle, setActiveVehicle] =
@@ -139,8 +138,7 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
       ]).then(([ws, bookings]) => {
           if (!active) return;
           setPackages([]);
-          setMechanics([]);
-          setUpcomingBooking(bookings.find((booking) => booking.status !== "completed" && booking.status !== "cancelled") ?? null);
+          setUpcomingBooking(bookings.find((booking) => !["completed", "cancelled", "rejected"].includes(booking.status)) ?? null);
           const activeVeh =
             ws.vehicles.find((v) => v.id === ws.activeVehicleId) ??
             ws.vehicles[0] ??
@@ -172,17 +170,15 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
 
     void Promise.all([
       mechanicDirectoryService.listServicePackages(),
-      mechanicDirectoryService.listMechanics(),
       consumerBookingService.listForCurrentDriver(),
       driverService.getWorkspace().catch(() => null),
     ])
-      .then(([pkgs, mechs, bkgs, ws]) => {
+      .then(([pkgs, bkgs, ws]) => {
         if (!active) return;
         setPackages(pkgs);
-        setMechanics(mechs);
         const activeBkg =
           bkgs.find(
-            (b) => b.status !== "completed" && b.status !== "cancelled",
+            (b) => !["completed", "cancelled", "rejected"].includes(b.status),
           ) ?? null;
         setUpcomingBooking(activeBkg);
         if (ws) {
@@ -227,7 +223,7 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
     {
       id: "mechanics",
       label: isAr ? "أقرب ميكانيكي" : "Find mechanics",
-      href: `/${locale}/driver/workshops`,
+      href: `/${locale}/driver/nearby`,
       icon: Wrench,
     },
     {
@@ -427,13 +423,7 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
                       ? isAr
                         ? `في الطريق${upcomingBooking.etaMinutes == null ? "" : " · " + upcomingBooking.etaMinutes + " د"}`
                         : `On the way${upcomingBooking.etaMinutes == null ? "" : " · " + upcomingBooking.etaMinutes + "m"}`
-                      : upcomingBooking.status === "in_progress"
-                        ? isAr
-                          ? "قيد التنفيذ"
-                          : "In progress"
-                        : isAr
-                          ? "حجز مؤكد"
-                          : "Confirmed"}
+                      : bookingStatusLabel(upcomingBooking.status, locale)}
                   </span>
                   <span
                     dir="ltr"
@@ -579,93 +569,8 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
         </div>
       </section>
 
-      {/* Mechanics Close To You: Detailed Verified Mechanic Cards */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-extrabold tracking-tight text-[var(--text-primary)]">
-            {isAr ? "ميكانيكية بالقرب منك" : "Mechanics close to you"}
-          </h2>
-          <Link
-            href={`/${locale}/driver/workshops`}
-            className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft)]/70 px-2.5 py-1 text-[11px] font-bold text-[var(--brand-soft-text)] transition-colors hover:bg-[var(--brand-soft)]"
-          >
-            <MapPin className="size-3 shrink-0" />
-            <span>{isAr ? "الخريطة" : "Map"}</span>
-          </Link>
-        </div>
-
-        <div className="grid min-w-0 grid-cols-1 gap-2.5 md:grid-cols-2">
-          {mechanics.map((mech) => (
-            <Link
-              key={mech.id}
-              href={`/${locale}/driver/workshops?mechanicId=${mech.id}`}
-              className="group flex min-w-0 flex-col justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-xs)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:shadow-[var(--shadow-sm)] sm:p-3.5"
-            >
-              <div className="flex min-w-0 items-start gap-3">
-                <div className="relative flex size-11 shrink-0 items-center justify-center rounded-2xl border border-blue-200/80 bg-gradient-to-br from-[#eaf4ff] to-[#dbeafe] text-[#0056d6] shadow-2xs dark:border-blue-500/30 dark:from-blue-500/20 dark:to-blue-600/10 dark:text-blue-300">
-                  <Wrench className="size-5" />
-                  {mech.available ? (
-                    <span
-                      title={isAr ? "متاح الآن" : "Available"}
-                      className="absolute -end-1 -top-1 size-3 rounded-full border-2 border-[var(--bg-surface)] bg-emerald-500"
-                    />
-                  ) : null}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-1.5">
-                      <p className="truncate text-sm font-extrabold text-[var(--text-primary)]">
-                        {mech.name[locale]}
-                      </p>
-                      {mech.certified ? (
-                        <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                          <ShieldCheck className="size-2.5 shrink-0" />
-                          <span>{isAr ? "معتمد" : "Verified"}</span>
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <span
-                      dir="ltr"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-surface-muted)] px-2 py-0.5 text-[10px] font-bold text-[var(--text-secondary)]"
-                    >
-                      <MapPin className="size-2.5 shrink-0 text-[var(--brand-primary)]" />
-                      {mech.distanceKm} km
-                    </span>
-                  </div>
-
-                  <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-[var(--text-muted)]">
-                    {mech.governorate[locale]} · {mech.specialties[locale]}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)]/70 pt-2">
-                <div className="flex items-center gap-2.5 text-xs">
-                  <span className="inline-flex items-center gap-1 font-bold text-[var(--text-primary)]">
-                    <Star className="size-3.5 fill-amber-400 text-amber-400" />
-                    <span dir="ltr">{mech.rating}</span>
-                    <span className="text-[11px] font-normal text-[var(--text-muted)]">
-                      ({mech.reviewsLabel[locale]})
-                    </span>
-                  </span>
-                  <span className="text-[var(--border-strong)]">·</span>
-                  <span className="text-[11px] font-extrabold text-[var(--brand-primary)]">
-                    {isAr
-                      ? `من ${mech.startingPriceEgp} ج.م`
-                      : `From ${mech.startingPriceEgp} EGP`}
-                  </span>
-                </div>
-
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface-muted)] text-[var(--text-muted)] transition-colors group-hover:bg-[var(--brand-primary)] group-hover:text-white">
-                  <Chevron className="size-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <NearbyServiceFinder locale={locale} compact />
+      <PwaInstallSection locale={locale} />
 
       {/* More Sheet Modal (Matches Figma Dashboard-3.png) */}
       <Dialog open={moreOpen} onOpenChange={setMoreOpen}>

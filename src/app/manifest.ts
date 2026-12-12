@@ -6,7 +6,9 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "VEYRO",
     description:
       "Bilingual vehicle diagnostics, maintenance tracking, printable OBD-II reports, and verified workshop discovery.",
+    id: "/en",
     start_url: "/en",
+    related_applications: [{ platform: "webapp", url: "/manifest.webmanifest", id: "/en" }],
     scope: "/",
     display: "standalone",
     orientation: "portrait",

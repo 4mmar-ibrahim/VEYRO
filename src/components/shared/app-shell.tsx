@@ -427,7 +427,7 @@ export function AppShell({
           }
           className="veyro-glass-nav veyro-glass-dock fixed inset-x-3 bottom-[var(--veyro-dock-offset)] z-40 mx-auto max-w-md rounded-[1.4rem] p-1.5 lg:hidden print-hidden"
         >
-          <div className="grid grid-cols-5 gap-1">
+          <div className="grid grid-cols-5 gap-0.5 sm:gap-1">
             {driverBottomTabs.map((tab) => {
               const Icon = tab.icon;
               return (
@@ -443,13 +443,14 @@ export function AppShell({
                   )}
                 >
                   <Icon
+                    aria-hidden="true"
                     className={cn(
                       "size-5 shrink-0 transition-transform duration-150",
                       tab.isActive && "scale-105",
                     )}
                     strokeWidth={tab.isActive ? 2.4 : 2}
                   />
-                  <span className="max-w-full break-words">{tab.label}</span>
+                  <span className="max-w-full break-words text-[11px] sm:text-xs">{tab.label}</span>
                 </Link>
               );
             })}

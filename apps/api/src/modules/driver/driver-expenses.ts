@@ -10,6 +10,11 @@ class ExpenseInput {
   @IsOptional()
   @IsString()
   @MaxLength(100)
+  customCategoryId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
   vehicleId?: string;
 
   @IsEnum(ExpenseCategory)
@@ -31,6 +36,12 @@ class ExpenseInput {
   @IsString()
   @MaxLength(500)
   notes?: string;
+}
+
+class CategoryInput {
+  @IsString()
+  @MaxLength(60)
+  name!: string;
 }
 
 function expenseData(input: ExpenseInput) {
@@ -59,7 +70,7 @@ function mapExpense(expense: VehicleExpense) {
     id: expense.id,
     vehicleId: expense.vehicleId,
     vehicleLabel: expense.vehicleLabel,
-    category: expense.category,
+    category: expense.customCategoryId ?? expense.category,
     title: expense.title,
     amountPiastres: expense.amountPiastres,
     spentOn: expense.spentOn.toISOString().slice(0, 10),
@@ -70,6 +81,28 @@ function mapExpense(expense: VehicleExpense) {
 @Injectable()
 export class DriverExpensesService {
   constructor(private readonly prisma: PrismaService) {}
+
+  listCategories(ownerUserId: string) {
+    return this.prisma.customExpenseCategory.findMany({
+      where: { ownerUserId }, orderBy: { name: "asc" }, select: { id: true, name: true },
+    });
+  }
+
+  createCategory(ownerUserId: string, input: CategoryInput) {
+    const name = input.name.normalize("NFKC").trim().replace(/\s+/gu, " ");
+    if (!name || name.length > 60) throw new BadRequestException("Enter a category name.");
+    const normalizedName = name.toLowerCase();
+    const defaults = ["gasoline", "بنزين", "engine oil", "زيت", "jerrycan", "جيركن",
+      "car wash", "غسيل عربية", "maintenance", "صيانة", "parts & accessories", "قطع غيار وإكسسوارات",
+      "parking & tolls", "ركن ورسوم طرق", "insurance & licensing", "تأمين وترخيص", "other", "أخرى"];
+    if (defaults.includes(normalizedName)) throw new BadRequestException("This category already exists.");
+    return this.prisma.customExpenseCategory.upsert({
+      where: { ownerUserId_normalizedName: { ownerUserId, normalizedName } },
+      create: { ownerUserId, name, normalizedName },
+      update: {},
+      select: { id: true, name: true },
+    });
+  }
 
   async list(ownerUserId: string) {
     const rows = await this.prisma.vehicleExpense.findMany({
@@ -82,6 +115,10 @@ export class DriverExpensesService {
   async save(ownerUserId: string, input: ExpenseInput, id?: string) {
     const data = expenseData(input);
     return this.prisma.$transaction(async (db) => {
+      if (input.customCategoryId && !await db.customExpenseCategory.findFirst({
+        where: { id: input.customCategoryId, ownerUserId }, select: { id: true },
+      })) throw new NotFoundException("Expense category not found.");
+      const expense = { ...data, customCategoryId: input.customCategoryId ?? null };
       const vehicle = input.vehicleId
         ? await db.vehicle.findFirst({
             where: { id: input.vehicleId, ownerUserId },
@@ -101,14 +138,14 @@ export class DriverExpensesService {
       if (id) {
         const changed = await db.vehicleExpense.updateMany({
           where: { id, ownerUserId },
-          data: { ...data, ...assignment },
+          data: { ...expense, ...assignment },
         });
         if (!changed.count) throw new NotFoundException("Expense not found.");
         return mapExpense(await db.vehicleExpense.findUniqueOrThrow({ where: { id } }));
       }
       if (!assignment) throw new NotFoundException("Vehicle not found.");
       return mapExpense(await db.vehicleExpense.create({
-        data: { ...data, ...assignment, ownerUserId },
+        data: { ...expense, ...assignment, ownerUserId },
       }));
     });
   }
@@ -124,6 +161,16 @@ export class DriverExpensesService {
 @Controller("driver/expenses")
 export class DriverExpensesController {
   constructor(private readonly expenses: DriverExpensesService) {}
+
+  @Get("categories")
+  categories(@CurrentUser() actor: AuthenticatedAccount) {
+    return this.expenses.listCategories(actor.id);
+  }
+
+  @Post("categories")
+  createCategory(@CurrentUser() actor: AuthenticatedAccount, @Body() input: CategoryInput) {
+    return this.expenses.createCategory(actor.id, input);
+  }
 
   @Get()
   list(@CurrentUser() actor: AuthenticatedAccount) {

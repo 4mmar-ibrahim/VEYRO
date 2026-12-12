@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { bookingStatusLabel } from "@/lib/data/booking-status";
 import Link from "next/link";
 import {
   Activity,
@@ -276,19 +277,22 @@ export function ProviderWorkspace({ locale, dict }: ProviderWorkspaceProps) {
                           : "info"
                     }
                   >
-                    {req.status}
+                    {bookingStatusLabel(req.status, locale)}
                   </StatusChip>
                 </div>
                 <p className="text-base font-extrabold">
                   {req.serviceTitle[locale]}
                 </p>
                 <p className="text-xs text-[var(--text-muted)]">
-                  {req.vehicleLabel} · {req.scheduledDateIso}{" "}
+                  {req.driverName?.[locale] && <span>{req.driverName[locale]} · </span>}{req.vehicleLabel} · {req.scheduledDateIso}{" "}
                   {req.scheduledTimeSlot}
                 </p>
                 <p className="text-xs font-medium text-[var(--text-secondary)]">
                   {req.addressText} · {req.totalEgp} EGP
                 </p>
+                {req.locationNotes && (
+                  <p className="break-words text-xs text-[var(--text-secondary)]">{req.locationNotes}</p>
+                )}
               </div>
 
               {apiMode && (
@@ -298,7 +302,13 @@ export function ProviderWorkspace({ locale, dict }: ProviderWorkspaceProps) {
               )}
               {req.status !== "completed" ? (
                 <div className="flex flex-wrap gap-2">
-                  {req.status === "confirmed" ? (
+                  {req.status === "pending" && (
+                    <>
+                      <Button size="sm" onClick={() => void handleAdvanceStatus(req.id, "confirmed")}>{isAr ? "قبول" : "Accept"}</Button>
+                      <Button size="sm" variant="outline" onClick={() => void handleAdvanceStatus(req.id, "rejected")}>{isAr ? "رفض" : "Reject"}</Button>
+                    </>
+                  )}
+                  {req.status === "confirmed" && req.locationType !== "workshop" ? (
                     <Button
                       type="button"
                       size="sm"
@@ -311,7 +321,7 @@ export function ProviderWorkspace({ locale, dict }: ProviderWorkspaceProps) {
                       <span>{isAr ? "في الطريق" : "On the way"}</span>
                     </Button>
                   ) : null}
-                  {req.status === "on_the_way" ? (
+                  {req.status === "on_the_way" || (req.status === "confirmed" && req.locationType === "workshop") ? (
                     <Button
                       type="button"
                       size="sm"

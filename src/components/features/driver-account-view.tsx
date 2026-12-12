@@ -28,6 +28,8 @@ import {
   User,
 } from "lucide-react";
 import { useAuth } from "@/components/shared/auth-provider";
+import { fetchAuthCapabilities } from "@/lib/data/http-client";
+import { getApiBaseUrl } from "@/lib/data/repository-mode";
 import { useFeedback } from "@/components/shared/feedback-provider";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { useTheme } from "@/components/shared/theme-provider";
@@ -85,6 +87,15 @@ type AccountSection =
 export function DriverAccountView({ locale, dict }: DriverAccountViewProps) {
   const searchParams = useSearchParams();
   const { auth, apiMode, refreshAuth, signOut } = useAuth();
+  const [googleAvailable, setGoogleAvailable] = React.useState(false);
+  React.useEffect(() => {
+    if (!apiMode) return;
+    let active = true;
+    void fetchAuthCapabilities().then((value) => {
+      if (active) setGoogleAvailable(Boolean(value.googleAvailable));
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [apiMode]);
   const { notify } = useFeedback();
   const { theme, setTheme } = useTheme();
   const isAr = locale === "ar";
@@ -361,11 +372,12 @@ export function DriverAccountView({ locale, dict }: DriverAccountViewProps) {
     return `/${locale}${href.startsWith("/") ? href : `/${href}`}`;
   };
 
+  const activeVehicle = workspace?.vehicles.find((vehicle) => vehicle.id === workspace.activeVehicleId) ?? workspace?.vehicles[0];
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-6">
       {/* Polished Profile Hero Banner (Shown on Main Profile View) */}
       {section === "menu" ? (
-        <section className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-gradient-to-br from-[#f4f8ff] via-[var(--bg-surface)] to-[#eef5ff] p-4 shadow-[var(--shadow-sm)] dark:from-slate-800/80 dark:via-slate-900 dark:to-slate-900 sm:p-5">
+        <section className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3.5">
           <div className="flex min-w-0 items-center gap-3.5">
             <div className="relative flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007bff] to-[#0056d6] text-lg font-extrabold text-white shadow-sm ring-4 ring-[var(--brand-soft)] sm:size-18">
@@ -410,7 +422,23 @@ export function DriverAccountView({ locale, dict }: DriverAccountViewProps) {
           </Button>
         </div>
 
-        {/* 3-Column Interactive Profile Summary Strip */}
+        <dl className="mt-4 grid gap-3 rounded-2xl bg-[var(--bg-surface-subtle)] p-3 text-sm sm:grid-cols-2">
+          <div className="min-w-0">
+            <dt className="text-xs text-[var(--text-muted)]">{isAr ? "البريد الإلكتروني" : "Email address"}</dt>
+            <dd className="break-all font-semibold"><bdi>{auth?.user.email ?? "—"}</bdi></dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-xs text-[var(--text-muted)]">{isAr ? "العربية النشطة" : "Active vehicle"}</dt>
+            <dd className="font-semibold">{activeVehicle?.nickname || activeVehicle?.makeModel || (isAr ? "مفيش عربية مضافة" : "No vehicle added")}</dd>
+          </div>
+        </dl>
+        {googleAvailable && (
+          <Button asChild variant="outline" className="mt-4">
+            <a href={getApiBaseUrl() + "/auth/google/start?" + new URLSearchParams({ locale, intent: "link" })}>
+              {isAr ? "ربط حساب Google" : "Link Google account"}
+            </a>
+          </Button>
+        )}
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[var(--border-subtle)]/70 pt-3.5">
           <Link
             href={`/${locale}/driver/vehicles`}

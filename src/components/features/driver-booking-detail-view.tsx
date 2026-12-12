@@ -31,6 +31,7 @@ interface DriverBookingDetailViewProps {
 }
 
 const STEPS_ORDER = [
+  "pending",
   "confirmed",
   "on_the_way",
   "in_progress",
@@ -138,6 +139,7 @@ export function DriverBookingDetailView({
         );
 
   const stepLabels = [
+    { id: "pending", en: "Request submitted", ar: "تم إرسال الطلب", subEn: "Waiting for the workshop", subAr: "في انتظار رد الورشة" },
     {
       id: "confirmed",
       en: "Booking confirmed",
@@ -217,7 +219,9 @@ export function DriverBookingDetailView({
           ) : null}
         </div>
 
-        {booking.status === "cancelled" ? (
+        {booking.status === "rejected" ? (
+          <p className="rounded-2xl bg-[var(--status-critical-bg)] p-4 text-sm font-semibold text-[var(--status-critical-text)]">{isAr ? "الورشة رفضت الطلب." : "The workshop declined this request."}</p>
+        ) : booking.status === "cancelled" ? (
           <div className="rounded-2xl bg-[var(--status-critical-bg)] p-4 text-sm font-bold text-[var(--status-critical-text)]">
             {isAr
               ? `تم إلغاء هذا الحجز (${booking.cancelReason ?? "—"})`

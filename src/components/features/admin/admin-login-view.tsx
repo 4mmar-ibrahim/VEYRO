@@ -209,7 +209,7 @@ export function AdminLoginView({ locale, dict }: AdminLoginViewProps) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-md space-y-5 px-4 pb-14 pt-6 sm:px-6">
+      <main className="mx-auto mt-4 w-[calc(100%-2rem)] max-w-lg space-y-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] sm:mt-10 sm:p-9">
         {signedOut ? (
           <div className="flex items-center gap-2 rounded-2xl border border-[var(--status-healthy-border)] bg-[var(--status-healthy-bg)] px-4 py-3 text-sm font-medium text-[var(--status-healthy-text)]">
             <CheckCircle2 className="size-4 shrink-0" />
