@@ -21,7 +21,6 @@ import { useAuth } from "@/components/shared/auth-provider";
 import { useTheme } from "@/components/shared/theme-provider";
 import { Button } from "@/components/ui/button";
 import { VeyroLogo } from "@/components/shared/veyro-logo";
-import { PwaInstallSection } from "@/components/shared/pwa-install";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { getDefaultRouteForRole } from "@/lib/auth/permissions";
 import type { Locale } from "@/types/veyro";
@@ -420,9 +419,6 @@ export function DevEntryView({ locale }: DevEntryViewProps) {
             </div>
           </div>
         </main>
-        <div className="mx-auto mt-5 w-full max-w-2xl px-2">
-          <PwaInstallSection locale={locale} />
-        </div>
       </div>
     </div>
   );

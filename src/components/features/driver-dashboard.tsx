@@ -25,7 +25,6 @@ import {
 } from "lucide-react";
 import { DriverHeroCarScene } from "@/components/features/driver-hero-car-scene";
 import { NearbyServiceFinder } from "@/components/features/nearby-service-finder";
-import { PwaInstallSection } from "@/components/shared/pwa-install";
 import { useAuth } from "@/components/shared/auth-provider";
 import { LoadingState } from "@/components/shared/states";
 import {
@@ -570,7 +569,6 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
       </section>
 
       <NearbyServiceFinder locale={locale} compact />
-      <PwaInstallSection locale={locale} />
 
       {/* More Sheet Modal (Matches Figma Dashboard-3.png) */}
       <Dialog open={moreOpen} onOpenChange={setMoreOpen}>
