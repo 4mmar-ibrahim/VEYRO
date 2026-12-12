@@ -42,7 +42,7 @@ import {
 import { bookingStatusLabel } from "@/lib/data/booking-status";
 import { isApiMode } from "@/lib/data/repository-mode";
 import { DataLayerError } from "@/lib/data/rules";
-import { driverService } from "@/lib/data/services";
+import { driverService, publicServicesService } from "@/lib/data/services";
 import type {
   ConsumerBookingRecord,
   ConsumerServicePackage,
@@ -118,6 +118,7 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
 
   const [loading, setLoading] = React.useState(true);
   const [packages, setPackages] = React.useState<ConsumerServicePackage[]>([]);
+  const [serviceDirectoryFailed, setServiceDirectoryFailed] = React.useState(false);
   const [upcomingBooking, setUpcomingBooking] =
     React.useState<ConsumerBookingRecord | null>(null);
   const [activeVehicle, setActiveVehicle] =
@@ -134,9 +135,11 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
       void Promise.all([
         driverService.getWorkspace(),
         consumerBookingService.listForCurrentDriver().catch(() => []),
-      ]).then(([ws, bookings]) => {
+        publicServicesService.listPublishedServices().catch(() => null),
+      ]).then(([ws, bookings, directory]) => {
           if (!active) return;
-          setPackages([]);
+          setPackages(directory?.services.slice(0, 4).map(publicServicesService.toBookingOption) ?? []);
+          setServiceDirectoryFailed(!directory);
           setUpcomingBooking(bookings.find((booking) => !["completed", "cancelled", "rejected"].includes(booking.status)) ?? null);
           const activeVeh =
             ws.vehicles.find((v) => v.id === ws.activeVehicleId) ??
@@ -502,13 +505,20 @@ export function DriverDashboard({ locale }: DriverDashboardProps) {
             {isAr ? "الخدمات الشائعة" : "Popular Services"}
           </h2>
           <Link
-            href={`/${locale}/driver/bookings/new`}
+            href={`/${locale}/driver/workshops`}
             className="text-xs font-bold text-[var(--brand-primary)] hover:underline"
           >
             {isAr ? "عرض الكل" : "See all"}
           </Link>
         </div>
 
+        {apiMode && !loading && packages.length === 0 ? (
+          <p className="text-sm text-[var(--text-muted)]">
+            {serviceDirectoryFailed
+              ? (isAr ? "تعذر تحميل الخدمات. افتح الدليل وحاول مرة تانية." : "Could not load services. Open the directory to try again.")
+              : (isAr ? "مفيش خدمات منشورة متاحة للحجز حالياً." : "No published services are available for booking yet.")}
+          </p>
+        ) : null}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           {packages.map((pkg) => {
             const theme =

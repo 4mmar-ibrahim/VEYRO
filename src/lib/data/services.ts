@@ -6064,6 +6064,17 @@ export const adminService = {
 };
 
 export const publicServicesService = {
+  toBookingOption(item: PublicServiceListing) {
+    return {
+      id: item.id,
+      title: item.titleSnapshot,
+      subtitle: item.providerProfile.workshopName,
+      fromPriceEgp: item.priceEgpSnapshot,
+      estimatedMinutes: item.estimatedMinutesSnapshot,
+      imageUrl: "/images/vehicles/service-car.png",
+      categoryId: item.categoryIdSnapshot,
+    };
+  },
   async listPublishedServices(
     filters?: PublicServiceFilters,
   ): Promise<PublicServicesDirectoryData> {

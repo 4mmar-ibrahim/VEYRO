@@ -186,17 +186,6 @@ export class DriverService {
     const settings = await this.prisma.platformSetting.findFirst();
     const maxVehicles = settings?.maxVehiclesPerDriver ?? 5;
 
-    const existingOwned = await this.prisma.vehicle.findMany({
-      where: { ownerUserId: actor.id },
-      select: { id: true },
-    });
-    if (existingOwned.length >= maxVehicles) {
-      throw new ConflictException({
-        error: "VEHICLE_LIMIT_REACHED",
-        message: `Vehicle limit reached (${maxVehicles} max per driver under platform settings).`,
-      });
-    }
-
     const vinKey = this.configService.get("VIN_ENCRYPTION_KEY", { infer: true });
     const rawVin = dto.vin ?? dto.vinMasked;
     const { vinMasked, vinEncrypted } = processVinInput(rawVin, vinKey);
@@ -206,6 +195,19 @@ export class DriverService {
     const makeModel = `${make} ${model}`.trim();
 
     const created = await this.prisma.$transaction(async (tx) => {
+      await this.lockGarage(tx, actor.id);
+      const existingOwned = await tx.vehicle.findMany({
+        where: { ownerUserId: actor.id },
+      });
+      if (existingOwned.length >= maxVehicles) {
+        throw new ConflictException({
+          error: "VEHICLE_LIMIT_REACHED",
+          message: `Vehicle limit reached (${maxVehicles} max per driver under platform settings).`,
+        });
+      }
+
+      this.assertUniqueVehicle(dto, existingOwned);
+
       const vehicle = await tx.vehicle.create({
         data: {
           ownerUserId: actor.id,
@@ -264,21 +266,27 @@ export class DriverService {
     vehicleId: string,
     dto: CreateOrUpdateVehicleDto,
   ) {
-    const existing = await this.requireOwnedVehicle(actor, vehicleId);
-    const vinKey = this.configService.get("VIN_ENCRYPTION_KEY", { infer: true });
-    const rawVin = dto.vin ?? dto.vinMasked;
-    const { vinMasked, vinEncrypted } = processVinInput(
-      rawVin,
-      vinKey,
-      existing.vinMasked,
-      existing.vinEncrypted,
-    );
-
-    const make = dto.make.trim();
-    const model = dto.model.trim();
-    const makeModel = `${make} ${model}`.trim();
-
     const updated = await this.prisma.$transaction(async (tx) => {
+      await this.lockGarage(tx, actor.id);
+      const existing = await this.requireOwnedVehicle(actor, vehicleId, tx);
+      const otherVehicles = await tx.vehicle.findMany({
+        where: { ownerUserId: actor.id, id: { not: existing.id } },
+      });
+      this.assertUniqueVehicle(dto, otherVehicles, existing);
+
+      const vinKey = this.configService.get("VIN_ENCRYPTION_KEY", { infer: true });
+      const rawVin = dto.vin ?? dto.vinMasked;
+      const { vinMasked, vinEncrypted } = processVinInput(
+        rawVin,
+        vinKey,
+        existing.vinMasked,
+        existing.vinEncrypted,
+      );
+
+      const make = dto.make.trim();
+      const model = dto.model.trim();
+      const makeModel = `${make} ${model}`.trim();
+
       const vehicle = await tx.vehicle.update({
         where: { id: existing.id },
         data: {
@@ -324,9 +332,9 @@ export class DriverService {
   }
 
   async setActiveVehicle(actor: AuthenticatedAccount, vehicleId: string) {
-    const vehicle = await this.requireOwnedVehicle(actor, vehicleId);
-
     await this.prisma.$transaction(async (tx) => {
+      await this.lockGarage(tx, actor.id);
+      const vehicle = await this.requireOwnedVehicle(actor, vehicleId, tx);
       await tx.user.update({
         where: { id: actor.id },
         data: { activeVehicleId: vehicle.id },
@@ -345,13 +353,13 @@ export class DriverService {
       });
     });
 
-    return { activeVehicleId: vehicle.id };
+    return { activeVehicleId: vehicleId };
   }
 
   async removeVehicle(actor: AuthenticatedAccount, vehicleId: string) {
-    const vehicle = await this.requireOwnedVehicle(actor, vehicleId);
-
     return this.prisma.$transaction(async (tx) => {
+      await this.lockGarage(tx, actor.id);
+      const vehicle = await this.requireOwnedVehicle(actor, vehicleId, tx);
       const [removedScanCount, removedMaintenanceRecordCount, removedMaintenanceReminderCount] =
         await Promise.all([
           tx.diagnosticScan.count({
@@ -365,6 +373,13 @@ export class DriverService {
           }),
         ]);
 
+      await tx.consumerBooking.updateMany({
+        where: { vehicleId: vehicle.id, vehicleLabelSnapshot: null },
+        data: {
+          vehicleLabelSnapshot: [vehicle.make, vehicle.model, vehicle.year].join(" "),
+          plateNumberSnapshot: vehicle.plateNumber,
+        },
+      });
       await tx.vehicle.delete({
         where: { id: vehicle.id },
       });
@@ -1088,11 +1103,53 @@ export class DriverService {
     };
   }
 
+  private async lockGarage(tx: Prisma.TransactionClient, ownerId: string) {
+    await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${ownerId} FOR UPDATE`;
+  }
+
+  private assertUniqueVehicle(
+    dto: CreateOrUpdateVehicleDto,
+    vehicles: Vehicle[],
+    previous?: Vehicle,
+  ) {
+    const normalize = (value?: string | null) => (value ?? "").normalize("NFKC")
+      .trim().toLowerCase().replace(/\s+/g, " ");
+    const normalizePlate = (value?: string | null) => normalize(value)
+      .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
+      .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
+      .replace(/[^\p{L}\p{N}]/gu, "");
+    const plate = normalizePlate(dto.plateNumber);
+
+    const matchesIdentity = (vehicle: Vehicle) => {
+      const existingPlate = normalizePlate(vehicle.plateNumber);
+      if (plate || existingPlate) return Boolean(plate && plate === existingPlate);
+      return vehicle.year === dto.year
+        && normalize(vehicle.make) === normalize(dto.make)
+        && normalize(vehicle.model) === normalize(dto.model)
+        && normalize(vehicle.trim) === normalize(dto.trim);
+    };
+    // Legacy duplicates can still be edited if their identification stays the same.
+    if (previous && matchesIdentity(previous)) return;
+    const duplicate = vehicles.some(matchesIdentity);
+    if (duplicate) {
+      const en = "This vehicle is already in your garage. Edit the existing vehicle or enter a different plate.";
+      throw new ConflictException({
+        error: "VEHICLE_DUPLICATE",
+        message: en,
+        localizedMessage: {
+          en,
+          ar: "العربية دي موجودة بالفعل في الجراج. عدّل بياناتها أو أدخل رقم لوحة مختلف.",
+        },
+      });
+    }
+  }
+
   private async requireOwnedVehicle(
     actor: AuthenticatedAccount,
     vehicleId: string,
+    db: Prisma.TransactionClient = this.prisma,
   ): Promise<Vehicle> {
-    const vehicle = await this.prisma.vehicle.findUnique({
+    const vehicle = await db.vehicle.findUnique({
       where: { id: vehicleId },
     });
     if (!vehicle) {

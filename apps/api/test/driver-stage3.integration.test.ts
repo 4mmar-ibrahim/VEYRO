@@ -128,6 +128,36 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     assert.equal(vehicle.vinMasked, "1HGC-****-4352");
     assert.equal(vehicle.vinEncrypted, undefined);
 
+    const addSimilarVehicle = (plateNumber: string, method = "POST", id = "") =>
+      fetch(`${baseUrl}/driver/vehicles${id ? "/" + id : ""}`, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${drv1.accessToken}`,
+        },
+        body: JSON.stringify({
+          make: "Kia", model: "Cerato", year: 2021, plateNumber,
+          mileageKm: 28000, fuelType: { en: "Gasoline", ar: "بنزين" },
+          obdPaired: false, setAsActive: false,
+        }),
+      });
+    const concurrentAdds = await Promise.all([
+      addSimilarVehicle("VYR-193"),
+      addSimilarVehicle("vyr ١٩٣"),
+    ]);
+    assert.deepEqual(concurrentAdds.map((response) => response.status).sort(), [201, 409]);
+    const duplicate = concurrentAdds.find((response) => response.status === 409)!;
+    assert.equal((await duplicate.json()).error, "VEHICLE_DUPLICATE");
+    const similar = await addSimilarVehicle("VYR-194");
+    assert.equal(similar.status, 201);
+    const similarVehicle = await similar.json() as { id: string };
+    assert.equal((await addSimilarVehicle("VYR-193", "PATCH", similarVehicle.id)).status, 409);
+    for (const response of [similarVehicle, await concurrentAdds.find((result) => result.status === 201)!.json() as { id: string }]) {
+      assert.equal((await fetch(`${baseUrl}/driver/vehicles/${response.id}`, {
+        method: "DELETE", headers: { Authorization: `Bearer ${drv1.accessToken}` },
+      })).status, 200);
+    }
+
     const registrationPath = `${baseUrl}/driver/vehicles/${vehicle.id}/registration`;
     const registration = { number: "QA license رقم", authority: "مرور القاهرة", issuedOn: "2026-01-02", expiresOn: "2027-01-02" };
     const accessRegistration = (token: string, method = "GET", body?: object) =>
@@ -303,6 +333,16 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
       }),
     });
 
+    const retainedBooking = await prisma.consumerBooking.create({
+      data: {
+        bookingNumber: `#GARAGE-${vehicle.id}`, driverUserId: drv1.user.id,
+        vehicleId: vehicle.id, vehicleLabelSnapshot: "Test vehicle",
+        serviceTitleEn: "Inspection", serviceTitleAr: "فحص",
+        mechanicNameEn: "Workshop", mechanicNameAr: "ورشة",
+        scheduledDateIso: "2026-12-20", scheduledTimeSlot: "09:00",
+        addressText: "Workshop", basePriceEgp: 100, totalEgp: 150,
+      },
+    });
     const delRes = await fetch(`${baseUrl}/driver/vehicles/${vehicle.id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${drv1.accessToken}` },
@@ -321,6 +361,9 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     assert.equal(delBody.removedMaintenanceReminderCount, 1);
     assert.equal(delBody.nextActiveVehicleId, vehicle2.id);
     assert.equal(await prisma.vehicleRegistration.findUnique({ where: { vehicleId: vehicle.id } }), null);
+    const savedBooking = await prisma.consumerBooking.findUniqueOrThrow({ where: { id: retainedBooking.id } });
+    assert.equal(savedBooking.vehicleId, null);
+    assert.equal(savedBooking.vehicleLabelSnapshot, "Test vehicle");
   });
 
   it("validates scan payloads, rejects invalid/oversized inputs, enforces idempotency, separates verification status, and prevents ownership tampering", async () => {

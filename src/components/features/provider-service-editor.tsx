@@ -187,9 +187,9 @@ function buildInitialCreateForm(workspace: ProviderWorkspaceData): ServiceFormSt
   const { profile, categories } = workspace;
   const preferredCat =
     profile.primaryCategoryId &&
-    categories.some((c) => c.id === profile.primaryCategoryId)
+    categories.some((c) => c.active && c.id === profile.primaryCategoryId)
       ? profile.primaryCategoryId
-      : (categories[0]?.id ?? "");
+      : (categories.find((c) => c.active)?.id ?? "");
 
   return {
     ...EMPTY_FORM,
@@ -452,7 +452,7 @@ export function ProviderServiceEditor({
   const validateForm = (): boolean => {
     const nextErrors: FieldErrors<EditorField> = {};
 
-    if (!form.categoryId.trim()) {
+    if (!categories.some((category) => category.active && category.id === form.categoryId)) {
       nextErrors.categoryId = dict.provider.serviceEditor.validation.categoryRequired;
     }
 
@@ -739,6 +739,7 @@ export function ProviderServiceEditor({
   }
 
   const isOnboardingApproved = profile.onboardingStatus === "approved";
+  const activeCategories = categories.filter((category) => category.active);
   const isSuspended = service?.status === "suspended";
   const isEditingPublished =
     service?.status === "published" && Boolean(approvedRevision);
@@ -1013,6 +1014,7 @@ export function ProviderServiceEditor({
             <Select
               value={form.categoryId}
               onValueChange={(value) => updateField("categoryId", value)}
+              disabled={activeCategories.length === 0}
             >
               <SelectTrigger id="service-category">
                 <SelectValue
@@ -1022,13 +1024,18 @@ export function ProviderServiceEditor({
                 />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((cat) => (
+                {activeCategories.map((cat) => (
                   <SelectItem key={cat.id} value={cat.id}>
                     {cat.name[locale]}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
+            {activeCategories.length === 0 ? (
+              <p className="text-sm text-[var(--text-muted)]">
+                {locale === "ar" ? "مفيش تصنيفات متاحة حالياً. تواصل مع الإدارة لتفعيل تصنيف قبل حفظ الخدمة." : "No categories are available. Ask an administrator to enable one before saving a service."}
+              </p>
+            ) : null}
           </FormField>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -1490,7 +1497,7 @@ export function ProviderServiceEditor({
             <Button
               type="button"
               variant="secondary"
-              disabled={savingDraft || submittingReview}
+              disabled={savingDraft || submittingReview || activeCategories.length === 0}
               onClick={() => void handleSaveDraft()}
             >
               <Save className="size-4" />
@@ -1510,6 +1517,7 @@ export function ProviderServiceEditor({
               disabled={
                 savingDraft ||
                 submittingReview ||
+                activeCategories.length === 0 ||
                 !isOnboardingApproved ||
                 isSuspended
               }

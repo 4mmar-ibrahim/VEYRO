@@ -314,15 +314,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
         setVehicles(ws.vehicles);
         const combinedServices: ConsumerServicePackage[] = [
           ...pkgs,
-          ...(apiMode ? pubDir.services : pubDir.services.slice(0, 4)).map((item) => ({
-            id: item.id,
-            title: item.titleSnapshot,
-            subtitle: item.providerProfile.workshopName,
-            fromPriceEgp: item.priceEgpSnapshot,
-            estimatedMinutes: item.estimatedMinutesSnapshot,
-            imageUrl: "/images/vehicles/service-car.png",
-            categoryId: item.categoryIdSnapshot,
-          })),
+          ...(apiMode ? pubDir.services : pubDir.services.slice(0, 4)).map(publicServicesService.toBookingOption),
         ];
         setServiceOptions(combinedServices);
         const sortedMechs = sortMechanicsByDistance(mechs, DEFAULT_USER_LOCATION);
@@ -338,11 +330,9 @@ export function BookingWizard({ locale }: BookingWizardProps) {
           "";
         setSelectedVehicleId(initVeh);
 
-        const initSvc =
-          (preselectedServiceId &&
-            combinedServices.find((s) => s.id === preselectedServiceId)?.id) ||
-          combinedServices[0]?.id ||
-          "";
+        const initSvc = preselectedServiceId
+          ? (combinedServices.find((s) => s.id === preselectedServiceId)?.id ?? "")
+          : (combinedServices[0]?.id ?? "");
         setSelectedServiceId(initSvc);
 
         const initMech =
@@ -618,9 +608,14 @@ export function BookingWizard({ locale }: BookingWizardProps) {
       {/* STEP 1: VEHICLE SELECTION */}
       {step === 1 ? (
         <div className="min-w-0 space-y-4">
-          <h1 className="text-xl font-extrabold sm:text-2xl">
-            {isAr ? "اختر سيارتك" : "Choose your vehicle"}
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-xl font-extrabold sm:text-2xl">
+              {isAr ? "اختر سيارتك" : "Choose your vehicle"}
+            </h1>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/${locale}/driver/vehicles`}>{isAr ? "إدارة العربيات" : "Manage vehicles"}</Link>
+            </Button>
+          </div>
 
           <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {vehicles.map((veh) => {
@@ -706,6 +701,20 @@ export function BookingWizard({ locale }: BookingWizardProps) {
             </p>
           </div>
 
+          {preselectedServiceId && serviceOptions.length > 0 &&
+          !serviceOptions.some((service) => service.id === preselectedServiceId) ? (
+            <p role="status" className="text-sm text-[var(--text-muted)]">
+              {isAr ? "الخدمة اللي فتحتها غير متاحة للحجز حالياً. اختار خدمة من القائمة." : "The requested service is unavailable. Choose another service from the list."}
+            </p>
+          ) : null}
+          {serviceOptions.length === 0 ? (
+            <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p>{isAr ? "مفيش خدمات منشورة متاحة للحجز حالياً. الخدمات بتظهر بعد مراجعتها ونشرها من مراكز الخدمة." : "No published services are available for booking yet. Services appear after review and publication by a workshop."}</p>
+              <Button asChild variant="secondary">
+                <Link href={`/${locale}/driver/workshops`}>{isAr ? "دليل مراكز الخدمة" : "Workshop directory"}</Link>
+              </Button>
+            </div>
+          ) : null}
           <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {serviceOptions.map((svc) => {
               const active = svc.id === selectedServiceId;
@@ -713,6 +722,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
                 <button
                   key={svc.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedServiceId(svc.id)}
                   className={`flex h-full w-full min-w-0 cursor-pointer flex-col justify-between gap-2.5 rounded-2xl border p-3 text-start transition-all sm:p-3.5 ${
                     active
@@ -755,7 +765,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
             })}
           </div>
 
-          <Button
+          {serviceOptions.length > 0 ? <Button
             type="button"
             disabled={!selectedServiceId}
             onClick={() => setStep(3)}
@@ -763,7 +773,7 @@ export function BookingWizard({ locale }: BookingWizardProps) {
           >
             <span>{isAr ? "متابعة" : "Continue"}</span>
             <ForwardArrow className="size-4" />
-          </Button>
+          </Button> : null}
         </div>
       ) : null}
 

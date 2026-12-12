@@ -524,7 +524,9 @@ model ConsumerBooking {
   id                String                @id @default(cuid())
   bookingNumber     String                @unique
   driverUserId      String
-  vehicleId         String
+  vehicleId         String?
+  vehicleLabelSnapshot String?
+  plateNumberSnapshot String?
   serviceId         String?
   providerProfileId String?
   serviceTitleEn    String
@@ -552,7 +554,7 @@ model ConsumerBooking {
   updatedAt         DateTime              @updatedAt
 
   driver          User             @relation(fields: [driverUserId], references: [id], onDelete: Cascade)
-  vehicle         Vehicle          @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicle         Vehicle?         @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
   service         ProviderService? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
   providerProfile ProviderProfile? @relation(fields: [providerProfileId], references: [id], onDelete: SetNull)
 

@@ -524,7 +524,7 @@ export function ProviderWorkshopFormFields({
             <Select
               value={values.primaryCategoryId}
               onValueChange={(next) => onChange("primaryCategoryId", next)}
-              disabled={disabled}
+              disabled={disabled || !categories.some((category) => category.active)}
             >
               <SelectTrigger
                 id={FIELD_INPUT_IDS.primaryCategoryId}
@@ -538,13 +538,18 @@ export function ProviderWorkshopFormFields({
                 <SelectValue placeholder={f.selectCategoryPlaceholder} />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((cat) => (
+                {categories.filter((cat) => cat.active).map((cat) => (
                   <SelectItem key={cat.id} value={cat.id}>
                     {cat.name[locale]}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
+            {!categories.some((category) => category.active) ? (
+              <p className="text-sm text-[var(--text-muted)]">
+                {locale === "ar" ? "مفيش تصنيفات متاحة حالياً. تواصل مع الإدارة لتفعيل تصنيف للمركز." : "No categories are available. Ask an administrator to enable a workshop category."}
+              </p>
+            ) : null}
           </FormField>
 
           <div className="grid gap-4 sm:grid-cols-2">
