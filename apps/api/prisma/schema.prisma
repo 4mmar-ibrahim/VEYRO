@@ -130,6 +130,8 @@ model User {
   savedAddresses       SavedAddress[]
   bookingNotifications BookingNotification[]
   bookingMessages      BookingMessage[]
+  supportThread        SupportThread?
+  supportMessages      SupportMessage[]
   passwordReset        PasswordReset?
   id                   String                @id @default(cuid())
   role                 UserRole              @default(driver)
@@ -694,4 +696,27 @@ model CustomExpenseCategory {
   expenses VehicleExpense[]
 
   @@unique([ownerUserId, normalizedName])
+}
+
+model SupportThread {
+  customerId String @id
+  updatedAt DateTime @default(now())
+  customer User @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  messages SupportMessage[]
+
+  @@index([updatedAt, customerId])
+}
+
+model SupportMessage {
+  id Int @id @default(autoincrement())
+  customerId String
+  senderId String?
+  fromSupport Boolean
+  text String @db.VarChar(2000)
+  createdAt DateTime @default(now())
+  thread SupportThread @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  sender User? @relation(fields: [senderId], references: [id], onDelete: SetNull)
+
+  @@index([customerId, id])
+  @@index([senderId])
 }

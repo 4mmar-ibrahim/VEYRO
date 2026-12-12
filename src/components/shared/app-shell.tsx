@@ -15,6 +15,7 @@ import {
   ClipboardCheck,
   Crown,
   FileSpreadsheet,
+  Headset,
   Home,
   LayoutDashboard,
   LogOut,
@@ -60,6 +61,7 @@ export type NavIconName =
   | "shield"
   | "clipboard"
   | "building"
+  | "support"
   | "crown";
 
 const ICONS: Record<NavIconName, LucideIcon> = {
@@ -75,6 +77,7 @@ const ICONS: Record<NavIconName, LucideIcon> = {
   shield: ShieldCheck,
   clipboard: ClipboardCheck,
   building: Building2,
+  support: Headset,
   crown: Crown,
 };
 

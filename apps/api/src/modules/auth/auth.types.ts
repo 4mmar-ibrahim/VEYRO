@@ -18,6 +18,7 @@ export type Permission =
   | "admin:manage_operations"
   | "admin:manage_knowledge"
   | "admin:manage_bookings"
+  | "admin:manage_support"
   | "owner:manage_roles"
   | "owner:manage_settings";
 
@@ -33,6 +34,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
     "admin:manage_operations",
     "admin:manage_knowledge",
     "admin:manage_bookings",
+    "admin:manage_support",
   ],
   owner: [
     "admin:read_ops",
@@ -43,6 +45,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, readonly Permission[]> = {
     "admin:manage_operations",
     "admin:manage_knowledge",
     "admin:manage_bookings",
+    "admin:manage_support",
     "owner:manage_roles",
     "owner:manage_settings",
   ],

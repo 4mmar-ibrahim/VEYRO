@@ -68,6 +68,13 @@ export default async function AdminLayout({
       status: "available",
     },
     {
+      id: "support",
+      label: locale === "ar" ? "الدعم البشري" : "Human support",
+      href: `/${locale}/admin/support`,
+      icon: "support",
+      status: "available",
+    },
+    {
       id: "categories",
       label: dict.admin.nav.categories,
       href: `/${locale}/admin/categories`,

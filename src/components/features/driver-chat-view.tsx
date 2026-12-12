@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { useFeedback } from "@/components/shared/feedback-provider";
+import { SupportConversation } from "@/components/features/support-conversation";
 import { LoadingState } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -199,6 +200,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
   const scanParam = searchParams.get("scanId");
 
   const [loading, setLoading] = React.useState(true);
+  const [chatMode, setChatMode] = React.useState<"assistant" | "support">("assistant");
   const [threads, setThreads] = React.useState<ChatThreadRecord[]>([]);
   const [activeThreadId, setActiveThreadId] = React.useState<string>("");
   const [draft, setDraft] = React.useState("");
@@ -488,8 +490,29 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
     }
   }, [apiMessages.length, sending, failedAttempt]);
 
+  const chatSelector = apiMode && (
+    <div className="flex flex-wrap items-center gap-2">
+      <label htmlFor="chat-mode" className="text-sm font-bold">{isAr ? "نوع المحادثة" : "Chat with"}</label>
+      <Select value={chatMode} onValueChange={(value) => setChatMode(value === "support" ? "support" : "assistant")}>
+        <SelectTrigger id="chat-mode" className="w-auto min-w-40"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="assistant">{isAr ? "المساعد الذكي" : "AI assistant"}</SelectItem>
+          <SelectItem value="support">{isAr ? "الدعم البشري" : "Human support"}</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+
+  if (apiMode && chatMode === "support") {
+    return <div className="space-y-3">
+      {chatSelector}
+      <h1 className="flex items-center gap-2 text-lg font-extrabold"><Headset className="size-5" aria-hidden />{isAr ? "فريق دعم VEYRO" : "VEYRO support team"}</h1>
+      <SupportConversation path="/driver/support/messages" locale={locale} />
+    </div>;
+  }
+
   if (loading) {
-    return <LoadingState rows={5} />;
+    return <div className="space-y-3">{chatSelector}<LoadingState rows={5} /></div>;
   }
 
   // API Mode View: Direct Authenticated AI Assistant Gateway + Verified Scan Context
@@ -501,6 +524,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
 
     return (
       <div className="space-y-3 sm:space-y-5">
+        {chatSelector}
         {/* Governance or Upstream Configuration Notices */}
         {governanceBlocked ? (
           <div
@@ -549,7 +573,7 @@ export function DriverChatView({ locale }: DriverChatViewProps) {
           </div>
         ) : null}
 
-        <section aria-labelledby="veyro-assistant-heading" className="flex h-[calc(100dvh-var(--veyro-dock-offset)-10.25rem)] min-h-[22rem] max-h-[780px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] sm:rounded-3xl lg:h-[calc(100dvh-9rem)]">
+        <section aria-labelledby="veyro-assistant-heading" className="flex h-[calc(100dvh-var(--veyro-dock-offset)-13.25rem)] min-h-[19rem] max-h-[780px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] sm:rounded-3xl lg:h-[calc(100dvh-12rem)]">
           <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[var(--border-subtle)] px-3 py-2.5 sm:px-5 sm:py-3">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white">

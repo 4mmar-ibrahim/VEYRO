@@ -15,6 +15,7 @@ import { DriverModule } from "./modules/driver/driver.module";
 import { ProviderModule } from "./modules/provider/provider.module";
 import { PublicDirectoryModule } from "./modules/public-directory/public-directory.module";
 import { PrismaModule } from "./prisma/prisma.module";
+import { SupportModule } from "./modules/support/support.module";
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { PrismaModule } from "./prisma/prisma.module";
     AdminModule,
     PublicDirectoryModule,
     AuditModule,
+    SupportModule,
   ],
   providers: [
     {
