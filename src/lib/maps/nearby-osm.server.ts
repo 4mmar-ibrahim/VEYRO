@@ -1,3 +1,4 @@
+import egyptPlaces from "./data/egypt-nearby.json";
 import type { GeoCoordinates } from "./google-maps";
 import type { NearbyCategory, NearbyService } from "./nearby-services";
 
@@ -18,25 +19,40 @@ function finite(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-export async function searchNearbyOsm(origin: GeoCoordinates, category: NearbyCategory, locale: string, signal: AbortSignal) {
-  const radius = category === "rest_stops" ? 25000 : 12000;
-  // Round the query origin for reuse. Routing still starts at the exact selected point.
+function isEgyptRegion({ lat, lng }: GeoCoordinates) {
+  return lat >= 21.7 && lat <= 31.8 && lng >= 24.6 && lng <= 37.1;
+}
+
+async function readPlaces(origin: GeoCoordinates, category: NearbyCategory, radius: number, signal: AbortSignal) {
+  const endpoint = process.env.OSM_OVERPASS_URL;
+  if (!endpoint && isEgyptRegion(origin)) return egyptPlaces[category] as Element[];
+
+  // Round only the Overpass query origin, so nearby requests can reuse its response.
   const area = `(around:${radius},${origin.lat.toFixed(2)},${origin.lng.toFixed(2)})`;
   const query = `[out:json][timeout:8];(${filters[category].map((filter) => `nwr${filter}${area};`).join("")});out center;`;
-  const overpass = new URL(process.env.OSM_OVERPASS_URL || "https://overpass.private.coffee/api/interpreter");
+  const overpass = new URL(endpoint || "https://overpass.private.coffee/api/interpreter");
   overpass.searchParams.set("data", query);
   const options = { headers, signal, next: { revalidate: 600 } };
   const response = await fetch(overpass, options);
   if (!response.ok) throw new Error("Nearby places unavailable");
   const data = await response.json() as { elements?: Element[]; remark?: string };
   if (!Array.isArray(data.elements) || data.remark) throw new Error("Incomplete nearby search");
+  return data.elements;
+}
 
-  const candidates = data.elements.flatMap((element): NearbyService[] => {
+export async function searchNearbyOsm(origin: GeoCoordinates, category: NearbyCategory, locale: string, signal: AbortSignal) {
+  const radius = category === "rest_stops" ? 25000 : 12000;
+  const elements = await readPlaces(origin, category, radius, signal);
+  const genericNames = {
+    gas_stations: locale === "ar" ? "محطة وقود بدون اسم" : "Unnamed gas station",
+    mechanics: locale === "ar" ? "ورشة بدون اسم" : "Unnamed repair shop",
+    rest_stops: locale === "ar" ? "استراحة بدون اسم" : "Unnamed rest stop",
+  };
+  const candidates = elements.flatMap((element): NearbyService[] => {
     const coords = element.center ?? element;
     const tags = element.tags;
     if (!tags || !finite(coords.lat) || !finite(coords.lon)) return [];
-    const name = tags[`name:${locale}`] || tags.name || tags.brand || tags.operator;
-    if (!name) return [];
+    const name = tags[`name:${locale}`] || tags.name || tags.brand || tags.operator || genericNames[category];
     return [{
       id: `osm:${element.type}:${element.id}`, name,
       coordinates: { lat: coords.lat, lng: coords.lon },
@@ -50,7 +66,8 @@ export async function searchNearbyOsm(origin: GeoCoordinates, category: NearbyCa
     coordinates.lat - origin.lat,
     (coordinates.lng - origin.lng) * Math.cos(origin.lat * Math.PI / 180),
   );
-  const places = candidates.sort((a, b) => proximity(a) - proximity(b)).slice(0, 25);
+  const places = candidates.filter((place) => proximity(place) * 111195 <= radius)
+    .sort((a, b) => proximity(a) - proximity(b)).slice(0, 25);
   if (!places.length) return places;
   try {
     const positions = [origin, ...places.map((place) => place.coordinates)];
