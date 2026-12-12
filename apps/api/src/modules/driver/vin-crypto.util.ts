@@ -28,12 +28,15 @@ export function maskVin(rawVin: string): string {
 }
 
 export function encryptVin(rawVin: string, encryptionSecret: string): string {
-  const normalized = rawVin.trim().toUpperCase();
+  return encryptPrivateText(rawVin.trim().toUpperCase(), encryptionSecret);
+}
+
+export function encryptPrivateText(value: string, encryptionSecret: string): string {
   const key = deriveKey32Bytes(encryptionSecret);
   const iv = randomBytes(IV_BYTES);
   const cipher = createCipheriv(CIPHER_ALGORITHM, key, iv);
   const encrypted = Buffer.concat([
-    cipher.update(normalized, "utf8"),
+    cipher.update(value, "utf8"),
     cipher.final(),
   ]);
   const authTag = cipher.getAuthTag();
@@ -44,6 +47,10 @@ export function decryptVin(
   payload: string,
   encryptionSecret: string,
 ): string {
+  return decryptPrivateText(payload, encryptionSecret);
+}
+
+export function decryptPrivateText(payload: string, encryptionSecret: string): string {
   const parts = payload.split(":");
   if (parts.length !== 4 || parts[0] !== "v1") {
     throw new Error("Unsupported encrypted VIN envelope format.");

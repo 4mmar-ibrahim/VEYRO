@@ -169,6 +169,12 @@ model User {
   auditEvents          AuditEvent[]
 }
 
+model VehicleRegistration {
+  vehicleId String @id
+  encryptedData String
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
 model UserSession {
   id                String    @id @default(cuid())
   userId            String
@@ -226,6 +232,7 @@ model Vehicle {
   maintenanceReminders MaintenanceReminder[]
   bookings             ConsumerBooking[]
   expenses             VehicleExpense[]
+  registration         VehicleRegistration?
 
   @@index([ownerUserId])
 }

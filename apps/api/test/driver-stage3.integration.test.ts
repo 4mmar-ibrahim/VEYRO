@@ -128,6 +128,36 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     assert.equal(vehicle.vinMasked, "1HGC-****-4352");
     assert.equal(vehicle.vinEncrypted, undefined);
 
+    const registrationPath = `${baseUrl}/driver/vehicles/${vehicle.id}/registration`;
+    const registration = { number: "QA license رقم", authority: "مرور القاهرة", issuedOn: "2026-01-02", expiresOn: "2027-01-02" };
+    const accessRegistration = (token: string, method = "GET", body?: object) =>
+      fetch(registrationPath, {
+        method, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    assert.deepEqual(await (await accessRegistration(drv1.accessToken)).json(), { registration: null });
+    assert.equal((await accessRegistration(drv1.accessToken, "PUT", { ...registration, expiresOn: "2027-02-30" })).status, 400);
+    assert.equal((await accessRegistration(drv1.accessToken, "PUT", { ...registration, expiresOn: "2025-01-02" })).status, 400);
+    assert.equal((await accessRegistration(drv1.accessToken, "PUT", registration)).status, 200);
+    const savedRegistration = await accessRegistration(drv1.accessToken);
+    assert.equal(savedRegistration.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await savedRegistration.json(), { registration });
+    const encryptedRegistration = await prisma.vehicleRegistration.findUniqueOrThrow({ where: { vehicleId: vehicle.id } });
+    assert.ok(encryptedRegistration.encryptedData.startsWith("v1:"));
+    assert.equal(encryptedRegistration.encryptedData.includes(registration.number), false);
+    assert.equal((await accessRegistration(drv2.accessToken)).status, 404);
+    assert.equal((await accessRegistration(drv2.accessToken, "PUT", registration)).status, 404);
+    assert.equal((await accessRegistration(drv2.accessToken, "DELETE")).status, 404);
+    await prisma.user.update({ where: { id: drv2.user.id }, data: { role: "owner" } });
+    try {
+      assert.equal((await accessRegistration(drv2.accessToken)).status, 403);
+    } finally {
+      await prisma.user.update({ where: { id: drv2.user.id }, data: { role: "driver" } });
+    }
+    const details = await fetch(`${baseUrl}/driver/vehicles/${vehicle.id}`, { headers: { Authorization: `Bearer ${drv1.accessToken}` } });
+    assert.equal(details.status, 200);
+    assert.equal((await details.text()).includes(registration.number), false);
+
     const dbVehicle = await prisma.vehicle.findUnique({
       where: { id: vehicle.id },
     });
@@ -290,6 +320,7 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     assert.equal(delBody.removedMaintenanceRecordCount, 1);
     assert.equal(delBody.removedMaintenanceReminderCount, 1);
     assert.equal(delBody.nextActiveVehicleId, vehicle2.id);
+    assert.equal(await prisma.vehicleRegistration.findUnique({ where: { vehicleId: vehicle.id } }), null);
   });
 
   it("validates scan payloads, rejects invalid/oversized inputs, enforces idempotency, separates verification status, and prevents ownership tampering", async () => {

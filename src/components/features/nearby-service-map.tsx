@@ -7,6 +7,10 @@ import type { GeoCoordinates } from "@/lib/maps/google-maps";
 import type { NearbyService } from "@/lib/maps/nearby-services";
 import type { Locale } from "@/types/veyro";
 
+const originColor = "#216acc";
+const resultColor = "#be123c";
+const selectedRing = "#f59e0b";
+
 export function NearbyServiceMap({
   locale, origin, places, selected, onSelect,
 }: {
@@ -62,12 +66,13 @@ export function NearbyServiceMap({
     const start: [number, number] = [origin.lat, origin.lng];
     markers.clearLayers();
     pins.current.clear();
-    sdk.circleMarker(start, { radius: 7, color: "#fff", fillColor: "#216acc", fillOpacity: 1 }).addTo(markers);
+    sdk.circleMarker(start, { radius: 7, color: "#fff", fillColor: originColor, fillOpacity: 1 })
+      .bindTooltip(ar ? "نقطة البداية" : "Starting point").addTo(markers);
     const bounds = sdk.latLngBounds([start]);
     for (const place of places) {
       const point: [number, number] = [place.coordinates.lat, place.coordinates.lng];
       bounds.extend(point);
-      const pin = sdk.circleMarker(point, { radius: 8, color: "#fff", fillColor: "#be123c", fillOpacity: 1 }).addTo(markers);
+      const pin = sdk.circleMarker(point, { radius: 8, color: "#fff", fillColor: resultColor, fillOpacity: 1 }).addTo(markers);
       const label = document.createElement("span");
       label.textContent = place.name;
       pin.bindTooltip(label);
@@ -75,12 +80,12 @@ export function NearbyServiceMap({
       pins.current.set(place.id, pin);
     }
     map.current.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
-  }, [sdk, origin, places, onSelect]);
+  }, [ar, sdk, origin, places, onSelect]);
 
   React.useEffect(() => {
     for (const [id, pin] of pins.current) {
       pin.setRadius(id === selected ? 12 : 8);
-      pin.setStyle({ fillColor: id === selected ? "#1d4ed8" : "#be123c" });
+      pin.setStyle({ color: id === selected ? selectedRing : "#fff" });
       if (id === selected) pin.bringToFront();
     }
   }, [selected, sdk, origin, places, onSelect]);
@@ -90,6 +95,11 @@ export function NearbyServiceMap({
       {ar ? "تحميل الخريطة مش متاح حاليًا. تقدر تستخدم قائمة النتائج." : "The map could not load. You can still use the results list."}
     </p>}
     {!sdk && !error && <p role="status" className="p-3 text-sm">{ar ? "جاري تحميل الخريطة…" : "Loading map…"}</p>}
+    <ul aria-label={ar ? "مفتاح علامات الخريطة" : "Map legend"} className="flex flex-wrap gap-x-4 gap-y-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs font-medium text-[var(--text-primary)]">
+      <li className="flex items-center gap-2"><span aria-hidden className="size-3 rounded-full" style={{ backgroundColor: originColor }} />{ar ? "نقطة البداية" : "Starting point"}</li>
+      <li className="flex items-center gap-2"><span aria-hidden className="size-3 rounded-full" style={{ backgroundColor: resultColor }} />{ar ? "مكان في النتائج" : "Place in results"}</li>
+      <li className="flex items-center gap-2"><span aria-hidden className="size-4 rounded-full border-[3px]" style={{ backgroundColor: resultColor, borderColor: selectedRing }} />{ar ? "المكان المختار" : "Selected place"}</li>
+    </ul>
     <div ref={node} dir="ltr" aria-label={ar ? "خريطة الخدمات القريبة" : "Nearby services map"} className="h-[22rem] w-full lg:h-[30rem]" />
   </div>;
 }

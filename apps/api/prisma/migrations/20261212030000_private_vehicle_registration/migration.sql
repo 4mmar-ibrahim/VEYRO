@@ -1,0 +1,6 @@
+CREATE TABLE "VehicleRegistration" (
+  "vehicleId" TEXT PRIMARY KEY REFERENCES "Vehicle"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+  "encryptedData" TEXT NOT NULL
+);
+
+ALTER TABLE "VehicleRegistration" ENABLE ROW LEVEL SECURITY;

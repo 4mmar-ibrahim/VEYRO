@@ -31,6 +31,8 @@ import {
 import { StatusChip } from "@/components/ui/status-chip";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { DataLayerError } from "@/lib/data/rules";
+import { isApiMode } from "@/lib/data/repository-mode";
+import { VehicleRegistrationPanel } from "./vehicle-registration-panel";
 import {
   driverService,
   type DriverVehicleDetailData,
@@ -249,6 +251,8 @@ export function DriverVehicleDetailView({
           </Button>
         </div>
       </div>
+
+      {isApiMode() && <VehicleRegistrationPanel vehicleId={vehicle.id} locale={locale} />}
 
       {/* Specs & Entry Points */}
       <div className="grid gap-5 lg:grid-cols-12">
