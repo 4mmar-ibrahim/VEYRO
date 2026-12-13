@@ -30,8 +30,6 @@ interface DevEntryViewProps {
   dict: AppDictionary;
 }
 
-const ONBOARDING_SEEN_KEY = "veyro:onboarding_seen";
-
 export function DevEntryView({ locale }: DevEntryViewProps) {
   const { auth, isHydrated } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -44,11 +42,6 @@ export function DevEntryView({ locale }: DevEntryViewProps) {
   const [slideIndex, setSlideIndex] = React.useState(0);
 
   const finishIntro = React.useCallback(() => {
-    try {
-      window.localStorage.setItem(ONBOARDING_SEEN_KEY, "1");
-    } catch {
-      // Ignore storage access restrictions.
-    }
     if (isHydrated && auth) {
       window.location.assign(getDefaultRouteForRole(locale, auth.user.role));
     } else {
@@ -56,20 +49,12 @@ export function DevEntryView({ locale }: DevEntryViewProps) {
     }
   }, [auth, isHydrated, locale]);
 
-  // Show Splash + Loading cleanly, then transition to Slides (or signed-in Home on repeat visits)
   React.useEffect(() => {
+    if (isHydrated && auth) {
+      window.location.replace(getDefaultRouteForRole(locale, auth.user.role));
+      return;
+    }
     const timer = window.setTimeout(() => {
-      let alreadySeen = false;
-      try {
-        alreadySeen = window.localStorage.getItem(ONBOARDING_SEEN_KEY) === "1";
-      } catch {
-        alreadySeen = false;
-      }
-
-      if (alreadySeen && isHydrated && auth) {
-        window.location.assign(getDefaultRouteForRole(locale, auth.user.role));
-        return;
-      }
       setStage("slides");
     }, 1400);
 
