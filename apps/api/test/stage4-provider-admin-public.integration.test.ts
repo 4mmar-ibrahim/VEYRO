@@ -129,7 +129,7 @@ describe("VEYRO Stage 4 Provider, Admin, Owner Governance & Public Directory Int
         governorateAr: "القاهرة",
         addressSummary: "Nasr City Industrial Zone",
         baysCount: 4,
-        contactPhone: "+201022334455",
+        contactPhone: "01022334455",
         commercialRegRef: regRef,
         diagnosticCapabilities: "Full OBD-II CAN + ABS/SRS inspection",
         submitImmediately: true,

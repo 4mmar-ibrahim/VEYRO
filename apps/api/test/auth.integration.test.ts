@@ -7,7 +7,7 @@ process.env.VIN_ENCRYPTION_KEY =
 process.env.JWT_EXPIRES_IN_SECONDS = "900";
 process.env.REFRESH_SESSION_TTL_DAYS = "7";
 process.env.AUTH_RATE_LIMIT_TTL_MS = "60000";
-process.env.AUTH_RATE_LIMIT_MAX = "8";
+process.env.AUTH_RATE_LIMIT_MAX = "16";
 process.env.PASSWORD_RESET_CHANNEL = "none";
 process.env.CORS_ORIGIN = "http://localhost:3000,http://localhost:3005";
 process.env.GOOGLE_OAUTH_CLIENT_ID = "veyro-google-fixture";
@@ -143,6 +143,17 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
     createdUserIds.push(user.id);
     assert.equal(user.role, "driver");
     assert.ok(parseSetCookies(registration.headers).veyro_access_token);
+    const googleCookies = parseSetCookies(registration.headers);
+    const restored = await fetch(`${baseUrl}/auth/refresh`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: `veyro_refresh_token=${encodeURIComponent(googleCookies.veyro_refresh_token!)}`,
+      },
+      body: "{}",
+    });
+    assert.equal(restored.status, 200);
+    assert.equal((await restored.json() as { user: { id: string } }).user.id, user.id);
     assert.equal((await google("login")).headers.get("location"), "http://localhost:3000/ar/driver");
     assert.equal(await prisma.user.count({ where: { email } }), 1);
     await prisma.user.update({ where: { id: user.id }, data: { googleSubject: null } });
@@ -206,13 +217,22 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
 
   it("registers Driver, restores session via HttpOnly cookies & Bearer, updates profile, and enforces Driver guard", async () => {
     const email = `driver.${Date.now()}@veyro.demo`;
+    for (const phone of ["01333445566", "0103344556", "010334455667", "+201033445566"]) {
+      const rejected = await fetch(`${baseUrl}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fullName: "Nourhan Test Driver", email, phone, password: "DriverPass!2026", acceptedTerms: true }),
+      });
+      assert.equal(rejected.status, 400);
+    }
+    assert.equal(await prisma.user.findUnique({ where: { email } }), null);
     const regRes = await fetch(`${baseUrl}/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         fullName: "Nourhan Test Driver",
         email,
-        phone: "+201033445566",
+        phone: "01033445566",
         password: "DriverPass!2026",
         role: "driver",
         acceptedTerms: true,
@@ -227,6 +247,14 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
     createdUserIds.push(regBody.user.id);
     assert.equal(regBody.user.role, "driver");
     assert.equal(regBody.user.email, email);
+    assert.equal((await prisma.user.findUniqueOrThrow({ where: { id: regBody.user.id } })).phone, "01033445566");
+    const subsequentLogin = await fetch(`${baseUrl}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier: email, password: "DriverPass!2026", portal: "consumer" }),
+    });
+    assert.equal(subsequentLogin.status, 200);
+    assert.equal((await subsequentLogin.json() as { user: { id: string } }).user.id, regBody.user.id);
 
     const cookies = parseSetCookies(regRes.headers);
     assert.ok(cookies.veyro_access_token);
@@ -296,7 +324,7 @@ describe("VEYRO Stage 2 Auth & Guard Integration Tests", () => {
         applicantName: "Eng. Tamer Onboarding",
         email,
         password: "ProviderPass!2026",
-        contactPhone: "+201044556677",
+        contactPhone: "01044556677",
         workshopNameEn: "Apex Auto Lab",
         workshopNameAr: "معمل أبيكس للسيارات",
         governorateEn: "Cairo",

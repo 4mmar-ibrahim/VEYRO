@@ -19,6 +19,11 @@ import {
   MinLength,
 } from "class-validator";
 
+const EGYPTIAN_MOBILE = /^01[0125][0-9]{8}$/;
+const mobileValidation = {
+  message: "Phone must contain 11 digits and start with 010, 011, 012 or 015.",
+};
+
 export class RegisterAccountDto {
   @ApiProperty({ example: "Karim Test Driver" })
   @IsString()
@@ -37,10 +42,10 @@ export class RegisterAccountDto {
   @MaxLength(128)
   password!: string;
 
-  @ApiPropertyOptional({ example: "+201012345678" })
+  @ApiPropertyOptional({ example: "01012345678" })
   @IsOptional()
   @IsString()
-  @MaxLength(32)
+  @Matches(EGYPTIAN_MOBILE, mobileValidation)
   phone?: string;
 
   @ApiPropertyOptional({
@@ -88,10 +93,10 @@ export class ProviderOnboardingRegisterDto {
   @MaxLength(128)
   password!: string;
 
-  @ApiPropertyOptional({ example: "+201099112233" })
+  @ApiPropertyOptional({ example: "01099112233" })
   @IsOptional()
   @IsString()
-  @MaxLength(32)
+  @Matches(EGYPTIAN_MOBILE, mobileValidation)
   contactPhone?: string;
 
   @ApiPropertyOptional({ example: "+201099112233" })
@@ -270,10 +275,10 @@ export class UpdateCurrentProfileDto {
   @MaxLength(80)
   governorateAr?: string;
 
-  @ApiPropertyOptional({ example: "+201011223344" })
+  @ApiPropertyOptional({ example: "01011223344" })
   @IsOptional()
   @IsString()
-  @MaxLength(32)
+  @Matches(/^(?:01[0125][0-9]{8})?$/, mobileValidation)
   phone?: string;
 
   @ApiPropertyOptional({ enum: ["en", "ar"] })

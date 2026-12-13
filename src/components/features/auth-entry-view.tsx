@@ -83,6 +83,8 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
   const signedOut = searchParams.get("signedOut") === "1";
   const reasonParam = searchParams.get("reason");
   const initialModeParam = searchParams.get("mode");
+  const googleStatus = searchParams.get("google");
+  const isGoogleLinkFlow = googleStatus === "existing";
 
   const [mode, setMode] = React.useState<AuthScreenMode>(
     initialModeParam === "register" || initialModeParam === "provider"
@@ -141,6 +143,15 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
     }
     setMode("reset");
   }, [apiMode, initialModeParam]);
+
+  React.useEffect(() => {
+    const role = auth?.user.role;
+    if (!apiMode || !isHydrated || signedOut || isGoogleLinkFlow ||
+        initialModeParam === "reset" || (role !== "driver" && role !== "provider")) return;
+    const target = getSafeNextPath(rawNextParam, locale, role) ??
+      getDefaultRouteForRole(locale, role);
+    window.location.replace(target);
+  }, [apiMode, auth, initialModeParam, isGoogleLinkFlow, isHydrated, locale, rawNextParam, signedOut]);
 
   async function handleRecovery(event: React.FormEvent) {
     event.preventDefault();
@@ -275,7 +286,7 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
         title: isAr ? "أهلاً بك في VEYRO" : "Welcome to VEYRO",
         description: nextAuth.user.displayName[locale],
       });
-      enterApp(nextAuth.user.role, rawNextParam);
+      if (!isGoogleLinkFlow) enterApp(nextAuth.user.role, rawNextParam);
     } catch (error) {
       const message =
         error instanceof DataLayerError
@@ -303,6 +314,13 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
         : "Please accept the terms & conditions";
       setFormError(msg);
       notify({ tone: "error", title: msg });
+      return;
+    }
+    if (regPhone && !/^01[0125][0-9]{8}$/.test(regPhone)) {
+      const msg = isAr
+        ? "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015."
+        : "Enter an 11-digit mobile number starting with 010, 011, 012 or 015.";
+      setFormError(msg);
       return;
     }
 
@@ -454,7 +472,6 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
             ? "انتهت صلاحية الجلسة أو تم إلغاؤها. سجل الدخول للمتابعة."
             : "Your session expired or was revoked. Sign in to continue.")
         : null;
-  const googleStatus = searchParams.get("google");
   const googleIntent = auth ? "link" : mode === "register" ? "register" : "login";
   const showGoogle = apiMode && capabilities?.googleAvailable &&
     (!auth || auth.user.role === "driver" || auth.user.role === "provider") &&
@@ -775,8 +792,13 @@ export function AuthEntryView({ locale, dict }: AuthEntryViewProps) {
                 <label htmlFor="sign-up-phone" className="sr-only">{isAr ? "رقم الهاتف" : "Phone"}</label>
                 <Input id="sign-up-phone" autoComplete="tel"
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={11}
                   value={regPhone}
-                  onChange={(e) => setRegPhone(e.target.value)}
+                  onChange={(e) => setRegPhone(e.target.value
+                    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
+                    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
+                    .replace(/[^0-9]/g, ""))}
                   placeholder={isAr ? "رقم الهاتف" : "Phone"}
                   dir="ltr"
                 />
