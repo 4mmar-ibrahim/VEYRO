@@ -2,7 +2,6 @@ import type {
   DiagnosticCode,
   DiagnosticKnowledgeEntry,
   LocalizedText,
-  SimulatorScenarioId,
   StatusTone,
 } from "@/types/veyro";
 
@@ -200,109 +199,4 @@ export function buildDiagnosticCode(
       ar: `توضيح تجريبي: كود عطل قياسي ${code}. راجع مركز صيانة معتمد أو المساعد الذكي للتحقق من القراءات التفصيلية.`,
     },
   };
-}
-
-export interface SimulatorStepTelemetry {
-  progressPct: number;
-  rpm: number;
-  coolantTempC: number;
-  batteryVoltage: string;
-}
-
-export interface SimulatorScenarioConfig {
-  id: SimulatorScenarioId;
-  title: LocalizedText;
-  summary: LocalizedText;
-  resultStatus: StatusTone;
-  statusLabel: LocalizedText;
-  codes: DiagnosticCode[];
-  recommendation: LocalizedText;
-  steps: SimulatorStepTelemetry[];
-}
-
-export const SIMULATOR_SCENARIOS: readonly SimulatorScenarioConfig[] = [
-  {
-    id: "normal",
-    title: {
-      en: "Normal Idle & Charging Baseline",
-      ar: "قراءات طبيعية للمحرك والشحن",
-    },
-    summary: {
-      en: "Stable idle RPM, normal 89 °C coolant, healthy 14.1 V charging.",
-      ar: "عدد لفات مستقر، حرارة تبريد ٨٩ درجة مئوية، وشحن سليم ١٤.١ فولت.",
-    },
-    resultStatus: "healthy",
-    statusLabel: { en: "Healthy (Simulated)", ar: "سليم (محاكاة)" },
-    codes: [],
-    recommendation: {
-      en: "Sample summary: Simulated baseline sensors are within normal limits with 0 fault codes.",
-      ar: "ملخص تجريبي: قراءات المحاكاة ضمن الحدود الطبيعية دون أكواد أعطال.",
-    },
-    steps: [
-      { progressPct: 20, rpm: 790, coolantTempC: 86, batteryVoltage: "13.9 V" },
-      { progressPct: 45, rpm: 815, coolantTempC: 88, batteryVoltage: "14.0 V" },
-      { progressPct: 75, rpm: 805, coolantTempC: 89, batteryVoltage: "14.1 V" },
-      { progressPct: 100, rpm: 800, coolantTempC: 89, batteryVoltage: "14.1 V" },
-    ],
-  },
-  {
-    id: "misfire",
-    title: {
-      en: "Cylinder Misfire Sample (P0300 / P0302)",
-      ar: "عينة تقطيع إشعال الأسطوانات (P0300 / P0302)",
-    },
-    summary: {
-      en: "Fluctuating idle RPM with misfire and lean fuel-trim DTCs.",
-      ar: "تذبذب لفات المحرك مع أكواد تقطيع الإشعال وخليط الوقود.",
-    },
-    resultStatus: "warning",
-    statusLabel: { en: "Attention Needed (Simulated)", ar: "يحتاج انتباه (محاكاة)" },
-    codes: [
-      buildDiagnosticCode("P0300"),
-      buildDiagnosticCode("P0302"),
-      buildDiagnosticCode("P0171"),
-    ],
-    recommendation: {
-      en: "Sample summary: Simulated misfire detected on cylinder 2. Inspect spark plugs, coil #2, and intake vacuum lines.",
-      ar: "ملخص تجريبي: تم رصد تقطيع إشعال محاكى في الأسطوانة ٢. افحص البوجيهات والملف ٢ وخراطيم السحب.",
-    },
-    steps: [
-      { progressPct: 20, rpm: 720, coolantTempC: 90, batteryVoltage: "12.8 V" },
-      { progressPct: 45, rpm: 645, coolantTempC: 91, batteryVoltage: "12.6 V" },
-      { progressPct: 75, rpm: 910, coolantTempC: 92, batteryVoltage: "13.1 V" },
-      { progressPct: 100, rpm: 680, coolantTempC: 92, batteryVoltage: "12.7 V" },
-    ],
-  },
-  {
-    id: "overheating",
-    title: {
-      en: "Cooling System Overheating Sample (P0217)",
-      ar: "عينة ارتفاع حرارة منظومة التبريد (P0217)",
-    },
-    summary: {
-      en: "Rising coolant temperature above 108 °C with cooling alert DTCs.",
-      ar: "ارتفاع حرارة سائل التبريد فوق ١٠٨ درجة مع أكواد تنبيه التبريد.",
-    },
-    resultStatus: "critical",
-    statusLabel: { en: "Service Urgent (Simulated)", ar: "صيانة عاجلة (محاكاة)" },
-    codes: [buildDiagnosticCode("P0217"), buildDiagnosticCode("P0118")],
-    recommendation: {
-      en: "Sample summary: Simulated coolant over-temperature detected. Avoid driving until radiator fan, thermostat, and coolant level are checked.",
-      ar: "ملخص تجريبي: ارتفاع حرارة التبريد في المحاكاة. تجنب القيادة قبل فحص المروحة والترموستات ومستوى السائل.",
-    },
-    steps: [
-      { progressPct: 20, rpm: 980, coolantTempC: 101, batteryVoltage: "12.4 V" },
-      { progressPct: 45, rpm: 1040, coolantTempC: 106, batteryVoltage: "12.3 V" },
-      { progressPct: 75, rpm: 1110, coolantTempC: 110, batteryVoltage: "12.2 V" },
-      { progressPct: 100, rpm: 1135, coolantTempC: 112, batteryVoltage: "12.1 V" },
-    ],
-  },
-] as const;
-
-export function getSimulatorScenario(
-  id: SimulatorScenarioId,
-): SimulatorScenarioConfig {
-  return (
-    SIMULATOR_SCENARIOS.find((item) => item.id === id) ?? SIMULATOR_SCENARIOS[0]!
-  );
 }

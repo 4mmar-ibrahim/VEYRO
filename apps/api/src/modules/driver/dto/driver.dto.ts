@@ -161,11 +161,11 @@ export class CreateDiagnosticScanDto {
   @IsEnum(ScanSourceType)
   sourceType!: ScanSourceType;
 
-  @ApiProperty({ example: true })
+  @ApiProperty({ example: false })
   @IsBoolean()
   isSimulated!: boolean;
 
-  @ApiProperty({ example: "VEYRO Simulator (Simulated)" })
+  @ApiProperty({ example: "USB ELM327" })
   @IsString()
   @MinLength(2)
   @MaxLength(120)
@@ -174,7 +174,7 @@ export class CreateDiagnosticScanDto {
   @ApiProperty({
     description:
       "Idempotency key generated per completed scan action so retries never duplicate history rows.",
-    example: "sim_1796770000_ab12",
+    example: "44c7f218-6719-4ce6-bfba-a8fdab43d970",
   })
   @IsString()
   @MinLength(4)

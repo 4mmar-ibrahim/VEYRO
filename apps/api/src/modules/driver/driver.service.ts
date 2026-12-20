@@ -465,6 +465,12 @@ export class DriverService {
       return this.mapScan(existing);
     }
 
+    if (dto.isSimulated || dto.sourceType === "simulator" || dto.sourceType === "ble_simulated") {
+      throw new BadRequestException({
+        error: "SIMULATED_SCAN_DISABLED",
+        message: "New simulated scans are disabled.",
+      });
+    }
     const { verificationStatus, isSimulated } =
       deriveVerificationStatusFromSource(dto.sourceType);
     const normalizedReadings = normalizeAndValidateReadings({

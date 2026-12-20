@@ -1,5 +1,4 @@
-import type { DiagnosticCode, LocalizedText } from "@/types/veyro";
-import { buildDiagnosticCode } from "./catalog";
+import type { LocalizedText } from "@/types/veyro";
 import {
   assertReadOnlyObdCommand,
   BLE_ADAPTER_PROFILES,
@@ -66,7 +65,7 @@ export interface BleReadProgress {
 export type BleReadResult = BleLiveScanSnapshot;
 
 export interface BleObdAdapter {
-  readonly mode: "web_bluetooth" | "simulated_demo";
+  readonly mode: "web_bluetooth";
   readonly readOnly: true;
   selectAdapter: () => Promise<BleDeviceDescriptor>;
   connect: (
@@ -788,135 +787,5 @@ export class WebBluetoothObdAdapter implements BleObdAdapter {
       // Best-effort physical GATT disconnect
     }
     this.manualDisconnectInProgress = false;
-  }
-}
-
-/**
- * Clearly labeled simulated BLE adapter used exclusively when real hardware/Web Bluetooth
- * is unavailable or explicitly toggled for testing retry, timeout, disconnect, and partial PIDs.
- */
-export class SimulatedBleObdAdapter implements BleObdAdapter {
-  public readonly mode = "simulated_demo" as const;
-  public readonly readOnly = true as const;
-  private simulateFailure: boolean;
-  private simulateIncompleteRead: boolean;
-
-  constructor(options?: {
-    simulateFailure?: boolean;
-    simulateIncompleteRead?: boolean;
-  }) {
-    this.simulateFailure = Boolean(options?.simulateFailure);
-    this.simulateIncompleteRead = Boolean(options?.simulateIncompleteRead);
-  }
-
-  public async selectAdapter(): Promise<BleDeviceDescriptor> {
-    await delayMs(100);
-    return {
-      id: "sim-ble-elm327",
-      name: "VEYRO Simulated BLE Adapter (Demo)",
-      isSimulated: true,
-      profileId: "auto_elm327",
-    };
-  }
-
-  public async connect(): Promise<void> {
-    await delayMs(120);
-    if (this.simulateFailure) {
-      this.simulateFailure = false;
-      throw new BleAdapterError("connection_failed", {
-        en: "Simulated BLE handshake failed (demo error for testing Retry).",
-        ar: "فشل اتصال BLE التجريبي (خطأ محاكاة لاختبار إعادة المحاولة).",
-      });
-    }
-  }
-
-  public async readSnapshot(
-    onProgress: (progress: BleReadProgress) => void,
-    signal?: AbortSignal,
-  ): Promise<BleReadResult> {
-    const steps: Array<{
-      pct: number;
-      stepLabel: LocalizedText;
-      telemetry: BleTelemetryReadingState;
-    }> = [
-      {
-        pct: 25,
-        stepLabel: {
-          en: "Simulated ATRV battery voltage read...",
-          ar: "محاكاة قراءة جهد البطارية (ATRV)...",
-        },
-        telemetry: {
-          rpm: null,
-          coolantTempC: null,
-          batteryVoltage: "12.5 V",
-          voltageVolts: 12.5,
-        },
-      },
-      {
-        pct: 60,
-        stepLabel: {
-          en: "Simulated Mode 01 PID 010C / 0105 polling...",
-          ar: "محاكاة قراءة دورات المحرك والحرارة...",
-        },
-        telemetry: {
-          rpm: 810,
-          coolantTempC: 88,
-          batteryVoltage: "12.6 V",
-          voltageVolts: 12.6,
-        },
-      },
-      {
-        pct: 100,
-        stepLabel: {
-          en: "Simulated Mode 03 DTC read complete.",
-          ar: "اكتملت محاكاة قراءة أكواد الأعطال.",
-        },
-        telemetry: {
-          rpm: 800,
-          coolantTempC: 89,
-          batteryVoltage: "12.6 V",
-          voltageVolts: 12.6,
-        },
-      },
-    ];
-
-    for (let i = 0; i < steps.length; i++) {
-      const step = steps[i]!;
-      if (signal?.aborted) {
-        throw new BleAdapterError("cancelled", {
-          en: "Simulated BLE read cancelled.",
-          ar: "تم إلغاء القراءة التجريبية.",
-        });
-      }
-      if (this.simulateIncompleteRead && i === 1) {
-        this.simulateIncompleteRead = false;
-        throw new BleAdapterError("disconnected", {
-          en: "Simulated adapter disconnected mid-scan. No partial scan was saved.",
-          ar: "انقطع اتصال المحول التجريبي أثناء الفحص. لم يتم حفظ نتيجة ناقصة.",
-        });
-      }
-      onProgress({
-        pct: step.pct,
-        stepLabel: step.stepLabel,
-        telemetry: step.telemetry,
-      });
-      await delayMs(120, signal);
-    }
-
-    const demoCodes: DiagnosticCode[] = [buildDiagnosticCode("P0300")];
-    return {
-      adapterName: "VEYRO Simulated BLE Adapter (Demo)",
-      adapterProfileId: "auto_elm327",
-      isSimulated: true,
-      rpm: 800,
-      coolantTempC: 89,
-      batteryVoltage: "12.6 V",
-      voltageVolts: 12.6,
-      codes: demoCodes,
-    };
-  }
-
-  public async disconnect(): Promise<void> {
-    await delayMs(40);
   }
 }

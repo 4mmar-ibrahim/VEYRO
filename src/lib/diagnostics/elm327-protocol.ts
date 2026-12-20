@@ -440,7 +440,7 @@ export function buildCodesFromElmStrings(codeStrings: string[]): DiagnosticCode[
 }
 
 /**
- * Maps a completed live/simulated BLE snapshot into the Stage 3 POST /api/v1/driver/scans contract.
+ * Maps a completed live BLE snapshot into the Stage 3 POST /api/v1/driver/scans contract.
  * Unavailable telemetry fields are omitted instead of fabricating zeros.
  */
 export function mapBleSnapshotToScanInput(params: {
@@ -451,8 +451,8 @@ export function mapBleSnapshotToScanInput(params: {
   const { vehicleId, clientRequestId, snapshot } = params;
   return {
     vehicleId,
-    sourceType: snapshot.isSimulated ? "ble_simulated" : "ble_live",
-    isSimulated: snapshot.isSimulated,
+    sourceType: "ble_live",
+    isSimulated: false,
     adapterName: snapshot.adapterName,
     clientRequestId,
     ...(snapshot.rpm !== null ? { rpm: snapshot.rpm } : {}),

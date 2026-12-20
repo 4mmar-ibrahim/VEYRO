@@ -28,6 +28,7 @@ enum ScanSourceType {
   upload_json
   upload_csv
   ble_live
+  usb_live
   ble_simulated
 }
 

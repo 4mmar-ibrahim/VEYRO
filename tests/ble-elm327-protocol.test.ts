@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { readUsbScan, UsbScanError } from "../src/lib/diagnostics/usb-adapter";
 import {
   BleAdapterError,
   WebBluetoothObdAdapter,
@@ -18,6 +19,49 @@ import {
   parseElmRpmResponse,
   parseElmVoltageResponse,
 } from "../src/lib/diagnostics/elm327-protocol";
+
+describe("USB OBD-II transport", () => {
+  function portWith(replies: Record<string, string>) {
+    let stream!: ReadableStreamDefaultController<Uint8Array>;
+    const commands: string[] = [];
+    const encoder = new TextEncoder();
+    let closed = false;
+    const port = {
+      async open() {},
+      async close() { closed = true; },
+      readable: new ReadableStream<Uint8Array>({ start(controller) { stream = controller; } }),
+      writable: new WritableStream<Uint8Array>({
+        write(bytes) {
+          const command = new TextDecoder().decode(bytes).trim();
+          commands.push(command);
+          const response = replies[command] ?? "OK";
+          stream.enqueue(encoder.encode(response.slice(0, 2)));
+          stream.enqueue(encoder.encode(response.slice(2) + "\r>"));
+        },
+      }),
+    };
+    return { port, commands, closed: () => closed };
+  }
+
+  it("reads fragmented serial replies and reports real zero RPM and an empty DTC response", async () => {
+    const fixture = portWith({ ATZ: "ELM327 v1.5", "0100": "410008100000", "03": "4300", "010C": "410C0000", "0105": "41057D", ATRV: "12.7V" });
+    const result = await readUsbScan(fixture.port, 38400, new AbortController().signal, () => {});
+    assert.deepEqual(result, { rpm: 0, coolantTempC: 85, batteryVoltage: "12.7 V", codes: [] });
+    assert.deepEqual(fixture.commands.slice(-5), ["0100", "03", "010C", "0105", "ATRV"]);
+    assert.equal(fixture.closed(), true);
+  });
+
+  it("rejects missing ECU replies, including an unanswered stored-code query", async () => {
+    for (const replies of [{ "0100": "NO DATA", "03": "NO DATA" }, { "0100": "410008100000", "03": "NO DATA" }]) {
+      const fixture = portWith({ ATZ: "ELM327 v1.5", ...replies });
+      await assert.rejects(
+        readUsbScan(fixture.port, 38400, new AbortController().signal, () => {}),
+        (error) => error instanceof UsbScanError && error.phase === "ecu",
+      );
+      assert.equal(fixture.closed(), true);
+    }
+  });
+});
 import {
   createMockBluetoothHarness,
   veepeakRecordedResponder,

@@ -21,7 +21,6 @@ import {
   FileUp,
   History,
   MessageCircle,
-  Plus,
   Search,
   Snowflake,
   Sparkles,
@@ -44,9 +43,10 @@ import type { AppDictionary } from "@/i18n/get-dictionary";
 import { DataLayerError } from "@/lib/data/rules";
 import { driverService, type DriverWorkspaceData } from "@/lib/data/services";
 import type { Locale, VehicleScanSummary } from "@/types/veyro";
-import { BlePanel } from "./ble-panel";
+import { BleAdapterError, WebBluetoothObdAdapter } from "@/lib/diagnostics/ble-adapter";
+import { mapBleSnapshotToScanInput } from "@/lib/diagnostics/elm327-protocol";
+import { readUsbScan, requestUsbPort, UsbScanError } from "@/lib/diagnostics/usb-adapter";
 import { ManualUploadPanel } from "./manual-upload-panel";
-import { SimulatorPanel } from "./simulator-panel";
 
 interface DriverDiagnosticsHubProps {
   locale: Locale;
@@ -153,13 +153,18 @@ export function DriverDiagnosticsHub({
   // Figma OBD Connection Flow state
   const [adapterMode, setAdapterMode] = React.useState<
     "bluetooth" | "wifi" | "usb"
-  >("bluetooth");
+  >("usb");
   const [scanStage, setScanStage] = React.useState<
     "select" | "guide" | "scanning" | "result"
   >("select");
   const [lastResultScan, setLastResultScan] =
     React.useState<VehicleScanSummary | null>(null);
-  const scanTimerRef = React.useRef<number | null>(null);
+  const scanController = React.useRef<AbortController | null>(null);
+  const [baudRate, setBaudRate] = React.useState(38400);
+  const [scanProgress, setScanProgress] = React.useState("");
+  const [savingScan, setSavingScan] = React.useState(false);
+  const [scanError, setScanError] = React.useState<string | null>(null);
+  const [pendingScan, setPendingScan] = React.useState<Parameters<typeof driverService.saveDiagnosticScan>[0] | null>(null);
 
   // Symptom Checker state
   const [selectedSymptoms, setSelectedSymptoms] = React.useState<string[]>([
@@ -167,11 +172,6 @@ export function DriverDiagnosticsHub({
   ]);
   const [symptomNote, setSymptomNote] = React.useState("");
   const [showGuidance, setShowGuidance] = React.useState(false);
-
-  // Advanced Sub-tools (Stage 8-9 preserved: BLE, Simulator, Manual/Upload)
-  const [advancedMode, setAdvancedMode] = React.useState<
-    "simulator" | "ble" | "manual"
-  >("simulator");
 
   const loadWorkspace = React.useCallback(async () => {
     const data = await driverService.getWorkspace();
@@ -198,64 +198,74 @@ export function DriverDiagnosticsHub({
       });
     return () => {
       active = false;
-      if (scanTimerRef.current) {
-        window.clearTimeout(scanTimerRef.current);
-      }
+
     };
   }, [dict.states.errorTitle, loadWorkspace, locale, notify]);
 
-  const handleStartGuidedScan = () => {
-    if (!selectedVehicleId) return;
+  React.useEffect(() => () => scanController.current?.abort(), []);
+
+  const handleStartGuidedScan = async () => {
+    if (!selectedVehicleId || adapterMode === "wifi" || scanController.current) return;
+    const controller = new AbortController();
+    scanController.current = controller;
+    let bluetooth: WebBluetoothObdAdapter | undefined;
+    setScanError(null);
     setScanStage("scanning");
-    scanTimerRef.current = window.setTimeout(async () => {
-      try {
-        const adapterLabel =
-          adapterMode === "bluetooth"
-            ? "OBD-II Bluetooth (Demo)"
-            : adapterMode === "wifi"
-              ? "OBD-II Wi-Fi (Demo)"
-              : "OBD-II USB Cable (Demo)";
-        const saved = await driverService.saveDiagnosticScan({
-          vehicleId: selectedVehicleId,
-          sourceType:
-            adapterMode === "bluetooth" ? "ble_simulated" : "simulator",
-          isSimulated: true,
-          adapterName: adapterLabel,
-          clientRequestId: `req_guided_${Date.now()}`,
-          scenarioId: "misfire",
-          rpm: 720,
-          batteryVoltage: "12.6 V",
-          coolantTempC: 90,
-          codes: [{ code: "P0301", severity: "warning" }],
+    setScanProgress(isAr ? "اختر جهاز الفحص واتصل به" : "Select and connect the adapter");
+    try {
+      const request = { vehicleId: selectedVehicleId, clientRequestId: crypto.randomUUID() };
+      let input = pendingScan;
+      if (!input && adapterMode === "usb") {
+        const port = await requestUsbPort();
+        const readings = await readUsbScan(port, baudRate, controller.signal, (phase) => {
+          setScanProgress(phase === "ecu"
+            ? (isAr ? "الكابل متصل. جاري انتظار رد كمبيوتر العربية" : "Cable connected. Waiting for the ECU")
+            : (isAr ? "كمبيوتر العربية رد. جاري قراءة القياسات" : "ECU responded. Reading telemetry"));
         });
-        await loadWorkspace();
-        setLastResultScan(saved);
-        setScanStage("result");
-        notify({
-          tone: "success",
-          title: isAr ? "اكتمل الفحص بنجاح" : "Vehicle scan complete",
-        });
-      } catch (err) {
-        setScanStage("select");
-        notify({
-          tone: "error",
-          title: dict.states.errorTitle,
-          description:
-            err instanceof DataLayerError ? err.localizedMessage[locale] : undefined,
-        });
+        input = { ...request, ...readings, sourceType: "usb_live", adapterName: "USB ELM327", isSimulated: false };
+      } else if (!input) {
+        bluetooth = new WebBluetoothObdAdapter();
+        const device = await bluetooth.selectAdapter();
+        controller.signal.throwIfAborted();
+        await bluetooth.connect(device);
+        const snapshot = await bluetooth.readSnapshot((progress) => setScanProgress(progress.stepLabel[locale]), controller.signal);
+        input = mapBleSnapshotToScanInput({ ...request, snapshot });
       }
-    }, 1200);
+      controller.signal.throwIfAborted();
+      setPendingScan(input);
+      setSavingScan(true);
+      setScanProgress(isAr ? "جاري حفظ الفحص" : "Saving the scan");
+      const saved = await driverService.saveDiagnosticScan(input);
+      setPendingScan(null);
+      setLastResultScan(saved);
+      setScanStage("result");
+      void loadWorkspace().catch(() => {});
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        const message = err instanceof DataLayerError || err instanceof BleAdapterError
+          ? err.localizedMessage[locale]
+          : err instanceof UsbScanError
+            ? err.phase === "adapter"
+              ? (isAr ? "الكابل ما ردّش. راجع التوصيل وسرعة المنفذ." : "No adapter response. Check the cable and baud rate.")
+              : (isAr ? "قراءة العربية ما اكتملتش. راجع الإشعال والتوصيل." : "The vehicle scan was incomplete. Check the ignition and adapter connection.")
+            : err instanceof DOMException && err.name === "NotSupportedError"
+              ? (isAr ? "المتصفح ده لا يدعم الكابل. جرّب Chrome أو Edge على الكمبيوتر." : "USB serial is unavailable. Try Chrome or Edge on a computer.")
+              : (isAr ? "تعذر الاتصال بجهاز الفحص أو تم إلغاء اختياره." : "Could not connect to the adapter, or device selection was cancelled.");
+        setScanError(message);
+        setScanStage("guide");
+      }
+    } finally {
+      await bluetooth?.disconnect().catch(() => {});
+      if (scanController.current === controller) {
+        scanController.current = null;
+        setSavingScan(false);
+      }
+    }
   };
 
   const handleCancelGuidedScan = () => {
-    if (scanTimerRef.current) {
-      window.clearTimeout(scanTimerRef.current);
-    }
-    setScanStage("select");
-    notify({
-      tone: "info",
-      title: isAr ? "تم إلغاء الفحص" : "Scan cancelled",
-    });
+    scanController.current?.abort();
+    setScanStage("guide");
   };
 
   if (loading || !workspace) {
@@ -301,8 +311,8 @@ export function DriverDiagnosticsHub({
             </h1>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {isAr
-                ? "فحص الأعطال بالبلوتوث، الواي فاي، الكابل، أو تحليل الأعراض"
-                : "Scan via Bluetooth/Wi-Fi/USB, check symptoms, or import DTC logs"}
+                ? "فحص الأعطال بالكابل أو بلوتوث BLE وتحليل الأعراض"
+                : "Scan via USB or Bluetooth BLE, check symptoms, or import DTC logs"}
             </p>
           </div>
         </div>
@@ -310,6 +320,7 @@ export function DriverDiagnosticsHub({
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <Select
             value={selectedVehicleId}
+            disabled={scanStage === "scanning" || Boolean(pendingScan)}
             onValueChange={async (val) => {
               setSelectedVehicleId(val);
               await driverService.setActiveVehicle(val);
@@ -343,7 +354,7 @@ export function DriverDiagnosticsHub({
               : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
           }`}
         >
-          <Bluetooth className="size-3.5 shrink-0" />
+          <Cable className="size-3.5 shrink-0" />
           <span>{isAr ? "فحص OBD-II" : "OBD Scanning"}</span>
         </button>
         <button
@@ -368,7 +379,7 @@ export function DriverDiagnosticsHub({
           }`}
         >
           <FileUp className="size-3.5 shrink-0" />
-          <span>{isAr ? "استيراد ومحاكي" : "Tools & Upload"}</span>
+          <span>{isAr ? "استيراد نتائج" : "Tools & Upload"}</span>
         </button>
       </div>
 
@@ -460,7 +471,7 @@ export function DriverDiagnosticsHub({
                       ? "الأكثر شيوعاً لأجهزة ELM327"
                       : "Wireless OBD-II adapter",
                     tag: "ELM327",
-                    recommended: true,
+                    recommended: false,
                     icon: Bluetooth,
                   },
                   {
@@ -480,7 +491,7 @@ export function DriverDiagnosticsHub({
                       ? "اتصال مباشر مستقر"
                       : "Direct wired connection",
                     tag: "USB-OBD",
-                    recommended: false,
+                    recommended: true,
                     icon: Cable,
                   },
                 ].map((opt) => {
@@ -535,7 +546,7 @@ export function DriverDiagnosticsHub({
                             </p>
                             {opt.recommended ? (
                               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                                {isAr ? "الافتراضي" : "Popular"}
+                                {isAr ? "الافتراضي" : "Default"}
                               </span>
                             ) : null}
                             <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[var(--text-muted)] sm:hidden">
@@ -625,27 +636,35 @@ export function DriverDiagnosticsHub({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--status-warning-text)]">
-                {isAr
-                  ? "عرض تجريبي: لا يتم إنشاء اتصال حقيقي بجهاز OBD-II في هذا الوضع."
-                  : "Prototype demonstration. No real device connection is made."}
-              </div>
+              {adapterMode === "wifi" ? (
+                <p role="status" className="text-sm">{isAr ? "قارئ Wi-Fi يحتاج وسيط محلي متوافق. استخدم USB أو Bluetooth BLE للفحص من الموقع." : "Wi-Fi adapters require a compatible local bridge. Use USB or Bluetooth BLE to scan from the website."}</p>
+              ) : null}
+              {adapterMode === "usb" && !pendingScan ? (
+                <label className="flex items-center gap-2 text-sm">
+                  {isAr ? "سرعة المنفذ" : "Serial baud rate"}
+                  <select className="rounded-lg border bg-[var(--bg-surface)] p-2" value={baudRate} onChange={(event) => setBaudRate(Number(event.target.value))}>
+                    {[38400, 115200, 9600, 57600].map((rate) => <option key={rate} value={rate}>{rate}</option>)}
+                  </select>
+                </label>
+              ) : null}
+              {scanError ? <p role="alert" className="text-sm text-[var(--status-critical-text)]">{scanError}</p> : null}
 
               <div className="flex gap-2.5">
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => setScanStage("select")}
+                  onClick={() => { setPendingScan(null); setScanError(null); setScanStage("select"); }}
                   className="h-11 rounded-2xl px-5"
                 >
                   {isAr ? "رجوع" : "Back"}
                 </Button>
                 <Button
                   type="button"
-                  onClick={handleStartGuidedScan}
+                  disabled={adapterMode === "wifi" || !selectedVehicleId}
+                  onClick={() => void handleStartGuidedScan()}
                   className="h-11 flex-1 rounded-2xl text-sm font-bold shadow-[var(--shadow-sm)] sm:text-base"
                 >
-                  {isAr ? "اتصال وبدء الفحص" : "Connect & start scan"}
+                  {pendingScan ? (isAr ? "إعادة محاولة الحفظ" : "Retry saving") : (isAr ? "اتصال وبدء الفحص" : "Connect & start scan")}
                 </Button>
               </div>
             </div>
@@ -660,32 +679,13 @@ export function DriverDiagnosticsHub({
                 <h2 className="text-xl font-extrabold">
                   {isAr ? "جاري فحص سيارتك..." : "Scanning your vehicle"}
                 </h2>
-                <p className="text-xs text-[var(--text-muted)]">
-                  {isAr
-                    ? "يتم الآن قراءة وحدات المحرك والكهرباء"
-                    : "Reading live ECU & sensor telemetry"}
-                </p>
-              </div>
-              <div className="mx-auto max-w-sm space-y-2 text-start text-xs font-semibold">
-                <div className="flex items-center justify-between rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 py-2.5">
-                  <span>
-                    {isAr
-                      ? "المحرك وناقل الحركة"
-                      : "Engine & transmission"}
-                  </span>
-                  <CheckCircle2 className="size-4 text-[var(--brand-primary)]" />
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-[var(--bg-surface-subtle)] px-3.5 py-2.5">
-                  <span>
-                    {isAr ? "الأنظمة الكهربائية" : "Electrical systems"}
-                  </span>
-                  <Activity className="size-4 animate-spin text-[var(--brand-primary)]" />
-                </div>
+                <p role="status" className="text-sm text-[var(--text-muted)]">{scanProgress}</p>
               </div>
               <Button
                 type="button"
                 variant="outline"
                 onClick={handleCancelGuidedScan}
+                disabled={savingScan}
                 className="rounded-2xl"
               >
                 {isAr ? "إلغاء الفحص" : "Cancel scan"}
@@ -701,11 +701,9 @@ export function DriverDiagnosticsHub({
                     {isAr ? "نتائج الفحص" : "Scan results"}
                   </span>
                   <h2 className="text-xl font-extrabold">
-                    {lastResultScan.codes[0]?.code ?? "P0301"} —{" "}
-                    {lastResultScan.codes[0]?.description[locale] ??
-                      (isAr
-                        ? "رصد تقطيع في الأسطوانة 1"
-                        : "Cylinder 1 misfire detected")}
+                    {lastResultScan.codes[0]
+                      ? lastResultScan.codes[0].code + " — " + lastResultScan.codes[0].description[locale]
+                      : (isAr ? "لم تُقرأ أكواد أعطال مخزنة" : "No stored fault codes reported")}
                   </h2>
                 </div>
                 <StatusChip tone={lastResultScan.status}>
@@ -973,74 +971,13 @@ export function DriverDiagnosticsHub({
         </div>
       ) : null}
 
-      {/* TAB 3: PRESERVED ADVANCED TOOLS (Simulator, Web Bluetooth BLE, Manual/JSON/CSV Upload) */}
       {hubTab === "advanced" ? (
-        <div className="space-y-4">
-          <div className="flex flex-wrap gap-2">
-            {[
-              {
-                id: "simulator" as const,
-                label: isAr ? "محاكي الأعطال" : "OBD Simulator",
-                icon: Plus,
-              },
-              {
-                id: "ble" as const,
-                label: "Web Bluetooth (BLE)",
-                icon: Bluetooth,
-              },
-              {
-                id: "manual" as const,
-                label: isAr ? "إدخال يدوي / JSON / CSV" : "Manual & File Import",
-                icon: FileUp,
-              },
-            ].map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <button
-                  key={tool.id}
-                  type="button"
-                  onClick={() => setAdvancedMode(tool.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold ${
-                    advancedMode === tool.id
-                      ? "border-[var(--brand-primary)] bg-[var(--brand-soft)] text-[var(--brand-soft-text)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                  <span>{tool.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {advancedMode === "simulator" ? (
-            <SimulatorPanel
-              locale={locale}
-              dict={dict}
-              vehicleId={selectedVehicleId}
-              onBusyChange={() => {}}
-              onScanSaved={() => void loadWorkspace()}
-            />
-          ) : null}
-          {advancedMode === "ble" ? (
-            <BlePanel
-              locale={locale}
-              dict={dict}
-              vehicleId={selectedVehicleId}
-              onBusyChange={() => {}}
-              onScanSaved={() => void loadWorkspace()}
-              onSwitchMethod={(method) => setAdvancedMode(method)}
-            />
-          ) : null}
-          {advancedMode === "manual" ? (
-            <ManualUploadPanel
-              locale={locale}
-              dict={dict}
-              vehicleId={selectedVehicleId}
-              onScanSaved={() => void loadWorkspace()}
-            />
-          ) : null}
-        </div>
+        <ManualUploadPanel
+          locale={locale}
+          dict={dict}
+          vehicleId={selectedVehicleId}
+          onScanSaved={() => void loadWorkspace()}
+        />
       ) : null}
 
       {/* RECENT SCAN HISTORY (Always visible below) */}

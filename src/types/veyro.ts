@@ -87,6 +87,7 @@ export type ScanSourceType =
   | "manual"
   | "upload_json"
   | "upload_csv"
+  | "usb_live"
   | "ble_live"
   | "ble_simulated";
 

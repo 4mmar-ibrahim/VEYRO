@@ -150,6 +150,7 @@ export function deriveVerificationStatusFromSource(
         verificationStatus: ScanVerificationStatus.user_reported,
         isSimulated: false,
       };
+    case ScanSourceType.usb_live:
     case ScanSourceType.ble_live:
       return {
         verificationStatus: ScanVerificationStatus.device_unverified,

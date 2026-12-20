@@ -1465,7 +1465,7 @@ function saveScanInternal(
       input.sourceType === "simulator" ||
       input.sourceType === "ble_simulated"
         ? "simulated"
-        : input.sourceType === "ble_live"
+        : (input.sourceType === "ble_live" || input.sourceType === "usb_live")
           ? "device_unverified"
           : "user_reported",
     isSimulated: input.isSimulated,
@@ -1895,40 +1895,6 @@ export const driverService = {
         preferences: resolveDriverPreferences(store, actor),
         allowAiDiagnosticHandoff: store.platformSettings.allowAiDiagnosticHandoff,
       };
-    });
-  },
-
-  async recordSimulatedScan(vehicleId: string): Promise<VehicleScanSummary> {
-    if (isApiMode()) {
-      return this.saveDiagnosticScan({
-        vehicleId,
-        sourceType: "simulator",
-        isSimulated: true,
-        adapterName: "VEYRO Simulator (Simulated)",
-        clientRequestId: makeId("req_sim"),
-        scenarioId: "normal",
-        rpm: 800,
-        batteryVoltage: "12.6 V",
-        coolantTempC: 88,
-        codes: [],
-      });
-    }
-    return withAsyncBoundary(() => {
-      const store = readDemoStore();
-      const actor = resolveActorFromSession(store);
-      assertActorPermission(actor, "driver:write_own");
-      return saveScanInternal(store, actor, {
-        vehicleId,
-        sourceType: "simulator",
-        isSimulated: true,
-        adapterName: "VEYRO Simulator (Simulated)",
-        clientRequestId: makeId("req_sim"),
-        scenarioId: "normal",
-        rpm: 800,
-        batteryVoltage: "12.6 V",
-        coolantTempC: 88,
-        codes: [],
-      });
     });
   },
 

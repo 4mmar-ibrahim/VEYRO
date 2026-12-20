@@ -286,9 +286,9 @@ describe("VEYRO Stage 6 AI Chatbot Proxy Integration Tests (Stub Upstream + Post
       },
       body: JSON.stringify({
         vehicleId: veh.id,
-        sourceType: "simulator",
-        isSimulated: true,
-        adapterName: "VEYRO Simulator (Simulated)",
+        sourceType: "usb_live",
+        isSimulated: false,
+        adapterName: "USB ELM327",
         clientRequestId: `ai_scan_${Date.now()}`,
         rpm: 780,
         batteryVoltage: "12.5 V",

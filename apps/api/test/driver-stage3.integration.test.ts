@@ -296,9 +296,9 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
       },
       body: JSON.stringify({
         vehicleId: vehicle.id,
-        sourceType: "simulator",
-        isSimulated: true,
-        adapterName: "VEYRO Simulator",
+        sourceType: "usb_live",
+        isSimulated: false,
+        adapterName: "USB ELM327",
         clientRequestId: `casc_scan_${Date.now()}`,
         rpm: 810,
         batteryVoltage: "12.6 V",
@@ -415,9 +415,9 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
       },
       body: JSON.stringify({
         vehicleId: veh.id,
-        sourceType: "simulator",
-        isSimulated: true,
-        adapterName: "Simulator",
+        sourceType: "usb_live",
+        isSimulated: false,
+        adapterName: "USB ELM327",
         clientRequestId: "bad_volt_1",
         batteryVoltage: "999 V",
         codes: [],
@@ -460,14 +460,13 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     assert.equal(oversizedImport.status, 400);
 
     // Idempotent scan creation under duplicate retries
-    const reqId = `idem_sim_${Date.now()}`;
+    const reqId = `idem_usb_${Date.now()}`;
     const scanPayload = {
       vehicleId: veh.id,
-      sourceType: "simulator",
-      isSimulated: true,
-      adapterName: "VEYRO Simulator (Simulated)",
+      sourceType: "usb_live",
+      isSimulated: false,
+      adapterName: "USB ELM327",
       clientRequestId: reqId,
-      scenarioId: "misfire",
       rpm: 760,
       batteryVoltage: "12.5 V",
       coolantTempC: 92,
@@ -501,9 +500,25 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
     };
     const s2 = (await r2.json()) as { id: string };
     assert.equal(s1.id, s2.id);
-    assert.equal(s1.sourceType, "simulator");
-    assert.equal(s1.verificationStatus, "simulated");
+    assert.equal(s1.sourceType, "usb_live");
+    assert.equal(s1.verificationStatus, "device_unverified");
     assert.equal(s1.readings.rpm.unit, "rpm");
+
+    const legacySimulation = await fetch(`${baseUrl}/driver/scans`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${drv1.accessToken}`,
+      },
+      body: JSON.stringify({
+        ...scanPayload,
+        clientRequestId: `${reqId}_simulation`,
+        sourceType: "simulator",
+        isSimulated: true,
+      }),
+    });
+    assert.equal(legacySimulation.status, 400);
+    assert.equal((await legacySimulation.json()).error, "SIMULATED_SCAN_DISABLED");
 
     // Distinct sources: JSON import, CSV import, Manual, and BLE Live (`device_unverified`)
     const jsonImportRes = await fetch(`${baseUrl}/driver/scans/import`, {
@@ -569,7 +584,7 @@ describe("VEYRO Stage 3 Driver Vehicles, Scans, Maintenance & Reports Integratio
       findings: Array<{ code: string }>;
     };
     assert.equal(exported.scan.id, s1.id);
-    assert.equal(exported.scan.verificationStatus, "simulated");
+    assert.equal(exported.scan.verificationStatus, "device_unverified");
     assert.equal(exported.findings[0]?.code, "P0300");
 
     assert.equal(
